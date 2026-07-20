@@ -1,0 +1,43 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+.venv/
+dist/
+build/
+*.egg-info/
+
+# Local tooling and extracted document media.
+/.tools/
+/_tmp_media/
+/_esmed_media2/
+/_esmed_media2.zip
+
+# Editorial sources, author revisions, backups, and local review notes.
+/manuscript/
+/archive/
+/old/
+/review_work/
+/MANUSCRIPT_DRAFT.md
+/ESMED_CHECKLIST.md
+/HOLOGRAPHY.md
+/TODO.md
+/audit_manuscript_numbers.py
+
+# Generated or submission-only binary assets. The Figure 2 source is required
+# by the public figure-generation script and is therefore retained explicitly.
+*.docx
+*.pdf
+*.zip
+*.tif
+*.tiff
+*.jpg
+*.jpeg
+*.png
+!/figures/fig02_control_architecture_source.png
+
+# Generated figure copies; regenerate them from code and source data.
+/figures/fig02_control_architecture.png
+/figures/fig03_healthy_control.png
+/figures/fig04_hysteresis_loop.png
+/figures/fig05_branches_recovery.png
