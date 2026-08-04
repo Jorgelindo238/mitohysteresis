@@ -1,0 +1,913 @@
+{
+  "analysis": "decomposed_disturbance_input_phase_closed_continuation",
+  "artifact_files": {
+    "matched_path_comparisons": "decomposed_input_matched_comparisons.csv",
+    "path_rows": "decomposed_input_paths.csv",
+    "summary": "decomposed_input_analysis.json"
+  },
+  "axes": {
+    "u_D": {
+      "all_path_points_phase_closed": true,
+      "ascending_switch_observed": false,
+      "axis": "u_D",
+      "axis_range": [
+        0.0,
+        2.0
+      ],
+      "calibration_status": "uncalibrated_normalized_coordinate",
+      "closed_loop_observed": false,
+      "closure_error_definition": "Dimensionless error normalized to the declared solver closure tolerance; values below 1 pass.",
+      "coarse_step": 0.1,
+      "coarse_transition_brackets": [
+        {
+          "lower": 1.6,
+          "reasons": [
+            "descending_W_crossing",
+            "operational_two_response_indicator_change"
+          ],
+          "upper": 1.7
+        }
+      ],
+      "complete_input_vector": {
+        "active_coordinate": "u_D",
+        "active_range": [
+          0.0,
+          2.0
+        ],
+        "all_other_coordinates": 0.0,
+        "composite_sigma": 0.0,
+        "order": [
+          "u_R",
+          "u_L",
+          "u_D",
+          "u_S",
+          "u_K"
+        ]
+      },
+      "descending_switch_observed": true,
+      "experimentally_operational": false,
+      "field": "impairment",
+      "final_grid": [
+        0.0,
+        0.1,
+        0.2,
+        0.3,
+        0.4,
+        0.5,
+        0.6,
+        0.7,
+        0.8,
+        0.9,
+        1.0,
+        1.1,
+        1.2,
+        1.3,
+        1.4,
+        1.5,
+        1.6,
+        1.625,
+        1.65,
+        1.675,
+        1.7,
+        1.8,
+        1.9,
+        2.0
+      ],
+      "final_transition_brackets": [
+        {
+          "lower": 1.6,
+          "reasons": [
+            "descending_W_crossing",
+            "operational_two_response_indicator_change"
+          ],
+          "upper": 1.625
+        }
+      ],
+      "high_branch_initialization": "The descending path was initialized at the maximum axis value from the model's high_override phase-zero seed. This seed was imposed and was not reached by the ascending single-axis path.",
+      "interpretation": "This single-axis continuation satisfies the prespecified numerical two-response criterion on at least one matched axis value.",
+      "interpretation_guard": "The normalized axis is intervention-facing but remains uncalibrated; the result does not define a biological dose or establish sufficiency outside this deterministic model.",
+      "intervention_facing": true,
+      "label": "impairment or injury drive",
+      "maximum_cycles_to_close": 20,
+      "maximum_endpoint_closure_normalized_to_tolerance": 0.8003206154435981,
+      "maximum_matched_path_gap": {
+        "G_gap": 0.0843969184183091,
+        "P_gap_mV": 63.06233907695837,
+        "W_gap": 0.9601346335658593,
+        "axis_value": 2.0
+      },
+      "maximum_trajectory_closure_normalized_to_tolerance": 0.9825906840563985,
+      "model_pathway": "slow impairment-state target",
+      "n_final_grid_values": 24,
+      "n_phase_closed_path_points": 48,
+      "operational_thresholds": {
+        "strict_P_gap_mV_greater_than": 20.0,
+        "strict_W_gap_greater_than": 0.5
+      },
+      "operational_two_response_criterion_met": true,
+      "qualified_axis_values": [
+        1.625,
+        1.65,
+        1.675,
+        1.7,
+        1.8,
+        1.9,
+        2.0
+      ],
+      "qualified_high_branch_saturation": {
+        "fully_saturated_at_every_qualified_value": true,
+        "maximum_pump_saturation_any_fraction": 1.0,
+        "minimum_pump_saturation_any_fraction": 1.0
+      },
+      "qualified_intervals_on_final_grid": [
+        [
+          1.625,
+          2.0
+        ]
+      ],
+      "refinement_step": 0.025,
+      "same_input_seed_and_floquet_check": {
+        "P_gap_mV": 61.70694528405427,
+        "W_gap": 0.9555667203279944,
+        "axis": "u_D",
+        "axis_value": 1.9,
+        "floquet": {
+          "high_seed_response": {
+            "fd_relative_spectral_change": 5.234525345195186e-09,
+            "multipliers": [
+              {
+                "abs": 0.5447753511842032,
+                "imag": 0.0,
+                "real": 0.5447753511842032
+              },
+              {
+                "abs": 0.2160256755405101,
+                "imag": 0.0,
+                "real": 0.2160256755405101
+              },
+              {
+                "abs": 0.10196482241600241,
+                "imag": 0.0,
+                "real": 0.10196482241600241
+              },
+              {
+                "abs": 9.642742235160894e-10,
+                "imag": 0.0,
+                "real": 9.642742235160894e-10
+              },
+              {
+                "abs": 0.01459508353192284,
+                "imag": 0.0,
+                "real": 0.01459508353192284
+              }
+            ],
+            "refined": true,
+            "refinement_message": "`gtol` termination condition is satisfied.",
+            "refinement_success": true,
+            "scaled_map_residual_max": 3.4770757384450235e-09,
+            "spectral_radius": 0.5447753511842032,
+            "stable": true
+          },
+          "low_seed_response": {
+            "fd_relative_spectral_change": 0.0001236402954183576,
+            "multipliers": [
+              {
+                "abs": 0.45406747727966457,
+                "imag": 0.0,
+                "real": 0.45406747727966457
+              },
+              {
+                "abs": 0.09546723867313425,
+                "imag": 0.0,
+                "real": 0.09546723867313425
+              },
+              {
+                "abs": 2.871631022546712e-06,
+                "imag": 0.0,
+                "real": -2.871631022546712e-06
+              },
+              {
+                "abs": 0.01589428876159076,
+                "imag": 0.0,
+                "real": 0.01589428876159076
+              },
+              {
+                "abs": 0.053898598873868685,
+                "imag": 0.0,
+                "real": 0.053898598873868685
+              }
+            ],
+            "refined": true,
+            "refinement_message": "`xtol` termination condition is satisfied.",
+            "refinement_success": true,
+            "scaled_map_residual_max": 9.932077634292047e-10,
+            "spectral_radius": 0.45406747727966457,
+            "stable": true
+          }
+        },
+        "high_seed_response": {
+          "G_mean": 0.7149986276765897,
+          "P_mean_mV": 118.37787180790004,
+          "W_mean": 0.958994330531335,
+          "closure_error_normalized_to_tolerance": 0.36839079624439375,
+          "cycles_to_close": 6,
+          "phase_state": [
+            108.3998910828747,
+            0.24088804337244935,
+            0.6594395186991081,
+            0.315703395241308,
+            0.9550596731373603
+          ],
+          "pump_saturation_any_fraction": 1.0,
+          "trajectory_closure_normalized_to_tolerance": 0.6826800302699266
+        },
+        "low_seed_response": {
+          "G_mean": 0.7975749405063085,
+          "P_mean_mV": 180.0848170919543,
+          "W_mean": 0.00342761020334064,
+          "closure_error_normalized_to_tolerance": 0.3484020862726912,
+          "cycles_to_close": 9,
+          "phase_state": [
+            159.69097687735828,
+            0.3538595388131976,
+            0.7407526710410486,
+            0.25261524447363143,
+            0.003132862315897182
+          ],
+          "pump_saturation_any_fraction": 0.0,
+          "trajectory_closure_normalized_to_tolerance": 0.767830505430523
+        },
+        "operational_two_response_criterion_met": true,
+        "seed_definition": {
+          "high": "model high_override phase-zero seed",
+          "low": "model low_override phase-zero seed"
+        }
+      },
+      "transition_orbit_summaries": [
+        {
+          "lower_axis_value": 1.6,
+          "lower_orbit_comparison": {
+            "G_gap": 4.531480380987052e-05,
+            "P_gap_mV": 0.0015088377373899675,
+            "W_gap": 6.1418231753493716e-06,
+            "ascending_G_mean": 0.8012387321038146,
+            "ascending_P_mean_mV": 180.2497789545274,
+            "ascending_W_mean": 0.002952237627028107,
+            "ascending_cycles_to_close": 6,
+            "ascending_pump_saturation_any_fraction": 0.0,
+            "axis": "u_D",
+            "axis_label": "impairment or injury drive",
+            "axis_value": 1.6,
+            "both_phase_closed": true,
+            "calibration_status": "uncalibrated_normalized_coordinate",
+            "descending_G_mean": 0.8011934173000047,
+            "descending_P_mean_mV": 180.24827011679,
+            "descending_W_mean": 0.0029583794502034562,
+            "descending_cycles_to_close": 20,
+            "descending_pump_saturation_any_fraction": 0.0,
+            "experimentally_operational": false,
+            "grid_resolution": "coarse",
+            "intervention_facing": true,
+            "operational_two_response_criterion_met": false
+          },
+          "reasons": [
+            "descending_W_crossing",
+            "operational_two_response_indicator_change"
+          ],
+          "upper_axis_value": 1.625,
+          "upper_orbit_comparison": {
+            "G_gap": 0.07332402081678158,
+            "P_gap_mV": 54.662546322718896,
+            "W_gap": 0.927290172328152,
+            "ascending_G_mean": 0.8009370554076577,
+            "ascending_P_mean_mV": 180.23615323758818,
+            "ascending_W_mean": 0.002988636150568637,
+            "ascending_cycles_to_close": 4,
+            "ascending_pump_saturation_any_fraction": 0.0,
+            "axis": "u_D",
+            "axis_label": "impairment or injury drive",
+            "axis_value": 1.625,
+            "both_phase_closed": true,
+            "calibration_status": "uncalibrated_normalized_coordinate",
+            "descending_G_mean": 0.7276130345908761,
+            "descending_P_mean_mV": 125.57360691486929,
+            "descending_W_mean": 0.9302788084787207,
+            "descending_cycles_to_close": 6,
+            "descending_pump_saturation_any_fraction": 1.0,
+            "experimentally_operational": false,
+            "grid_resolution": "refined",
+            "intervention_facing": true,
+            "operational_two_response_criterion_met": true
+          }
+        }
+      ],
+      "upper_boundary_censored": true
+    },
+    "u_K": {
+      "all_path_points_phase_closed": true,
+      "ascending_switch_observed": false,
+      "axis": "u_K",
+      "axis_range": [
+        0.0,
+        2.0
+      ],
+      "calibration_status": "internal_controller_coordinate",
+      "closed_loop_observed": false,
+      "closure_error_definition": "Dimensionless error normalized to the declared solver closure tolerance; values below 1 pass.",
+      "coarse_step": 0.1,
+      "coarse_transition_brackets": [],
+      "complete_input_vector": {
+        "active_coordinate": "u_K",
+        "active_range": [
+          0.0,
+          2.0
+        ],
+        "all_other_coordinates": 0.0,
+        "composite_sigma": 0.0,
+        "order": [
+          "u_R",
+          "u_L",
+          "u_D",
+          "u_S",
+          "u_K"
+        ]
+      },
+      "descending_switch_observed": false,
+      "experimentally_operational": false,
+      "field": "gain_schedule",
+      "final_grid": [
+        0.0,
+        0.1,
+        0.2,
+        0.3,
+        0.4,
+        0.5,
+        0.6,
+        0.7,
+        0.8,
+        0.9,
+        1.0,
+        1.1,
+        1.2,
+        1.3,
+        1.4,
+        1.5,
+        1.6,
+        1.7,
+        1.8,
+        1.9,
+        2.0
+      ],
+      "final_transition_brackets": [],
+      "high_branch_initialization": "The descending path was initialized at the maximum axis value from the model's high_override phase-zero seed. This seed was imposed and was not reached by the ascending single-axis path.",
+      "interpretation": "No matched axis value satisfied both prespecified numerical two-response gaps on the tested grid.",
+      "interpretation_guard": "This is a controller-level coordinate, not a directly calibrated experimental perturbation.",
+      "intervention_facing": false,
+      "label": "controller gain schedule",
+      "maximum_cycles_to_close": 12,
+      "maximum_endpoint_closure_normalized_to_tolerance": 0.42990910954308537,
+      "maximum_matched_path_gap": {
+        "G_gap": 1.374197186676529e-05,
+        "P_gap_mV": 0.00045813846833198113,
+        "W_gap": 8.092913269838568e-07,
+        "axis_value": 0.0
+      },
+      "maximum_trajectory_closure_normalized_to_tolerance": 0.9485749558973596,
+      "model_pathway": "proton-controller gain",
+      "n_final_grid_values": 21,
+      "n_phase_closed_path_points": 42,
+      "operational_thresholds": {
+        "strict_P_gap_mV_greater_than": 20.0,
+        "strict_W_gap_greater_than": 0.5
+      },
+      "operational_two_response_criterion_met": false,
+      "qualified_axis_values": [],
+      "qualified_high_branch_saturation": {
+        "fully_saturated_at_every_qualified_value": false,
+        "maximum_pump_saturation_any_fraction": null,
+        "minimum_pump_saturation_any_fraction": null
+      },
+      "qualified_intervals_on_final_grid": [],
+      "refinement_step": 0.025,
+      "same_input_seed_and_floquet_check": null,
+      "transition_orbit_summaries": [],
+      "upper_boundary_censored": false
+    },
+    "u_L": {
+      "all_path_points_phase_closed": true,
+      "ascending_switch_observed": false,
+      "axis": "u_L",
+      "axis_range": [
+        0.0,
+        2.0
+      ],
+      "calibration_status": "uncalibrated_normalized_coordinate",
+      "closed_loop_observed": false,
+      "closure_error_definition": "Dimensionless error normalized to the declared solver closure tolerance; values below 1 pass.",
+      "coarse_step": 0.1,
+      "coarse_transition_brackets": [],
+      "complete_input_vector": {
+        "active_coordinate": "u_L",
+        "active_range": [
+          0.0,
+          2.0
+        ],
+        "all_other_coordinates": 0.0,
+        "composite_sigma": 0.0,
+        "order": [
+          "u_R",
+          "u_L",
+          "u_D",
+          "u_S",
+          "u_K"
+        ]
+      },
+      "descending_switch_observed": false,
+      "experimentally_operational": false,
+      "field": "proton_leak",
+      "final_grid": [
+        0.0,
+        0.1,
+        0.2,
+        0.3,
+        0.4,
+        0.5,
+        0.6,
+        0.7,
+        0.8,
+        0.9,
+        1.0,
+        1.1,
+        1.2,
+        1.3,
+        1.4,
+        1.5,
+        1.6,
+        1.7,
+        1.8,
+        1.9,
+        2.0
+      ],
+      "final_transition_brackets": [],
+      "high_branch_initialization": "The descending path was initialized at the maximum axis value from the model's high_override phase-zero seed. This seed was imposed and was not reached by the ascending single-axis path.",
+      "interpretation": "No matched axis value satisfied both prespecified numerical two-response gaps on the tested grid.",
+      "interpretation_guard": "The normalized axis is intervention-facing but remains uncalibrated; the result does not define a biological dose or establish sufficiency outside this deterministic model.",
+      "intervention_facing": true,
+      "label": "proton-leak drive",
+      "maximum_cycles_to_close": 12,
+      "maximum_endpoint_closure_normalized_to_tolerance": 0.42990910954308537,
+      "maximum_matched_path_gap": {
+        "G_gap": 1.4456782865046591e-05,
+        "P_gap_mV": 0.0004824678026125184,
+        "W_gap": 8.521807780389936e-07,
+        "axis_value": 0.0
+      },
+      "maximum_trajectory_closure_normalized_to_tolerance": 0.9485749558973596,
+      "model_pathway": "proton-leak flux",
+      "n_final_grid_values": 21,
+      "n_phase_closed_path_points": 42,
+      "operational_thresholds": {
+        "strict_P_gap_mV_greater_than": 20.0,
+        "strict_W_gap_greater_than": 0.5
+      },
+      "operational_two_response_criterion_met": false,
+      "qualified_axis_values": [],
+      "qualified_high_branch_saturation": {
+        "fully_saturated_at_every_qualified_value": false,
+        "maximum_pump_saturation_any_fraction": null,
+        "minimum_pump_saturation_any_fraction": null
+      },
+      "qualified_intervals_on_final_grid": [],
+      "refinement_step": 0.025,
+      "same_input_seed_and_floquet_check": null,
+      "transition_orbit_summaries": [],
+      "upper_boundary_censored": false
+    },
+    "u_R": {
+      "all_path_points_phase_closed": true,
+      "ascending_switch_observed": false,
+      "axis": "u_R",
+      "axis_range": [
+        0.0,
+        2.0
+      ],
+      "calibration_status": "uncalibrated_normalized_coordinate",
+      "closed_loop_observed": false,
+      "closure_error_definition": "Dimensionless error normalized to the declared solver closure tolerance; values below 1 pass.",
+      "coarse_step": 0.1,
+      "coarse_transition_brackets": [],
+      "complete_input_vector": {
+        "active_coordinate": "u_R",
+        "active_range": [
+          0.0,
+          2.0
+        ],
+        "all_other_coordinates": 0.0,
+        "composite_sigma": 0.0,
+        "order": [
+          "u_R",
+          "u_L",
+          "u_D",
+          "u_S",
+          "u_K"
+        ]
+      },
+      "descending_switch_observed": false,
+      "experimentally_operational": false,
+      "field": "respiratory_loss",
+      "final_grid": [
+        0.0,
+        0.1,
+        0.2,
+        0.3,
+        0.4,
+        0.5,
+        0.6,
+        0.7,
+        0.8,
+        0.9,
+        1.0,
+        1.1,
+        1.2,
+        1.3,
+        1.4,
+        1.5,
+        1.6,
+        1.7,
+        1.8,
+        1.9,
+        2.0
+      ],
+      "final_transition_brackets": [],
+      "high_branch_initialization": "The descending path was initialized at the maximum axis value from the model's high_override phase-zero seed. This seed was imposed and was not reached by the ascending single-axis path.",
+      "interpretation": "No matched axis value satisfied both prespecified numerical two-response gaps on the tested grid.",
+      "interpretation_guard": "The normalized axis is intervention-facing but remains uncalibrated; the result does not define a biological dose or establish sufficiency outside this deterministic model.",
+      "intervention_facing": true,
+      "label": "respiratory-availability loss",
+      "maximum_cycles_to_close": 13,
+      "maximum_endpoint_closure_normalized_to_tolerance": 0.42990910954308537,
+      "maximum_matched_path_gap": {
+        "G_gap": 1.603654040982505e-05,
+        "P_gap_mV": 0.0005360162687395587,
+        "W_gap": 9.471270904807746e-07,
+        "axis_value": 0.0
+      },
+      "maximum_trajectory_closure_normalized_to_tolerance": 0.9485749558973596,
+      "model_pathway": "redox availability and proton-pump flux",
+      "n_final_grid_values": 21,
+      "n_phase_closed_path_points": 42,
+      "operational_thresholds": {
+        "strict_P_gap_mV_greater_than": 20.0,
+        "strict_W_gap_greater_than": 0.5
+      },
+      "operational_two_response_criterion_met": false,
+      "qualified_axis_values": [],
+      "qualified_high_branch_saturation": {
+        "fully_saturated_at_every_qualified_value": false,
+        "maximum_pump_saturation_any_fraction": null,
+        "minimum_pump_saturation_any_fraction": null
+      },
+      "qualified_intervals_on_final_grid": [],
+      "refinement_step": 0.025,
+      "same_input_seed_and_floquet_check": null,
+      "transition_orbit_summaries": [],
+      "upper_boundary_censored": false
+    },
+    "u_S": {
+      "all_path_points_phase_closed": true,
+      "ascending_switch_observed": true,
+      "axis": "u_S",
+      "axis_range": [
+        0.0,
+        2.0
+      ],
+      "calibration_status": "internal_controller_coordinate",
+      "closed_loop_observed": true,
+      "closure_error_definition": "Dimensionless error normalized to the declared solver closure tolerance; values below 1 pass.",
+      "coarse_step": 0.1,
+      "coarse_transition_brackets": [
+        {
+          "lower": 0.1,
+          "reasons": [
+            "descending_W_crossing",
+            "operational_two_response_indicator_change"
+          ],
+          "upper": 0.2
+        },
+        {
+          "lower": 0.6,
+          "reasons": [
+            "ascending_W_crossing",
+            "operational_two_response_indicator_change"
+          ],
+          "upper": 0.7
+        }
+      ],
+      "complete_input_vector": {
+        "active_coordinate": "u_S",
+        "active_range": [
+          0.0,
+          2.0
+        ],
+        "all_other_coordinates": 0.0,
+        "composite_sigma": 0.0,
+        "order": [
+          "u_R",
+          "u_L",
+          "u_D",
+          "u_S",
+          "u_K"
+        ]
+      },
+      "descending_switch_observed": true,
+      "experimentally_operational": false,
+      "field": "selector_bias",
+      "final_grid": [
+        0.0,
+        0.1,
+        0.125,
+        0.15,
+        0.175,
+        0.2,
+        0.3,
+        0.4,
+        0.5,
+        0.6,
+        0.625,
+        0.65,
+        0.675,
+        0.7,
+        0.8,
+        0.9,
+        1.0,
+        1.1,
+        1.2,
+        1.3,
+        1.4,
+        1.5,
+        1.6,
+        1.7,
+        1.8,
+        1.9,
+        2.0
+      ],
+      "final_transition_brackets": [
+        {
+          "lower": 0.15,
+          "reasons": [
+            "descending_W_crossing",
+            "operational_two_response_indicator_change"
+          ],
+          "upper": 0.175
+        },
+        {
+          "lower": 0.625,
+          "reasons": [
+            "ascending_W_crossing",
+            "operational_two_response_indicator_change"
+          ],
+          "upper": 0.65
+        }
+      ],
+      "high_branch_initialization": "The descending path was initialized at the maximum axis value from the model's high_override phase-zero seed. This seed was imposed and was not reached by the ascending single-axis path.",
+      "interpretation": "This single-axis continuation satisfies the prespecified numerical two-response criterion on at least one matched axis value.",
+      "interpretation_guard": "This is a controller-level coordinate, not a directly calibrated experimental perturbation.",
+      "intervention_facing": false,
+      "label": "selector bias",
+      "maximum_cycles_to_close": 18,
+      "maximum_endpoint_closure_normalized_to_tolerance": 0.49663203552595225,
+      "maximum_matched_path_gap": {
+        "G_gap": 0.08638691651547714,
+        "P_gap_mV": 64.48826087932846,
+        "W_gap": 0.9778939445764763,
+        "axis_value": 0.3
+      },
+      "maximum_trajectory_closure_normalized_to_tolerance": 0.9571240866804548,
+      "model_pathway": "latent selector-state target",
+      "n_final_grid_values": 27,
+      "n_phase_closed_path_points": 54,
+      "operational_thresholds": {
+        "strict_P_gap_mV_greater_than": 20.0,
+        "strict_W_gap_greater_than": 0.5
+      },
+      "operational_two_response_criterion_met": true,
+      "qualified_axis_values": [
+        0.175,
+        0.2,
+        0.3,
+        0.4,
+        0.5,
+        0.6,
+        0.625
+      ],
+      "qualified_high_branch_saturation": {
+        "fully_saturated_at_every_qualified_value": true,
+        "maximum_pump_saturation_any_fraction": 1.0,
+        "minimum_pump_saturation_any_fraction": 1.0
+      },
+      "qualified_intervals_on_final_grid": [
+        [
+          0.175,
+          0.625
+        ]
+      ],
+      "refinement_step": 0.025,
+      "same_input_seed_and_floquet_check": null,
+      "transition_orbit_summaries": [
+        {
+          "lower_axis_value": 0.15,
+          "lower_orbit_comparison": {
+            "G_gap": 7.569402977081197e-06,
+            "P_gap_mV": 0.0002652089713137684,
+            "W_gap": 1.135608977589908e-06,
+            "ascending_G_mean": 0.8208095999345483,
+            "ascending_P_mean_mV": 181.10530687010478,
+            "ascending_W_mean": 0.003251358771971368,
+            "ascending_cycles_to_close": 4,
+            "ascending_pump_saturation_any_fraction": 0.0,
+            "axis": "u_S",
+            "axis_label": "selector bias",
+            "axis_value": 0.15,
+            "both_phase_closed": true,
+            "calibration_status": "internal_controller_coordinate",
+            "descending_G_mean": 0.8208020305315712,
+            "descending_P_mean_mV": 181.10504166113347,
+            "descending_W_mean": 0.003252494380948958,
+            "descending_cycles_to_close": 18,
+            "descending_pump_saturation_any_fraction": 0.0,
+            "experimentally_operational": false,
+            "grid_resolution": "refined",
+            "intervention_facing": false,
+            "operational_two_response_criterion_met": false
+          },
+          "reasons": [
+            "descending_W_crossing",
+            "operational_two_response_indicator_change"
+          ],
+          "upper_axis_value": 0.175,
+          "upper_orbit_comparison": {
+            "G_gap": 0.07597087665660773,
+            "P_gap_mV": 56.680090847548485,
+            "W_gap": 0.950503276770725,
+            "ascending_G_mean": 0.8207979104284613,
+            "ascending_P_mean_mV": 181.0964944217054,
+            "ascending_W_mean": 0.0037749659758582435,
+            "ascending_cycles_to_close": 4,
+            "ascending_pump_saturation_any_fraction": 0.0,
+            "axis": "u_S",
+            "axis_label": "selector bias",
+            "axis_value": 0.175,
+            "both_phase_closed": true,
+            "calibration_status": "internal_controller_coordinate",
+            "descending_G_mean": 0.7448270337718536,
+            "descending_P_mean_mV": 124.4164035741569,
+            "descending_W_mean": 0.9542782427465832,
+            "descending_cycles_to_close": 6,
+            "descending_pump_saturation_any_fraction": 1.0,
+            "experimentally_operational": false,
+            "grid_resolution": "refined",
+            "intervention_facing": false,
+            "operational_two_response_criterion_met": true
+          }
+        },
+        {
+          "lower_axis_value": 0.625,
+          "lower_orbit_comparison": {
+            "G_gap": 0.08871532127263748,
+            "P_gap_mV": 66.24750425691617,
+            "W_gap": 0.9011276700328555,
+            "ascending_G_mean": 0.8185686870220045,
+            "ascending_P_mean_mV": 179.43218537026203,
+            "ascending_W_mean": 0.09711673494098676,
+            "ascending_cycles_to_close": 7,
+            "ascending_pump_saturation_any_fraction": 0.0,
+            "axis": "u_S",
+            "axis_label": "selector bias",
+            "axis_value": 0.625,
+            "both_phase_closed": true,
+            "calibration_status": "internal_controller_coordinate",
+            "descending_G_mean": 0.729853365749367,
+            "descending_P_mean_mV": 113.18468111334586,
+            "descending_W_mean": 0.9982444049738423,
+            "descending_cycles_to_close": 4,
+            "descending_pump_saturation_any_fraction": 1.0,
+            "experimentally_operational": false,
+            "grid_resolution": "refined",
+            "intervention_facing": false,
+            "operational_two_response_criterion_met": true
+          },
+          "reasons": [
+            "ascending_W_crossing",
+            "operational_two_response_indicator_change"
+          ],
+          "upper_axis_value": 0.65,
+          "upper_orbit_comparison": {
+            "G_gap": 3.139146483666089e-05,
+            "P_gap_mV": 0.005017568449261489,
+            "W_gap": 2.007194390474254e-06,
+            "ascending_G_mean": 0.7297937774400362,
+            "ascending_P_mean_mV": 113.12147485994971,
+            "ascending_W_mean": 0.998486259828922,
+            "ascending_cycles_to_close": 14,
+            "ascending_pump_saturation_any_fraction": 1.0,
+            "axis": "u_S",
+            "axis_label": "selector bias",
+            "axis_value": 0.65,
+            "both_phase_closed": true,
+            "calibration_status": "internal_controller_coordinate",
+            "descending_G_mean": 0.7297623859751995,
+            "descending_P_mean_mV": 113.11645729150045,
+            "descending_W_mean": 0.9984882670233125,
+            "descending_cycles_to_close": 4,
+            "descending_pump_saturation_any_fraction": 1.0,
+            "experimentally_operational": false,
+            "grid_resolution": "refined",
+            "intervention_facing": false,
+            "operational_two_response_criterion_met": false
+          }
+        }
+      ],
+      "upper_boundary_censored": false
+    }
+  },
+  "design": {
+    "ascending_initialization": "low_override phase-zero seed at the minimum axis value",
+    "axis_range": [
+      0.0,
+      2.0
+    ],
+    "closure_error_reporting": "Endpoint and successive-waveform closure values are dimensionless errors normalized to the declared closure tolerances; values below 1 pass.",
+    "coarse_step": 0.1,
+    "descending_initialization": "high_override phase-zero seed at the maximum axis value",
+    "maximum_cycles": 160,
+    "operational_two_response_criterion": "strict W gap > 0.5 and strict P gap > 20.0 mV at the same axis value",
+    "parallel_axis_workers": 4,
+    "phase_grid_points": 49,
+    "refinement_step": 0.025,
+    "solver": "RK45",
+    "solver_atol": 1e-08,
+    "solver_max_step_h": 0.5,
+    "solver_rtol": 1e-06,
+    "tested_axes": [
+      "u_R",
+      "u_L",
+      "u_D",
+      "u_S",
+      "u_K"
+    ],
+    "transition_bracket_definition": "crossing of W=0.5 on either path or a change in the matched-path two-response indicator",
+    "warm_start": "final state of the preceding phase-closed point"
+  },
+  "diagonal_composite_definition": {
+    "gain_schedule": 1.0,
+    "impairment": 1.0,
+    "proton_leak": 1.0,
+    "respiratory_loss": 1.0,
+    "selector_bias": 1.0
+  },
+  "global_interpretation_guard": "These deterministic normalized coordinates are not calibrated doses. Path separation is a model property under the declared seeds, bounds, solver and thresholds; it is not evidence that an intervention is biologically sufficient or that untested initial states share the same basin structure.",
+  "input_definition": {
+    "u_D": {
+      "calibration_status": "uncalibrated_normalized_coordinate",
+      "experimentally_operational": false,
+      "field": "impairment",
+      "intervention_facing": true,
+      "label": "impairment or injury drive",
+      "model_pathway": "slow impairment-state target"
+    },
+    "u_K": {
+      "calibration_status": "internal_controller_coordinate",
+      "experimentally_operational": false,
+      "field": "gain_schedule",
+      "intervention_facing": false,
+      "label": "controller gain schedule",
+      "model_pathway": "proton-controller gain"
+    },
+    "u_L": {
+      "calibration_status": "uncalibrated_normalized_coordinate",
+      "experimentally_operational": false,
+      "field": "proton_leak",
+      "intervention_facing": true,
+      "label": "proton-leak drive",
+      "model_pathway": "proton-leak flux"
+    },
+    "u_R": {
+      "calibration_status": "uncalibrated_normalized_coordinate",
+      "experimentally_operational": false,
+      "field": "respiratory_loss",
+      "intervention_facing": true,
+      "label": "respiratory-availability loss",
+      "model_pathway": "redox availability and proton-pump flux"
+    },
+    "u_S": {
+      "calibration_status": "internal_controller_coordinate",
+      "experimentally_operational": false,
+      "field": "selector_bias",
+      "intervention_facing": false,
+      "label": "selector bias",
+      "model_pathway": "latent selector-state target"
+    }
+  },
+  "model_version": "1.0.0",
+  "schema_version": "1.0"
+}

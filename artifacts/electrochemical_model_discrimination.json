@@ -1,0 +1,1513 @@
+{
+  "analysis": "electrochemical-model-discrimination-v2",
+  "status": "synthetic-mechanism-discrimination-not-biological-validation",
+  "extended_identifiability_outputs_refreshed_in_this_run": true,
+  "synthetic_truth": "two_threshold_relay",
+  "fixed_structural_scenario": {
+    "basal_pump_fraction": 0.05,
+    "basal_fraction_fitted": false,
+    "normalized_source_law": "b0 + (1-b0) q (1 + k_c s_c)"
+  },
+  "calibration_protocols": [
+    "comparison_leak_pulse",
+    "comparison_source_pulse"
+  ],
+  "calibration_design": {
+    "duration_cycles_per_protocol": 1,
+    "sample_times_per_observable_per_protocol": 32,
+    "conditioned_on_observed_initial_states": true,
+    "conditioned_on_observed_initial_controller_state": true,
+    "deterministic_starts_per_family": 5,
+    "maximum_function_evaluations_per_start": 120,
+    "parameter_bounds": "broad phenomenological ranges; stored per family"
+  },
+  "heldout_protocols": [
+    "heldout_source_triangle",
+    "heldout_mixed_sequence"
+  ],
+  "observation_noise_model": {
+    "delta_psi_sd_v": 0.002,
+    "delta_pH_sd": 0.02,
+    "independent_gaussian": true
+  },
+  "ranked_controller_families": [
+    "two_threshold_relay",
+    "memoryless_sigmoid",
+    "single_threshold_relaxation"
+  ],
+  "controller_fits": {
+    "two_threshold_relay": {
+      "controller_kind": "two_threshold_relay",
+      "ranked_candidate": true,
+      "fitted_parameter_names": [
+        "electrical_storage_time",
+        "chemical_storage_time",
+        "proton_leak_conductance",
+        "atp_load_conductance",
+        "cell_cycle_pump_gain",
+        "controller_center_v",
+        "controller_width_v"
+      ],
+      "fitted_plant_parameters": {
+        "electrical_storage_time": 2.027934034709894,
+        "chemical_storage_time": 5.357908495634538,
+        "proton_leak_conductance": 0.31042174594476385,
+        "atp_load_conductance": 0.6923966416780418,
+        "cell_cycle_pump_gain": 0.6484814446627442
+      },
+      "settings": {
+        "center_v": 0.17267767529807854,
+        "width_v": 0.03622408456120836,
+        "sigmoid_slope_v": 0.006,
+        "relaxation_time_cycles": 0.08
+      },
+      "calibration_weighted_rss": 123.7982406341647,
+      "calibration_gaussian_nll": -468.58113807914117,
+      "calibration_observation_count": 128,
+      "fitted_parameter_count": 7,
+      "fixed_structural_parameters": {
+        "basal_pump_fraction": 0.05,
+        "pump_reversal_v": 0.24,
+        "electrical_partition": 0.78,
+        "reference_voltage_v": 1.0
+      },
+      "fit_parameter_bounds": {
+        "electrical_storage_time": {
+          "lower": 0.2,
+          "upper": 10.0
+        },
+        "chemical_storage_time": {
+          "lower": 0.5,
+          "upper": 30.0
+        },
+        "proton_leak_conductance": {
+          "lower": 0.001,
+          "upper": 2.0
+        },
+        "atp_load_conductance": {
+          "lower": 0.001,
+          "upper": 5.0
+        },
+        "cell_cycle_pump_gain": {
+          "lower": 0.0,
+          "upper": 3.0
+        },
+        "controller_center_v": {
+          "lower": 0.1,
+          "upper": 0.23
+        },
+        "controller_width_v": {
+          "lower": 0.001,
+          "upper": 0.14
+        }
+      },
+      "selected_fit_fraction_to_nearest_bound": {
+        "electrical_storage_time": 0.18652388109284634,
+        "chemical_storage_time": 0.1646748642587979,
+        "proton_leak_conductance": 0.15478826710593488,
+        "atp_load_conductance": 0.1383069897335551,
+        "cell_cycle_pump_gain": 0.21616048155424805,
+        "controller_center_v": 0.44094095924554977,
+        "controller_width_v": 0.253410680296463
+      },
+      "deterministic_multistart": [
+        {
+          "start_index": 0,
+          "initial_values": {
+            "electrical_storage_time": 1.76,
+            "chemical_storage_time": 5.940000000000001,
+            "proton_leak_conductance": 0.24640000000000004,
+            "atp_load_conductance": 0.738,
+            "cell_cycle_pump_gain": 0.55,
+            "controller_center_v": 0.16559999999999997,
+            "controller_width_v": 0.039200000000000006
+          },
+          "final_values": {
+            "electrical_storage_time": 1.9189608752585332,
+            "chemical_storage_time": 5.201780861695501,
+            "proton_leak_conductance": 0.24632357107122588,
+            "atp_load_conductance": 0.7434918566799705,
+            "cell_cycle_pump_gain": 0.5065142445182695,
+            "controller_center_v": 0.1724041832701626,
+            "controller_width_v": 0.035828240045482296
+          },
+          "calibration_weighted_rss": 124.68580285727293,
+          "optimizer_success": true,
+          "optimizer_status": 3,
+          "function_evaluations": 11,
+          "message": "`xtol` termination condition is satisfied."
+        },
+        {
+          "start_index": 1,
+          "initial_values": {
+            "electrical_storage_time": 2.24,
+            "chemical_storage_time": 4.86,
+            "proton_leak_conductance": 0.198,
+            "atp_load_conductance": 0.902,
+            "cell_cycle_pump_gain": 0.44,
+            "controller_center_v": 0.1794,
+            "controller_width_v": 0.030800000000000004
+          },
+          "final_values": {
+            "electrical_storage_time": 2.027934034709894,
+            "chemical_storage_time": 5.357908495634538,
+            "proton_leak_conductance": 0.31042174594476385,
+            "atp_load_conductance": 0.6923966416780418,
+            "cell_cycle_pump_gain": 0.6484814446627442,
+            "controller_center_v": 0.17267767529807854,
+            "controller_width_v": 0.03622408456120836
+          },
+          "calibration_weighted_rss": 123.7982406341647,
+          "optimizer_success": true,
+          "optimizer_status": 3,
+          "function_evaluations": 13,
+          "message": "`xtol` termination condition is satisfied."
+        },
+        {
+          "start_index": 2,
+          "initial_values": {
+            "electrical_storage_time": 2.6500000000000004,
+            "chemical_storage_time": 22.625,
+            "proton_leak_conductance": 1.5002499999999999,
+            "atp_load_conductance": 1.2507499999999998,
+            "cell_cycle_pump_gain": 2.25,
+            "controller_center_v": 0.165,
+            "controller_width_v": 0.10525000000000001
+          },
+          "final_values": {
+            "electrical_storage_time": 3.701688846426734,
+            "chemical_storage_time": 9.719520219175731,
+            "proton_leak_conductance": 1.3993649666934804,
+            "atp_load_conductance": 0.2238799311350913,
+            "cell_cycle_pump_gain": 0.10607363520715424,
+            "controller_center_v": 0.20318775523675583,
+            "controller_width_v": 0.07116609465778943
+          },
+          "calibration_weighted_rss": 761.4757055015397,
+          "optimizer_success": true,
+          "optimizer_status": 3,
+          "function_evaluations": 14,
+          "message": "`xtol` termination condition is satisfied."
+        },
+        {
+          "start_index": 3,
+          "initial_values": {
+            "electrical_storage_time": 7.550000000000001,
+            "chemical_storage_time": 7.875,
+            "proton_leak_conductance": 0.50075,
+            "atp_load_conductance": 3.75025,
+            "cell_cycle_pump_gain": 0.75,
+            "controller_center_v": 0.1975,
+            "controller_width_v": 0.035750000000000004
+          },
+          "final_values": {
+            "electrical_storage_time": 3.8466096726548256,
+            "chemical_storage_time": 10.02862154520362,
+            "proton_leak_conductance": 1.4937486006694103,
+            "atp_load_conductance": 0.07800216291636275,
+            "cell_cycle_pump_gain": 0.12727878760829872,
+            "controller_center_v": 0.2025660529061573,
+            "controller_width_v": 0.07133485397471158
+          },
+          "calibration_weighted_rss": 760.1721881464775,
+          "optimizer_success": true,
+          "optimizer_status": 3,
+          "function_evaluations": 16,
+          "message": "`xtol` termination condition is satisfied."
+        },
+        {
+          "start_index": 4,
+          "initial_values": {
+            "electrical_storage_time": 5.1000000000000005,
+            "chemical_storage_time": 15.25,
+            "proton_leak_conductance": 1.0005,
+            "atp_load_conductance": 2.5004999999999997,
+            "cell_cycle_pump_gain": 1.5,
+            "controller_center_v": 0.165,
+            "controller_width_v": 0.07050000000000001
+          },
+          "final_values": {
+            "electrical_storage_time": 3.6771835115780527,
+            "chemical_storage_time": 9.649999414010393,
+            "proton_leak_conductance": 1.355607206511579,
+            "atp_load_conductance": 0.23141356595209311,
+            "cell_cycle_pump_gain": 0.05629682726024638,
+            "controller_center_v": 0.20341381755754903,
+            "controller_width_v": 0.07232232855889682
+          },
+          "calibration_weighted_rss": 760.6540128950347,
+          "optimizer_success": true,
+          "optimizer_status": 3,
+          "function_evaluations": 14,
+          "message": "`xtol` termination condition is satisfied."
+        }
+      ],
+      "selected_start_index": 1,
+      "optimizer_success": true,
+      "fit_conditioning": "conditional on the declared observed synthetic initial DeltaPsi_m, Delta pH, and controller state for each one-cycle calibration transient; 5 bounded deterministic starts over broad phenomenological ranges reduce initialization and boundary bias but do not establish a global optimum"
+    },
+    "memoryless_sigmoid": {
+      "controller_kind": "memoryless_sigmoid",
+      "ranked_candidate": true,
+      "fitted_parameter_names": [
+        "electrical_storage_time",
+        "chemical_storage_time",
+        "proton_leak_conductance",
+        "atp_load_conductance",
+        "cell_cycle_pump_gain",
+        "controller_center_v",
+        "sigmoid_slope_v"
+      ],
+      "fitted_plant_parameters": {
+        "electrical_storage_time": 0.7773080243806416,
+        "chemical_storage_time": 2.23936652223922,
+        "proton_leak_conductance": 1.1114521915079572,
+        "atp_load_conductance": 1.0359423145326054,
+        "cell_cycle_pump_gain": 0.49467610416943225
+      },
+      "settings": {
+        "center_v": 0.18741572858502903,
+        "width_v": 0.035,
+        "sigmoid_slope_v": 0.001189220321607419,
+        "relaxation_time_cycles": 0.08
+      },
+      "calibration_weighted_rss": 529.1863423760699,
+      "calibration_gaussian_nll": -265.88708720818863,
+      "calibration_observation_count": 128,
+      "fitted_parameter_count": 7,
+      "fixed_structural_parameters": {
+        "basal_pump_fraction": 0.05,
+        "pump_reversal_v": 0.24,
+        "electrical_partition": 0.78,
+        "reference_voltage_v": 1.0
+      },
+      "fit_parameter_bounds": {
+        "electrical_storage_time": {
+          "lower": 0.2,
+          "upper": 10.0
+        },
+        "chemical_storage_time": {
+          "lower": 0.5,
+          "upper": 30.0
+        },
+        "proton_leak_conductance": {
+          "lower": 0.001,
+          "upper": 2.0
+        },
+        "atp_load_conductance": {
+          "lower": 0.001,
+          "upper": 5.0
+        },
+        "cell_cycle_pump_gain": {
+          "lower": 0.0,
+          "upper": 3.0
+        },
+        "controller_center_v": {
+          "lower": 0.005,
+          "upper": 0.235
+        },
+        "sigmoid_slope_v": {
+          "lower": 0.0001,
+          "upper": 0.2
+        }
+      },
+      "selected_fit_fraction_to_nearest_bound": {
+        "electrical_storage_time": 0.05890898207965731,
+        "chemical_storage_time": 0.0589615770250583,
+        "proton_leak_conductance": 0.4444961523221825,
+        "atp_load_conductance": 0.20702986888029717,
+        "cell_cycle_pump_gain": 0.1648920347231441,
+        "controller_center_v": 0.20688813658683028,
+        "sigmoid_slope_v": 0.005448826021047618
+      },
+      "deterministic_multistart": [
+        {
+          "start_index": 0,
+          "initial_values": {
+            "electrical_storage_time": 1.76,
+            "chemical_storage_time": 5.940000000000001,
+            "proton_leak_conductance": 0.24640000000000004,
+            "atp_load_conductance": 0.738,
+            "cell_cycle_pump_gain": 0.55,
+            "controller_center_v": 0.16559999999999997,
+            "sigmoid_slope_v": 0.006720000000000001
+          },
+          "final_values": {
+            "electrical_storage_time": 0.4451582931974445,
+            "chemical_storage_time": 1.2591638742896338,
+            "proton_leak_conductance": 0.6521672862165432,
+            "atp_load_conductance": 0.6664800567069538,
+            "cell_cycle_pump_gain": 0.5213607774798185,
+            "controller_center_v": 0.23493402286300683,
+            "sigmoid_slope_v": 0.19996493032092205
+          },
+          "calibration_weighted_rss": 551.7230988627053,
+          "optimizer_success": true,
+          "optimizer_status": 2,
+          "function_evaluations": 37,
+          "message": "`ftol` termination condition is satisfied."
+        },
+        {
+          "start_index": 1,
+          "initial_values": {
+            "electrical_storage_time": 2.24,
+            "chemical_storage_time": 4.86,
+            "proton_leak_conductance": 0.198,
+            "atp_load_conductance": 0.902,
+            "cell_cycle_pump_gain": 0.44,
+            "controller_center_v": 0.1794,
+            "sigmoid_slope_v": 0.00528
+          },
+          "final_values": {
+            "electrical_storage_time": 0.7773080243806416,
+            "chemical_storage_time": 2.23936652223922,
+            "proton_leak_conductance": 1.1114521915079572,
+            "atp_load_conductance": 1.0359423145326054,
+            "cell_cycle_pump_gain": 0.49467610416943225,
+            "controller_center_v": 0.18741572858502903,
+            "sigmoid_slope_v": 0.001189220321607419
+          },
+          "calibration_weighted_rss": 529.1863423760699,
+          "optimizer_success": true,
+          "optimizer_status": 3,
+          "function_evaluations": 59,
+          "message": "`xtol` termination condition is satisfied."
+        },
+        {
+          "start_index": 2,
+          "initial_values": {
+            "electrical_storage_time": 2.6500000000000004,
+            "chemical_storage_time": 22.625,
+            "proton_leak_conductance": 1.5002499999999999,
+            "atp_load_conductance": 1.2507499999999998,
+            "cell_cycle_pump_gain": 2.25,
+            "controller_center_v": 0.12,
+            "sigmoid_slope_v": 0.15002500000000002
+          },
+          "final_values": {
+            "electrical_storage_time": 0.7783519440734178,
+            "chemical_storage_time": 2.2424724320374216,
+            "proton_leak_conductance": 1.1268016154308338,
+            "atp_load_conductance": 1.021131013069718,
+            "cell_cycle_pump_gain": 0.5034808462976533,
+            "controller_center_v": 0.18819395144660153,
+            "sigmoid_slope_v": 0.0014489683545552434
+          },
+          "calibration_weighted_rss": 529.5065444760114,
+          "optimizer_success": true,
+          "optimizer_status": 2,
+          "function_evaluations": 44,
+          "message": "`ftol` termination condition is satisfied."
+        },
+        {
+          "start_index": 3,
+          "initial_values": {
+            "electrical_storage_time": 7.550000000000001,
+            "chemical_storage_time": 7.875,
+            "proton_leak_conductance": 0.50075,
+            "atp_load_conductance": 3.75025,
+            "cell_cycle_pump_gain": 0.75,
+            "controller_center_v": 0.1775,
+            "sigmoid_slope_v": 0.05007500000000001
+          },
+          "final_values": {
+            "electrical_storage_time": 0.7792029759164535,
+            "chemical_storage_time": 2.23522681731793,
+            "proton_leak_conductance": 1.154403633372445,
+            "atp_load_conductance": 0.9960528092298165,
+            "cell_cycle_pump_gain": 0.5218407722244813,
+            "controller_center_v": 0.18830096938347915,
+            "sigmoid_slope_v": 0.001485293772877043
+          },
+          "calibration_weighted_rss": 529.6050455154858,
+          "optimizer_success": true,
+          "optimizer_status": 2,
+          "function_evaluations": 35,
+          "message": "`ftol` termination condition is satisfied."
+        },
+        {
+          "start_index": 4,
+          "initial_values": {
+            "electrical_storage_time": 5.1000000000000005,
+            "chemical_storage_time": 15.25,
+            "proton_leak_conductance": 1.0005,
+            "atp_load_conductance": 2.5004999999999997,
+            "cell_cycle_pump_gain": 1.5,
+            "controller_center_v": 0.12,
+            "sigmoid_slope_v": 0.10005000000000001
+          },
+          "final_values": {
+            "electrical_storage_time": 0.7783171491663988,
+            "chemical_storage_time": 2.245241015792906,
+            "proton_leak_conductance": 1.1317088657314662,
+            "atp_load_conductance": 1.0167783645586699,
+            "cell_cycle_pump_gain": 0.5070348152729262,
+            "controller_center_v": 0.18798588578812178,
+            "sigmoid_slope_v": 0.0013790810732800967
+          },
+          "calibration_weighted_rss": 529.3885982507406,
+          "optimizer_success": true,
+          "optimizer_status": 2,
+          "function_evaluations": 48,
+          "message": "`ftol` termination condition is satisfied."
+        }
+      ],
+      "selected_start_index": 1,
+      "optimizer_success": true,
+      "fit_conditioning": "conditional on the declared observed synthetic initial DeltaPsi_m, Delta pH, and controller state for each one-cycle calibration transient; 5 bounded deterministic starts over broad phenomenological ranges reduce initialization and boundary bias but do not establish a global optimum"
+    },
+    "single_threshold_relaxation": {
+      "controller_kind": "single_threshold_relaxation",
+      "ranked_candidate": true,
+      "fitted_parameter_names": [
+        "electrical_storage_time",
+        "chemical_storage_time",
+        "proton_leak_conductance",
+        "atp_load_conductance",
+        "cell_cycle_pump_gain",
+        "controller_center_v",
+        "sigmoid_slope_v",
+        "relaxation_time_cycles"
+      ],
+      "fitted_plant_parameters": {
+        "electrical_storage_time": 0.9851461260858697,
+        "chemical_storage_time": 2.487447127978994,
+        "proton_leak_conductance": 0.4055809599509983,
+        "atp_load_conductance": 0.0017900707618972106,
+        "cell_cycle_pump_gain": 0.000763888983360404
+      },
+      "settings": {
+        "center_v": 0.16061175617446588,
+        "width_v": 0.035,
+        "sigmoid_slope_v": 0.0027673288042848743,
+        "relaxation_time_cycles": 0.19283444488099866
+      },
+      "calibration_weighted_rss": 274.81183588539255,
+      "calibration_gaussian_nll": -393.07434045352727,
+      "calibration_observation_count": 128,
+      "fitted_parameter_count": 8,
+      "fixed_structural_parameters": {
+        "basal_pump_fraction": 0.05,
+        "pump_reversal_v": 0.24,
+        "electrical_partition": 0.78,
+        "reference_voltage_v": 1.0
+      },
+      "fit_parameter_bounds": {
+        "electrical_storage_time": {
+          "lower": 0.2,
+          "upper": 10.0
+        },
+        "chemical_storage_time": {
+          "lower": 0.5,
+          "upper": 30.0
+        },
+        "proton_leak_conductance": {
+          "lower": 0.001,
+          "upper": 2.0
+        },
+        "atp_load_conductance": {
+          "lower": 0.001,
+          "upper": 5.0
+        },
+        "cell_cycle_pump_gain": {
+          "lower": 0.0,
+          "upper": 3.0
+        },
+        "controller_center_v": {
+          "lower": 0.005,
+          "upper": 0.235
+        },
+        "sigmoid_slope_v": {
+          "lower": 0.0001,
+          "upper": 0.2
+        },
+        "relaxation_time_cycles": {
+          "lower": 0.001,
+          "upper": 3.0
+        }
+      },
+      "selected_fit_fraction_to_nearest_bound": {
+        "electrical_storage_time": 0.08011695164141526,
+        "chemical_storage_time": 0.06737108908403369,
+        "proton_leak_conductance": 0.20239167581340584,
+        "atp_load_conductance": 0.0001580457615317485,
+        "cell_cycle_pump_gain": 0.00025462966112013463,
+        "controller_center_v": 0.3234271470675396,
+        "sigmoid_slope_v": 0.013343315679264002,
+        "relaxation_time_cycles": 0.06396613700600155
+      },
+      "deterministic_multistart": [
+        {
+          "start_index": 0,
+          "initial_values": {
+            "electrical_storage_time": 1.76,
+            "chemical_storage_time": 5.940000000000001,
+            "proton_leak_conductance": 0.24640000000000004,
+            "atp_load_conductance": 0.738,
+            "cell_cycle_pump_gain": 0.55,
+            "controller_center_v": 0.16559999999999997,
+            "sigmoid_slope_v": 0.006720000000000001,
+            "relaxation_time_cycles": 0.07200000000000001
+          },
+          "final_values": {
+            "electrical_storage_time": 0.9880434034820148,
+            "chemical_storage_time": 2.528136380137435,
+            "proton_leak_conductance": 0.37040491429906997,
+            "atp_load_conductance": 0.06687485897428157,
+            "cell_cycle_pump_gain": 0.004580456202538432,
+            "controller_center_v": 0.16074417790137316,
+            "sigmoid_slope_v": 0.002718036462997403,
+            "relaxation_time_cycles": 0.1870771086684564
+          },
+          "calibration_weighted_rss": 277.42026423236877,
+          "optimizer_success": true,
+          "optimizer_status": 3,
+          "function_evaluations": 17,
+          "message": "`xtol` termination condition is satisfied."
+        },
+        {
+          "start_index": 1,
+          "initial_values": {
+            "electrical_storage_time": 2.24,
+            "chemical_storage_time": 4.86,
+            "proton_leak_conductance": 0.198,
+            "atp_load_conductance": 0.902,
+            "cell_cycle_pump_gain": 0.44,
+            "controller_center_v": 0.1794,
+            "sigmoid_slope_v": 0.00528,
+            "relaxation_time_cycles": 0.08800000000000001
+          },
+          "final_values": {
+            "electrical_storage_time": 0.9248144870257575,
+            "chemical_storage_time": 2.3293897123434224,
+            "proton_leak_conductance": 0.3865327644258599,
+            "atp_load_conductance": 0.0010030701730346986,
+            "cell_cycle_pump_gain": 3.7598263011988397e-06,
+            "controller_center_v": 0.15997782560844248,
+            "sigmoid_slope_v": 0.0030476701001825785,
+            "relaxation_time_cycles": 0.18098000771524905
+          },
+          "calibration_weighted_rss": 276.0613615927865,
+          "optimizer_success": true,
+          "optimizer_status": 3,
+          "function_evaluations": 35,
+          "message": "`xtol` termination condition is satisfied."
+        },
+        {
+          "start_index": 2,
+          "initial_values": {
+            "electrical_storage_time": 2.6500000000000004,
+            "chemical_storage_time": 22.625,
+            "proton_leak_conductance": 1.5002499999999999,
+            "atp_load_conductance": 1.2507499999999998,
+            "cell_cycle_pump_gain": 2.25,
+            "controller_center_v": 0.12,
+            "sigmoid_slope_v": 0.15002500000000002,
+            "relaxation_time_cycles": 0.75075
+          },
+          "final_values": {
+            "electrical_storage_time": 0.9851461260858697,
+            "chemical_storage_time": 2.487447127978994,
+            "proton_leak_conductance": 0.4055809599509983,
+            "atp_load_conductance": 0.0017900707618972106,
+            "cell_cycle_pump_gain": 0.000763888983360404,
+            "controller_center_v": 0.16061175617446588,
+            "sigmoid_slope_v": 0.0027673288042848743,
+            "relaxation_time_cycles": 0.19283444488099866
+          },
+          "calibration_weighted_rss": 274.81183588539255,
+          "optimizer_success": true,
+          "optimizer_status": 3,
+          "function_evaluations": 23,
+          "message": "`xtol` termination condition is satisfied."
+        },
+        {
+          "start_index": 3,
+          "initial_values": {
+            "electrical_storage_time": 7.550000000000001,
+            "chemical_storage_time": 7.875,
+            "proton_leak_conductance": 0.50075,
+            "atp_load_conductance": 3.75025,
+            "cell_cycle_pump_gain": 0.75,
+            "controller_center_v": 0.1775,
+            "sigmoid_slope_v": 0.05007500000000001,
+            "relaxation_time_cycles": 2.25025
+          },
+          "final_values": {
+            "electrical_storage_time": 0.9298505675322734,
+            "chemical_storage_time": 2.3421794416343777,
+            "proton_leak_conductance": 0.38695337408229763,
+            "atp_load_conductance": 0.0016417473093350112,
+            "cell_cycle_pump_gain": 0.00023932474864048203,
+            "controller_center_v": 0.1600017166820122,
+            "sigmoid_slope_v": 0.003044857118280507,
+            "relaxation_time_cycles": 0.18145491398814398
+          },
+          "calibration_weighted_rss": 275.99723580067325,
+          "optimizer_success": true,
+          "optimizer_status": 3,
+          "function_evaluations": 60,
+          "message": "`xtol` termination condition is satisfied."
+        },
+        {
+          "start_index": 4,
+          "initial_values": {
+            "electrical_storage_time": 5.1000000000000005,
+            "chemical_storage_time": 15.25,
+            "proton_leak_conductance": 1.0005,
+            "atp_load_conductance": 2.5004999999999997,
+            "cell_cycle_pump_gain": 1.5,
+            "controller_center_v": 0.12,
+            "sigmoid_slope_v": 0.10005000000000001,
+            "relaxation_time_cycles": 1.5005
+          },
+          "final_values": {
+            "electrical_storage_time": 0.9284161356062175,
+            "chemical_storage_time": 2.3414044732853725,
+            "proton_leak_conductance": 0.389346645760503,
+            "atp_load_conductance": 0.0027361535622674217,
+            "cell_cycle_pump_gain": 1.708950184378093e-07,
+            "controller_center_v": 0.15993188830178784,
+            "sigmoid_slope_v": 0.0031937991835680134,
+            "relaxation_time_cycles": 0.1826685969037754
+          },
+          "calibration_weighted_rss": 276.01539188246016,
+          "optimizer_success": true,
+          "optimizer_status": 3,
+          "function_evaluations": 46,
+          "message": "`xtol` termination condition is satisfied."
+        }
+      ],
+      "selected_start_index": 2,
+      "optimizer_success": true,
+      "fit_conditioning": "conditional on the declared observed synthetic initial DeltaPsi_m, Delta pH, and controller state for each one-cycle calibration transient; 5 bounded deterministic starts over broad phenomenological ranges reduce initialization and boundary bias but do not establish a global optimum"
+    }
+  },
+  "controller_comparison": [
+    {
+      "controller_kind": "two_threshold_relay",
+      "fitted_parameter_count": 7,
+      "calibration_weighted_rss": 123.7982406341647,
+      "calibration_gaussian_nll": -468.58113807914117,
+      "heldout_observation_count": 128,
+      "total_heldout_gaussian_nll": -460.3389624229637,
+      "mean_heldout_gaussian_nll": -3.5963981439294037,
+      "mean_heldout_trajectory_nrmse": 0.027180368862253015,
+      "heldout_unmatched_events": 2,
+      "mean_heldout_event_time_mae_cycles": 0.6308040474072771,
+      "fit_electrical_storage_time": 2.027934034709894,
+      "fit_chemical_storage_time": 5.357908495634538,
+      "fit_proton_leak_conductance": 0.31042174594476385,
+      "fit_atp_load_conductance": 0.6923966416780418,
+      "fit_cell_cycle_pump_gain": 0.6484814446627442,
+      "heldout_rank": 1,
+      "delta_heldout_gaussian_nll": 0.0,
+      "delta_heldout_nll_per_observation": 0.0
+    },
+    {
+      "controller_kind": "single_threshold_relaxation",
+      "fitted_parameter_count": 8,
+      "calibration_weighted_rss": 274.81183588539255,
+      "calibration_gaussian_nll": -393.07434045352727,
+      "heldout_observation_count": 128,
+      "total_heldout_gaussian_nll": 752.2716978695057,
+      "mean_heldout_gaussian_nll": 5.877122639605513,
+      "mean_heldout_trajectory_nrmse": 0.3280323573756605,
+      "heldout_unmatched_events": 10,
+      "mean_heldout_event_time_mae_cycles": 1.4284917156567287,
+      "fit_electrical_storage_time": 0.9851461260858697,
+      "fit_chemical_storage_time": 2.487447127978994,
+      "fit_proton_leak_conductance": 0.4055809599509983,
+      "fit_atp_load_conductance": 0.0017900707618972106,
+      "fit_cell_cycle_pump_gain": 0.000763888983360404,
+      "heldout_rank": 2,
+      "delta_heldout_gaussian_nll": 1212.6106602924694,
+      "delta_heldout_nll_per_observation": 9.473520783534918
+    },
+    {
+      "controller_kind": "memoryless_sigmoid",
+      "fitted_parameter_count": 7,
+      "calibration_weighted_rss": 529.1863423760699,
+      "calibration_gaussian_nll": -265.88708720818863,
+      "heldout_observation_count": 128,
+      "total_heldout_gaussian_nll": 1375.2836428872242,
+      "mean_heldout_gaussian_nll": 10.74440346005644,
+      "mean_heldout_trajectory_nrmse": 0.40910109388217103,
+      "heldout_unmatched_events": 12,
+      "mean_heldout_event_time_mae_cycles": NaN,
+      "fit_electrical_storage_time": 0.7773080243806416,
+      "fit_chemical_storage_time": 2.23936652223922,
+      "fit_proton_leak_conductance": 1.1114521915079572,
+      "fit_atp_load_conductance": 1.0359423145326054,
+      "fit_cell_cycle_pump_gain": 0.49467610416943225,
+      "heldout_rank": 3,
+      "delta_heldout_gaussian_nll": 1835.622605310188,
+      "delta_heldout_nll_per_observation": 14.340801603985843
+    }
+  ],
+  "primary_ranking_metric": "total held-out observation-level Gaussian negative log likelihood",
+  "secondary_metric": "mean held-out trajectory NRMSE",
+  "event_metrics_role": "diagnostic only; excluded from ranking",
+  "heldout_protocol_scores": [
+    {
+      "protocol": "heldout_source_triangle",
+      "controller_kind": "two_threshold_relay",
+      "ranked_by": "observation_level_gaussian_nll",
+      "observation_count": 64,
+      "gaussian_nll": -231.2507213309246,
+      "mean_gaussian_nll": -3.6132925207956967,
+      "delta_psi_gaussian_nll": -150.52597482818172,
+      "delta_pH_gaussian_nll": -80.72474650274287,
+      "weighted_rss": 67.97881573437428,
+      "delta_psi_nrmse": 0.028355953144750475,
+      "delta_pH_nrmse": 0.022280939916382286,
+      "trajectory_nrmse": 0.02550000355200683,
+      "true_event_count": 6,
+      "candidate_event_count": 7,
+      "unmatched_event_count": 1,
+      "matched_event_time_mae_cycles": 0.6383293565734001,
+      "solver_method": "DOP853",
+      "solver_relative_tolerance": 1e-09,
+      "solver_absolute_tolerance": 1e-11,
+      "solver_max_internal_step": 0.015625,
+      "output_steps_per_cycle": 192
+    },
+    {
+      "protocol": "heldout_source_triangle",
+      "controller_kind": "memoryless_sigmoid",
+      "ranked_by": "observation_level_gaussian_nll",
+      "observation_count": 64,
+      "gaussian_nll": 716.8305641236109,
+      "mean_gaussian_nll": 11.20047756443142,
+      "delta_psi_gaussian_nll": 749.011712894936,
+      "delta_pH_gaussian_nll": -32.181148771325084,
+      "weighted_rss": 1964.141386643445,
+      "delta_psi_nrmse": 0.4662202069802184,
+      "delta_pH_nrmse": 0.34853639975156375,
+      "trajectory_nrmse": 0.4116059422241493,
+      "true_event_count": 6,
+      "candidate_event_count": 0,
+      "unmatched_event_count": 6,
+      "matched_event_time_mae_cycles": NaN,
+      "solver_method": "DOP853",
+      "solver_relative_tolerance": 1e-09,
+      "solver_absolute_tolerance": 1e-11,
+      "solver_max_internal_step": 0.015625,
+      "output_steps_per_cycle": 192
+    },
+    {
+      "protocol": "heldout_source_triangle",
+      "controller_kind": "single_threshold_relaxation",
+      "ranked_by": "observation_level_gaussian_nll",
+      "observation_count": 64,
+      "gaussian_nll": 387.31884914731535,
+      "mean_gaussian_nll": 6.051857017926802,
+      "delta_psi_gaussian_nll": 448.76230279137883,
+      "delta_pH_gaussian_nll": -61.44345364406345,
+      "weighted_rss": 1305.117956690854,
+      "delta_psi_nrmse": 0.38862435250212524,
+      "delta_pH_nrmse": 0.24793821091653803,
+      "trajectory_nrmse": 0.3259618411641076,
+      "true_event_count": 6,
+      "candidate_event_count": 0,
+      "unmatched_event_count": 6,
+      "matched_event_time_mae_cycles": NaN,
+      "solver_method": "DOP853",
+      "solver_relative_tolerance": 1e-09,
+      "solver_absolute_tolerance": 1e-11,
+      "solver_max_internal_step": 0.015625,
+      "output_steps_per_cycle": 192
+    },
+    {
+      "protocol": "heldout_mixed_sequence",
+      "controller_kind": "two_threshold_relay",
+      "ranked_by": "observation_level_gaussian_nll",
+      "observation_count": 64,
+      "gaussian_nll": -229.08824109203908,
+      "mean_gaussian_nll": -3.5795037670631107,
+      "delta_psi_gaussian_nll": -145.55223158206712,
+      "delta_pH_gaussian_nll": -83.53600950997196,
+      "weighted_rss": 72.30377621214535,
+      "delta_psi_nrmse": 0.03246627933510199,
+      "delta_pH_nrmse": 0.02473508965187827,
+      "trajectory_nrmse": 0.028860734172499198,
+      "true_event_count": 6,
+      "candidate_event_count": 7,
+      "unmatched_event_count": 1,
+      "matched_event_time_mae_cycles": 0.6232787382411542,
+      "solver_method": "DOP853",
+      "solver_relative_tolerance": 1e-09,
+      "solver_absolute_tolerance": 1e-11,
+      "solver_max_internal_step": 0.015625,
+      "output_steps_per_cycle": 192
+    },
+    {
+      "protocol": "heldout_mixed_sequence",
+      "controller_kind": "memoryless_sigmoid",
+      "ranked_by": "observation_level_gaussian_nll",
+      "observation_count": 64,
+      "gaussian_nll": 658.4530787636133,
+      "mean_gaussian_nll": 10.288329355681459,
+      "delta_psi_gaussian_nll": 701.1905796554195,
+      "delta_pH_gaussian_nll": -42.737500891805915,
+      "weighted_rss": 1847.3864159234506,
+      "delta_psi_nrmse": 0.4579805322377396,
+      "delta_pH_nrmse": 0.34769936132526646,
+      "trajectory_nrmse": 0.40659624554019275,
+      "true_event_count": 6,
+      "candidate_event_count": 0,
+      "unmatched_event_count": 6,
+      "matched_event_time_mae_cycles": NaN,
+      "solver_method": "DOP853",
+      "solver_relative_tolerance": 1e-09,
+      "solver_absolute_tolerance": 1e-11,
+      "solver_max_internal_step": 0.015625,
+      "output_steps_per_cycle": 192
+    },
+    {
+      "protocol": "heldout_mixed_sequence",
+      "controller_kind": "single_threshold_relaxation",
+      "ranked_by": "observation_level_gaussian_nll",
+      "observation_count": 64,
+      "gaussian_nll": 364.95284872219037,
+      "mean_gaussian_nll": 5.7023882612842245,
+      "delta_psi_gaussian_nll": 426.2326413202288,
+      "delta_pH_gaussian_nll": -61.27979259803846,
+      "weighted_rss": 1260.3859558406043,
+      "delta_psi_nrmse": 0.3912294933945885,
+      "delta_pH_nrmse": 0.25470629713315923,
+      "trajectory_nrmse": 0.3301028735872134,
+      "true_event_count": 6,
+      "candidate_event_count": 2,
+      "unmatched_event_count": 4,
+      "matched_event_time_mae_cycles": 1.4284917156567287,
+      "solver_method": "DOP853",
+      "solver_relative_tolerance": 1e-09,
+      "solver_absolute_tolerance": 1e-11,
+      "solver_max_internal_step": 0.015625,
+      "output_steps_per_cycle": 192
+    }
+  ],
+  "comparison_solver_convergence": {
+    "solver": "DOP853",
+    "configurations": [
+      {
+        "configuration": "coarse",
+        "steps_per_cycle": 96,
+        "max_internal_step": 0.03125,
+        "relative_tolerance": 1e-07,
+        "absolute_tolerance": 1e-09
+      },
+      {
+        "configuration": "reference",
+        "steps_per_cycle": 192,
+        "max_internal_step": 0.015625,
+        "relative_tolerance": 1e-09,
+        "absolute_tolerance": 1e-11
+      },
+      {
+        "configuration": "tight",
+        "steps_per_cycle": 384,
+        "max_internal_step": 0.0078125,
+        "relative_tolerance": 1e-11,
+        "absolute_tolerance": 1e-13
+      }
+    ],
+    "ranking_stable_across_all_configurations": true,
+    "rankings": [
+      [
+        "two_threshold_relay",
+        "single_threshold_relaxation",
+        "memoryless_sigmoid"
+      ],
+      [
+        "two_threshold_relay",
+        "single_threshold_relaxation",
+        "memoryless_sigmoid"
+      ],
+      [
+        "two_threshold_relay",
+        "single_threshold_relaxation",
+        "memoryless_sigmoid"
+      ]
+    ],
+    "maximum_reference_to_tight_total_nll_change": 0.13979744257653692,
+    "maximum_reference_to_tight_mean_nrmse_change": 8.72376350181947e-06,
+    "interpretation": "The same fitted parameters and fixed noisy held-out observations were evaluated while refining DOP853 tolerances, maximum internal step, and output density."
+  },
+  "single_threshold_ablation": {
+    "threshold_v": 0.17267767529807854,
+    "ranked_candidate": false,
+    "single_threshold_is_memoryless": true,
+    "interpretation": "The ideal binary single-threshold map is retained only as a static diagnostic. Its coupled trajectory has a sliding/chattering singularity and is therefore not assigned a held-out rank."
+  },
+  "multiscale_identifiability": {
+    "protocols": [
+      "baseline",
+      "calibration_leak_pulse",
+      "calibration_source_pulse",
+      "calibration_demand_pulse"
+    ],
+    "observable": "sampled DeltaPsi_m and Delta pH trajectories normalized by 2 mV and 0.02-pH synthetic measurement scales",
+    "parameter_names": [
+      "electrical_storage_time",
+      "chemical_storage_time",
+      "proton_leak_conductance",
+      "atp_load_conductance",
+      "cell_cycle_pump_gain",
+      "hysteresis_on_v",
+      "hysteresis_off_v"
+    ],
+    "scales": [
+      {
+        "fractional_step": 0.0025,
+        "singular_values": [
+          7788.945045198492,
+          1773.4284828861512,
+          110.15980781788564,
+          56.5211559411355,
+          21.87812291575124,
+          6.381965746972882,
+          2.6351643713293136
+        ],
+        "numerical_rank": 7,
+        "condition_number": 2955.771992799578,
+        "column_norms": {
+          "electrical_storage_time": 438.3219758489966,
+          "chemical_storage_time": 48.662194294038244,
+          "proton_leak_conductance": 45.13732472270624,
+          "atp_load_conductance": 139.91526594027846,
+          "cell_cycle_pump_gain": 83.47883719631794,
+          "hysteresis_on_v": 1880.8137655267196,
+          "hysteresis_off_v": 7750.356939583842
+        }
+      },
+      {
+        "fractional_step": 0.005,
+        "singular_values": [
+          4777.636586327036,
+          1490.4450924225243,
+          120.27286487850289,
+          54.96507730759118,
+          21.93352209459551,
+          7.4700222865004315,
+          2.7284999671034345
+        ],
+        "numerical_rank": 7,
+        "condition_number": 1751.012147307796,
+        "column_norms": {
+          "electrical_storage_time": 436.5383308727882,
+          "chemical_storage_time": 48.662751121154734,
+          "proton_leak_conductance": 45.1376344155883,
+          "atp_load_conductance": 139.9228593037507,
+          "cell_cycle_pump_gain": 83.48899087548233,
+          "hysteresis_on_v": 1933.5307809190792,
+          "hysteresis_off_v": 4594.040453565886
+        }
+      },
+      {
+        "fractional_step": 0.01,
+        "singular_values": [
+          4396.767149829997,
+          1585.2228438778548,
+          308.75741372388666,
+          55.13332373419398,
+          23.19977087867763,
+          11.13359177314616,
+          2.8177187479218744
+        ],
+        "numerical_rank": 7,
+        "condition_number": 1560.3995796502768,
+        "column_norms": {
+          "electrical_storage_time": 438.4193242311528,
+          "chemical_storage_time": 48.66497856959972,
+          "proton_leak_conductance": 45.13887324526169,
+          "atp_load_conductance": 139.90229195359336,
+          "cell_cycle_pump_gain": 83.37183371621548,
+          "hysteresis_on_v": 2626.857186997245,
+          "hysteresis_off_v": 3849.6771666672107
+        }
+      },
+      {
+        "fractional_step": 0.02,
+        "singular_values": [
+          2334.9634627525597,
+          1472.4846020087407,
+          353.2772689870746,
+          58.57662114851242,
+          26.33604183757325,
+          14.357797136406786,
+          3.7292988288383087
+        ],
+        "numerical_rank": 7,
+        "condition_number": 626.1132641601451,
+        "column_norms": {
+          "electrical_storage_time": 454.15181739407626,
+          "chemical_storage_time": 48.643994070197294,
+          "proton_leak_conductance": 45.14382949916398,
+          "atp_load_conductance": 140.68852280420668,
+          "cell_cycle_pump_gain": 83.01152443942863,
+          "hysteresis_on_v": 2010.5920187447207,
+          "hysteresis_off_v": 1862.6842055905745
+        }
+      }
+    ],
+    "scale_consistency": [
+      {
+        "parameter": "electrical_storage_time",
+        "fractional_step": 0.0025,
+        "cosine_to_one_percent": 0.9948625135094064
+      },
+      {
+        "parameter": "chemical_storage_time",
+        "fractional_step": 0.0025,
+        "cosine_to_one_percent": 0.9999999994885033
+      },
+      {
+        "parameter": "proton_leak_conductance",
+        "fractional_step": 0.0025,
+        "cosine_to_one_percent": 0.9999999992680156
+      },
+      {
+        "parameter": "atp_load_conductance",
+        "fractional_step": 0.0025,
+        "cosine_to_one_percent": 0.9999837500241142
+      },
+      {
+        "parameter": "cell_cycle_pump_gain",
+        "fractional_step": 0.0025,
+        "cosine_to_one_percent": 0.9999235920253595
+      },
+      {
+        "parameter": "hysteresis_on_v",
+        "fractional_step": 0.0025,
+        "cosine_to_one_percent": 0.7150589481172691
+      },
+      {
+        "parameter": "hysteresis_off_v",
+        "fractional_step": 0.0025,
+        "cosine_to_one_percent": 0.4208565409793027
+      },
+      {
+        "parameter": "electrical_storage_time",
+        "fractional_step": 0.005,
+        "cosine_to_one_percent": 0.996503656908959
+      },
+      {
+        "parameter": "chemical_storage_time",
+        "fractional_step": 0.005,
+        "cosine_to_one_percent": 0.999999999672631
+      },
+      {
+        "parameter": "proton_leak_conductance",
+        "fractional_step": 0.005,
+        "cosine_to_one_percent": 0.9999999995315312
+      },
+      {
+        "parameter": "atp_load_conductance",
+        "fractional_step": 0.005,
+        "cosine_to_one_percent": 0.9999837871039786
+      },
+      {
+        "parameter": "cell_cycle_pump_gain",
+        "fractional_step": 0.005,
+        "cosine_to_one_percent": 0.9999072520450267
+      },
+      {
+        "parameter": "hysteresis_on_v",
+        "fractional_step": 0.005,
+        "cosine_to_one_percent": 0.724626888322675
+      },
+      {
+        "parameter": "hysteresis_off_v",
+        "fractional_step": 0.005,
+        "cosine_to_one_percent": 0.6764253264655435
+      },
+      {
+        "parameter": "electrical_storage_time",
+        "fractional_step": 0.01,
+        "cosine_to_one_percent": 1.0000000000000002
+      },
+      {
+        "parameter": "chemical_storage_time",
+        "fractional_step": 0.01,
+        "cosine_to_one_percent": 1.0000000000000002
+      },
+      {
+        "parameter": "proton_leak_conductance",
+        "fractional_step": 0.01,
+        "cosine_to_one_percent": 0.9999999999999999
+      },
+      {
+        "parameter": "atp_load_conductance",
+        "fractional_step": 0.01,
+        "cosine_to_one_percent": 1.0
+      },
+      {
+        "parameter": "cell_cycle_pump_gain",
+        "fractional_step": 0.01,
+        "cosine_to_one_percent": 0.9999999999999999
+      },
+      {
+        "parameter": "hysteresis_on_v",
+        "fractional_step": 0.01,
+        "cosine_to_one_percent": 0.9999999999999999
+      },
+      {
+        "parameter": "hysteresis_off_v",
+        "fractional_step": 0.01,
+        "cosine_to_one_percent": 1.0
+      },
+      {
+        "parameter": "electrical_storage_time",
+        "fractional_step": 0.02,
+        "cosine_to_one_percent": 0.9932843034668589
+      },
+      {
+        "parameter": "chemical_storage_time",
+        "fractional_step": 0.02,
+        "cosine_to_one_percent": 0.999951253090106
+      },
+      {
+        "parameter": "proton_leak_conductance",
+        "fractional_step": 0.02,
+        "cosine_to_one_percent": 0.9999999925048818
+      },
+      {
+        "parameter": "atp_load_conductance",
+        "fractional_step": 0.02,
+        "cosine_to_one_percent": 0.9986384610445719
+      },
+      {
+        "parameter": "cell_cycle_pump_gain",
+        "fractional_step": 0.02,
+        "cosine_to_one_percent": 0.9994484785915713
+      },
+      {
+        "parameter": "hysteresis_on_v",
+        "fractional_step": 0.02,
+        "cosine_to_one_percent": 0.6488191313431192
+      },
+      {
+        "parameter": "hysteresis_off_v",
+        "fractional_step": 0.02,
+        "cosine_to_one_percent": 0.4612025342774742
+      }
+    ],
+    "local_parameter_correlations": [
+      {
+        "parameter_a": "proton_leak_conductance",
+        "parameter_b": "atp_load_conductance",
+        "local_fisher_correlation": -0.9739412928838614
+      },
+      {
+        "parameter_a": "electrical_storage_time",
+        "parameter_b": "cell_cycle_pump_gain",
+        "local_fisher_correlation": 0.893294783375336
+      },
+      {
+        "parameter_a": "chemical_storage_time",
+        "parameter_b": "cell_cycle_pump_gain",
+        "local_fisher_correlation": 0.5178752501119892
+      },
+      {
+        "parameter_a": "proton_leak_conductance",
+        "parameter_b": "cell_cycle_pump_gain",
+        "local_fisher_correlation": 0.4659961572455601
+      },
+      {
+        "parameter_a": "hysteresis_on_v",
+        "parameter_b": "hysteresis_off_v",
+        "local_fisher_correlation": 0.45916724107417356
+      },
+      {
+        "parameter_a": "atp_load_conductance",
+        "parameter_b": "cell_cycle_pump_gain",
+        "local_fisher_correlation": -0.315123780920924
+      },
+      {
+        "parameter_a": "electrical_storage_time",
+        "parameter_b": "chemical_storage_time",
+        "local_fisher_correlation": 0.3090588712043008
+      },
+      {
+        "parameter_a": "chemical_storage_time",
+        "parameter_b": "proton_leak_conductance",
+        "local_fisher_correlation": 0.20174341959470604
+      },
+      {
+        "parameter_a": "electrical_storage_time",
+        "parameter_b": "proton_leak_conductance",
+        "local_fisher_correlation": 0.19084662745206987
+      },
+      {
+        "parameter_a": "atp_load_conductance",
+        "parameter_b": "hysteresis_on_v",
+        "local_fisher_correlation": -0.17353615496451272
+      },
+      {
+        "parameter_a": "cell_cycle_pump_gain",
+        "parameter_b": "hysteresis_off_v",
+        "local_fisher_correlation": 0.171202084822234
+      },
+      {
+        "parameter_a": "proton_leak_conductance",
+        "parameter_b": "hysteresis_on_v",
+        "local_fisher_correlation": 0.14774600188650264
+      },
+      {
+        "parameter_a": "electrical_storage_time",
+        "parameter_b": "hysteresis_off_v",
+        "local_fisher_correlation": 0.1227639963598586
+      },
+      {
+        "parameter_a": "cell_cycle_pump_gain",
+        "parameter_b": "hysteresis_on_v",
+        "local_fisher_correlation": 0.10502671238619803
+      },
+      {
+        "parameter_a": "chemical_storage_time",
+        "parameter_b": "atp_load_conductance",
+        "local_fisher_correlation": -0.10453778353173925
+      },
+      {
+        "parameter_a": "electrical_storage_time",
+        "parameter_b": "hysteresis_on_v",
+        "local_fisher_correlation": 0.08154182952938686
+      },
+      {
+        "parameter_a": "chemical_storage_time",
+        "parameter_b": "hysteresis_off_v",
+        "local_fisher_correlation": 0.06582341485744544
+      },
+      {
+        "parameter_a": "chemical_storage_time",
+        "parameter_b": "hysteresis_on_v",
+        "local_fisher_correlation": 0.03406430797514027
+      },
+      {
+        "parameter_a": "atp_load_conductance",
+        "parameter_b": "hysteresis_off_v",
+        "local_fisher_correlation": 0.024849815587083674
+      },
+      {
+        "parameter_a": "proton_leak_conductance",
+        "parameter_b": "hysteresis_off_v",
+        "local_fisher_correlation": 0.005961920258838118
+      },
+      {
+        "parameter_a": "electrical_storage_time",
+        "parameter_b": "atp_load_conductance",
+        "local_fisher_correlation": -0.004463923025966444
+      }
+    ],
+    "interpretation": "These are multi-scale local numerical sensitivities of a discretized hybrid model. Stable full rank can support local practical excitation under the specified protocols, but it is not a proof of structural identifiability."
+  },
+  "conditional_coefficient_identifiability": {
+    "scope": "conditional on known q(t), known cell-cycle source/load programs, known electrical partition, reference voltage, and pump-reversal PMF, and known basal source fraction b0",
+    "linearized_lumped_coefficients": {
+      "electrical": [
+        "V0*fPsi/tauPsi",
+        "V0*fPsi*k/tauPsi",
+        "gATP/tauPsi",
+        "gL/tauPsi"
+      ],
+      "chemical": [
+        "V0*(1-fPsi)/tauH",
+        "V0*(1-fPsi)*k/tauH",
+        "gATP/tauH",
+        "gL/tauH"
+      ]
+    },
+    "electrical_design": {
+      "design_columns": [
+        "pump_scale * [b0 + (1-b0) q] * backpressure",
+        "pump_scale * (1-b0) q * source_gain * backpressure",
+        "-state_voltage * demand",
+        "-state_voltage"
+      ],
+      "rank": 4,
+      "column_count": 4,
+      "condition_number": 20.573963085050192,
+      "lumped_coefficients": [
+        0.3899999999999997,
+        0.19499999999999995,
+        0.4100000000000001,
+        0.10999999999999992
+      ],
+      "inferred_parameters": {
+        "storage_time": 2.0000000000000018,
+        "cell_cycle_pump_gain": 0.5000000000000003,
+        "atp_load_conductance": 0.820000000000001,
+        "proton_leak_conductance": 0.22000000000000003
+      },
+      "root_mean_squared_residual": 5.517221732438414e-17
+    },
+    "chemical_design": {
+      "design_columns": [
+        "pump_scale * [b0 + (1-b0) q] * backpressure",
+        "pump_scale * (1-b0) q * source_gain * backpressure",
+        "-state_voltage * demand",
+        "-state_voltage"
+      ],
+      "rank": 4,
+      "column_count": 4,
+      "condition_number": 64.42652135368864,
+      "lumped_coefficients": [
+        0.040740740740740744,
+        0.020370370370370337,
+        0.1518518518518518,
+        0.040740740740740744
+      ],
+      "inferred_parameters": {
+        "storage_time": 5.399999999999999,
+        "cell_cycle_pump_gain": 0.49999999999999917,
+        "atp_load_conductance": 0.8199999999999995,
+        "proton_leak_conductance": 0.21999999999999997
+      },
+      "root_mean_squared_residual": 1.8217976886523864e-18
+    },
+    "threshold_event_values": {
+      "engagement_count": 19,
+      "disengagement_count": 19,
+      "mean_engagement_pmf_v": 0.15499999999999994,
+      "mean_disengagement_pmf_v": 0.19,
+      "both_thresholds_observed": true
+    },
+    "conditional_coefficient_argument": "If each four-column design matrix has full rank, its lumped coefficients are unique. With known V0 and fPsi, the first coefficient gives the corresponding storage time; the ratio of the second to first gives the source gain because the known b0 factors are carried by the design columns; multiplying the last two by the storage time gives gATP and gL. When both directed relay crossings are observed, p_on and p_off are the PMF values at engagement and disengagement events.",
+    "failure_cases": [
+      "q(t) is unobserved or its switching itinerary is ambiguous",
+      "one or both directed threshold events are absent",
+      "the source/load program lacks persistent excitation so a design matrix loses rank",
+      "fPsi or V0 is unknown, leaving storage times confounded with partition coefficients",
+      "pump-reversal PMF is unknown, confounding backpressure with source coefficients",
+      "basal source fraction b0 is unknown, confounding basal and regulated source coefficients",
+      "unmodeled nonlinear return laws invalidate the four-column regression"
+    ],
+    "interpretation": "This establishes conditional uniqueness of the lumped regression coefficients and a conditional algebraic route to the seven model parameters for a known itinerary and known structural constants. It is not a structural-identifiability proof for the partially observed hybrid system with latent mode or uncertain constants."
+  },
+  "noisy_parameter_recovery": {
+    "seed": 20260731,
+    "replicates": 10,
+    "optimizer_successes": 10,
+    "protocols": [
+      "baseline",
+      "calibration_leak_pulse",
+      "calibration_source_pulse",
+      "calibration_demand_pulse"
+    ],
+    "noise_model": {
+      "delta_psi_sd_v": 0.002,
+      "delta_pH_sd": 0.02,
+      "independent_gaussian": true
+    },
+    "parameter_summary": {
+      "electrical_storage_time": {
+        "truth": 2.0,
+        "median_estimate": 2.065012243792728,
+        "replicate_quantile_05": 1.7611782446158872,
+        "replicate_quantile_95": 2.2857113283990578,
+        "median_absolute_relative_error": 0.06150372907896412
+      },
+      "chemical_storage_time": {
+        "truth": 5.4,
+        "median_estimate": 5.443746400875889,
+        "replicate_quantile_05": 3.96189279717721,
+        "replicate_quantile_95": 6.197378753670678,
+        "median_absolute_relative_error": 0.1084638788316905
+      },
+      "proton_leak_conductance": {
+        "truth": 0.22,
+        "median_estimate": 0.18894511418578663,
+        "replicate_quantile_05": 0.08340888561154754,
+        "replicate_quantile_95": 0.3176835715548246,
+        "median_absolute_relative_error": 0.323084932613979
+      },
+      "atp_load_conductance": {
+        "truth": 0.82,
+        "median_estimate": 0.7525554979975495,
+        "replicate_quantile_05": 0.67599309996333,
+        "replicate_quantile_95": 1.1293094523576783,
+        "median_absolute_relative_error": 0.08918688777389178
+      },
+      "cell_cycle_pump_gain": {
+        "truth": 0.5,
+        "median_estimate": 0.5615716683807063,
+        "replicate_quantile_05": 0.4088420407219809,
+        "replicate_quantile_95": 0.6651441439984926,
+        "median_absolute_relative_error": 0.14796133353296304
+      },
+      "hysteresis_on_v": {
+        "truth": 0.155,
+        "median_estimate": 0.1552392480842381,
+        "replicate_quantile_05": 0.15190043252495367,
+        "replicate_quantile_95": 0.16041347928706953,
+        "median_absolute_relative_error": 0.0179048836698488
+      },
+      "hysteresis_off_v": {
+        "truth": 0.19,
+        "median_estimate": 0.1899436256150901,
+        "replicate_quantile_05": 0.18417788833140936,
+        "replicate_quantile_95": 0.19749056211374194,
+        "median_absolute_relative_error": 0.011568193481174754
+      }
+    },
+    "median_weighted_mean_squared_residual": 6.223232399216659,
+    "interpretation": "These ten Monte Carlo noise realizations provide a local, descriptive synthetic-recovery diagnostic under a correctly specified model and bounded initialization near the generating parameters. The 5th-95th percentile order statistics are not confidence intervals, do not establish structural identifiability, and do not represent biological population uncertainty."
+  },
+  "strongest_replicate_correlations": [
+    {
+      "parameter_a": "chemical_storage_time",
+      "parameter_b": "hysteresis_off_v",
+      "replicate_correlation": -0.8130116712732467
+    },
+    {
+      "parameter_a": "electrical_storage_time",
+      "parameter_b": "hysteresis_on_v",
+      "replicate_correlation": 0.7685478296045496
+    },
+    {
+      "parameter_a": "atp_load_conductance",
+      "parameter_b": "hysteresis_off_v",
+      "replicate_correlation": 0.7009623317256585
+    },
+    {
+      "parameter_a": "proton_leak_conductance",
+      "parameter_b": "atp_load_conductance",
+      "replicate_correlation": -0.5558954377280441
+    },
+    {
+      "parameter_a": "chemical_storage_time",
+      "parameter_b": "proton_leak_conductance",
+      "replicate_correlation": 0.5239633063545235
+    },
+    {
+      "parameter_a": "proton_leak_conductance",
+      "parameter_b": "hysteresis_off_v",
+      "replicate_correlation": -0.4904751125112133
+    },
+    {
+      "parameter_a": "chemical_storage_time",
+      "parameter_b": "atp_load_conductance",
+      "replicate_correlation": -0.39295019068958364
+    },
+    {
+      "parameter_a": "cell_cycle_pump_gain",
+      "parameter_b": "hysteresis_off_v",
+      "replicate_correlation": 0.37009525537498666
+    }
+  ],
+  "structural_choice_sensitivity": {
+    "scenario_count": 15,
+    "protocol_count": 2,
+    "maximum_trajectory_nrmse": 0.8590176899663838
+  },
+  "synthetic_discrimination_result": {
+    "heldout_winner": "two_threshold_relay",
+    "best_nonrelay_competitor": "single_threshold_relaxation",
+    "best_nonrelay_minus_relay_total_nll": 1212.6106602924694,
+    "best_nonrelay_minus_relay_nll_per_observation": 9.473520783534918,
+    "relay_recovered_under_correctly_specified_synthetic_truth": true
+  },
+  "claim_boundary": "Recovery of the generating relay from synthetic data shows only that the compact, observed-initial-state-conditional protocol panel is computationally discriminating under the assumed plant, fixed b0=0.05, and Gaussian noise model. The full-rank conditional regressions give coefficient uniqueness only when q(t), the programs, fPsi, V0, and pump-reversal PMF are known and both crossings occur. This is not evidence that the relay exists biologically; experimental data and a formal structural-identifiability analysis under partial observation remain necessary."
+}

@@ -1,26 +1,16 @@
-"""Install the author-approved control architecture as Figure 2."""
+"""Canonical entry point for the author-supplied Figure 2 architecture.
 
-from __future__ import annotations
+The supplied design is retained under ``figures/source`` and its notation is
+reconciled with the frozen model by ``prepare_fig2_bis``.
+"""
 
-import shutil
-from pathlib import Path
+try:  # package execution: python -m figures.concept_model_architecture
+    from .prepare_fig2_bis import build_figure, main
+except ImportError:  # direct execution: python figures/concept_model_architecture.py
+    from prepare_fig2_bis import build_figure, main
 
-REPO_ROOT = Path(__file__).resolve().parents[1]
-SOURCE = REPO_ROOT / "figures" / "fig02_control_architecture_source.png"
-OUTPUT = REPO_ROOT / "figures" / "fig02_control_architecture.png"
-MANUSCRIPT_OUTPUT = REPO_ROOT / "manuscript" / "figures" / "fig02_control_architecture.png"
-
-
-def main() -> str:
-    """Copy the approved raster source into every active Figure 2 location."""
-    if not SOURCE.exists():
-        raise FileNotFoundError(f"Approved Figure 2 source is missing: {SOURCE}")
-    OUTPUT.parent.mkdir(parents=True, exist_ok=True)
-    MANUSCRIPT_OUTPUT.parent.mkdir(parents=True, exist_ok=True)
-    shutil.copy2(SOURCE, OUTPUT)
-    shutil.copy2(SOURCE, MANUSCRIPT_OUTPUT)
-    return str(OUTPUT)
+__all__ = ["build_figure", "main"]
 
 
 if __name__ == "__main__":
-    print(main())
+    main()

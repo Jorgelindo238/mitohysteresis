@@ -24,6 +24,10 @@ build/
 /TODO.md
 /audit_manuscript_numbers.py
 
+# Local extracts created while auditing the submission archive.  They are
+# derived from S1_Code_and_Data.zip and are not repository sources.
+/audit_s1_extract*/
+
 # Generated or submission-only binary assets. The Figure 2 source is required
 # by the public figure-generation script and is therefore retained explicitly.
 *.docx

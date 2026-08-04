@@ -1,0 +1,58 @@
+{
+  "analysis": "u_D_only_high_response_accessibility_challenge",
+  "classification": "The final recurring response must be closer to the independently phase-closed high-W reference than the low-W reference, have W>0.5, and differ from the low reference by W>0.5 and P>20.0 mV.",
+  "closure_error_reporting": "Closure values are dimensionless errors normalized to the declared closure tolerances; values below 1 pass.",
+  "final_input": {
+    "all_other_disturbance_inputs": 0.0,
+    "complete_input_vector_order_uR_uL_uD_uS_uK": [
+      0.0,
+      0.0,
+      1.9,
+      0.0,
+      0.0
+    ],
+    "u_D": 1.9
+  },
+  "high_response_reached_by_any_tested_protocol": false,
+  "input_bounds": [
+    0.0,
+    2.0
+  ],
+  "input_status": {
+    "calibration_status": "uncalibrated_normalized_coordinate",
+    "experimentally_operational": false,
+    "intervention_facing": true
+  },
+  "interpretation": "No tested u_D-only history induced the high-W response from the default low-W reference.",
+  "interpretation_guard": "Failure in this finite phase-aligned library is evidence about the declared protocols, not a mathematical proof of global unreachability. It supports retention/local coexistence at u_D=1.9 but not u_D-only induction. Sub-cycle timing, combined inputs, noise, parameter variation and values above u_D=2 were not tested.",
+  "maximum_final_W_mean": 0.003440511785808953,
+  "maximum_transient_W": 0.003986695214394851,
+  "minimum_distance_to_high_reference": 1.0436508715903527,
+  "n_high_response_reached": 0,
+  "n_protocols": 48,
+  "n_transient_W_above_0p5": 0,
+  "protocol_library": {
+    "direct_steps": 1,
+    "finite_staircase_ramps": 6,
+    "phase_aligned_constant_pre_exposures": 40,
+    "pulse_amplitudes": [
+      0.25,
+      0.5,
+      0.75,
+      1.0,
+      1.25,
+      1.5,
+      1.75,
+      2.0
+    ],
+    "pulse_durations_cycles": [
+      1,
+      2,
+      4,
+      8,
+      16
+    ],
+    "quasistatic_phase_closed_ramps": 1
+  },
+  "starting_condition": "phase-closed default low-W reference at u_D=0 with all other disturbance inputs zero"
+}

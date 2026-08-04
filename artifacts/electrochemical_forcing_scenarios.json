@@ -1,0 +1,553 @@
+{
+  "analysis": "recurrent-event-resolved-synthetic-forcing-scenarios-v2",
+  "empirical_status": "Computational structural-sensitivity analysis only. No schedule is calibrated to, fitted to, or validated against biological data.",
+  "time_coordinate": "One unit is a normalized cell-cycle coordinate; storage times are coarse-grained phase-envelope response scales, not membrane RC times.",
+  "model_constants": {
+    "basal_pump_fraction": 0.05,
+    "basal_fraction_status": "fixed structural scenario constant; excluded from the seven adjustable parameters",
+    "free_parameter_count": 7
+  },
+  "scenario_count": 7,
+  "scenarios": [
+    {
+      "scenario": "constant_forcing",
+      "synthetic_input": true,
+      "boundaries": [
+        0.0,
+        0.25,
+        0.4,
+        0.8,
+        1.0
+      ],
+      "phase_indices": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "source_range": [
+        0.562,
+        0.562
+      ],
+      "demand_range": [
+        0.663,
+        0.663
+      ],
+      "response_type": "autonomous_guard_cycle",
+      "phase_locked_to_cell_cycle": false,
+      "recurrent_response_resolved": true,
+      "refinement_method": "scalar secant root of the falling-on guard return map",
+      "root_solver_success": true,
+      "root_solver_message": "converged",
+      "guard_return_state_error": 0.0,
+      "fixed_point_state_error": 0.0,
+      "scaled_fixed_point_residual_max": 0.0,
+      "relay_returns_to_initial": true,
+      "itinerary_retained": true,
+      "response_period_cycles": 1.09000070688137,
+      "section_definition": "Delta p = p_on immediately after the falling-on transition, q=1",
+      "phase_interpretation": "Not applicable: the inputs are constant and the natural response is not locked to the arbitrary unit cell-cycle coordinate.",
+      "closing_event_index": 1,
+      "event_count": 2,
+      "event_directions": [
+        "rising_off",
+        "falling_on"
+      ],
+      "event_phases": [
+        "not_applicable_constant_forcing",
+        "not_applicable_constant_forcing"
+      ],
+      "two_event_off_on_itinerary": true,
+      "maximum_guard_residual_v": 0.0,
+      "event_localized_relay_duty": 0.3610700932391982,
+      "cycle_recurrence_max_abs_state_error": 0.0,
+      "mean_delta_psi_mV": 134.9325766528417,
+      "range_delta_psi_mV": 31.580110636365024,
+      "mean_delta_pH": 0.6186100240988657,
+      "range_delta_pH": 0.05401923278861398,
+      "mean_delta_p_mV": 172.99053389725003,
+      "range_delta_p_mV": 34.903467148150625
+    },
+    {
+      "scenario": "nominal_synthetic_reference",
+      "synthetic_input": true,
+      "boundaries": [
+        0.0,
+        0.25,
+        0.4,
+        0.8,
+        1.0
+      ],
+      "phase_indices": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "source_range": [
+        0.12,
+        1.0
+      ],
+      "demand_range": [
+        0.46,
+        0.82
+      ],
+      "response_type": "phase_locked_period_one",
+      "phase_locked_to_cell_cycle": true,
+      "recurrent_response_resolved": true,
+      "refinement_method": "event-resolved phase-zero fixed-point root with retained itinerary",
+      "root_solver_success": true,
+      "root_solver_message": "The solution converged.",
+      "pre_refinement_cycle_error": 3.031095847660925e-05,
+      "scaled_fixed_point_residual_max": 4.758098676964956e-15,
+      "fixed_point_state_error": 2.220446049250313e-16,
+      "relay_returns_to_initial": true,
+      "itinerary_retained": true,
+      "response_period_cycles": 1.0,
+      "event_count": 2,
+      "event_directions": [
+        "rising_off",
+        "falling_on"
+      ],
+      "event_phases": [
+        "G1/S",
+        "M"
+      ],
+      "two_event_off_on_itinerary": true,
+      "maximum_guard_residual_v": 0.0,
+      "event_localized_relay_duty": 0.34885436773848105,
+      "cycle_recurrence_max_abs_state_error": 2.220446049250313e-16,
+      "mean_delta_psi_mV": 134.63593968916976,
+      "range_delta_psi_mV": 31.611147914758178,
+      "mean_delta_pH": 0.6153463434904374,
+      "range_delta_pH": 0.053735746586310196,
+      "mean_delta_p_mV": 172.49310966499814,
+      "range_delta_p_mV": 34.91706386569548
+    },
+    {
+      "scenario": "phase_permuted_forcing",
+      "synthetic_input": true,
+      "boundaries": [
+        0.0,
+        0.25,
+        0.4,
+        0.8,
+        1.0
+      ],
+      "phase_indices": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "source_range": [
+        0.12,
+        1.0
+      ],
+      "demand_range": [
+        0.46,
+        0.82
+      ],
+      "response_type": "phase_locked_period_one",
+      "phase_locked_to_cell_cycle": true,
+      "recurrent_response_resolved": true,
+      "refinement_method": "event-resolved phase-zero fixed-point root with retained itinerary",
+      "root_solver_success": true,
+      "root_solver_message": "The solution converged.",
+      "pre_refinement_cycle_error": 4.0247339830878914e-05,
+      "scaled_fixed_point_residual_max": 4.0371746350005696e-15,
+      "fixed_point_state_error": 2.220446049250313e-16,
+      "relay_returns_to_initial": true,
+      "itinerary_retained": true,
+      "response_period_cycles": 1.0,
+      "event_count": 2,
+      "event_directions": [
+        "falling_on",
+        "rising_off"
+      ],
+      "event_phases": [
+        "G1/S",
+        "S/G2"
+      ],
+      "two_event_off_on_itinerary": false,
+      "maximum_guard_residual_v": 2.7755575615628914e-17,
+      "event_localized_relay_duty": 0.3248032549669483,
+      "cycle_recurrence_max_abs_state_error": 2.220446049250313e-16,
+      "mean_delta_psi_mV": 135.16851240390838,
+      "range_delta_psi_mV": 31.65791602358667,
+      "mean_delta_pH": 0.6171842937793479,
+      "range_delta_pH": 0.053919897096653124,
+      "mean_delta_p_mV": 173.13875625631124,
+      "range_delta_p_mV": 34.975161232014386
+    },
+    {
+      "scenario": "g2m_source_activation",
+      "synthetic_input": true,
+      "boundaries": [
+        0.0,
+        0.25,
+        0.4,
+        0.8,
+        1.0
+      ],
+      "phase_indices": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "source_range": [
+        0.72,
+        1.0
+      ],
+      "demand_range": [
+        0.46,
+        0.82
+      ],
+      "response_type": "phase_locked_period_one",
+      "phase_locked_to_cell_cycle": true,
+      "recurrent_response_resolved": true,
+      "refinement_method": "event-resolved phase-zero fixed-point root with retained itinerary",
+      "root_solver_success": true,
+      "root_solver_message": "The solution converged.",
+      "pre_refinement_cycle_error": 3.107888800557568e-05,
+      "scaled_fixed_point_residual_max": 6.055761952500854e-15,
+      "fixed_point_state_error": 3.3306690738754696e-16,
+      "relay_returns_to_initial": true,
+      "itinerary_retained": true,
+      "response_period_cycles": 1.0,
+      "event_count": 2,
+      "event_directions": [
+        "rising_off",
+        "falling_on"
+      ],
+      "event_phases": [
+        "G1",
+        "M"
+      ],
+      "two_event_off_on_itinerary": true,
+      "maximum_guard_residual_v": 0.0,
+      "event_localized_relay_duty": 0.3252604570444531,
+      "cycle_recurrence_max_abs_state_error": 3.3306690738754696e-16,
+      "mean_delta_psi_mV": 135.07608316373052,
+      "range_delta_psi_mV": 31.620182743168606,
+      "mean_delta_pH": 0.6166575858522518,
+      "range_delta_pH": 0.053813129659401326,
+      "mean_delta_p_mV": 173.0139230346446,
+      "range_delta_p_mV": 34.93085943443086
+    },
+    {
+      "scenario": "late_m_depolarizing_forcing",
+      "synthetic_input": true,
+      "boundaries": [
+        0.0,
+        0.25,
+        0.4,
+        0.8,
+        0.92,
+        1.0
+      ],
+      "phase_indices": [
+        0,
+        1,
+        2,
+        3,
+        3
+      ],
+      "source_range": [
+        0.02,
+        1.0
+      ],
+      "demand_range": [
+        0.46,
+        1.1
+      ],
+      "response_type": "phase_locked_period_one",
+      "phase_locked_to_cell_cycle": true,
+      "recurrent_response_resolved": true,
+      "refinement_method": "event-resolved phase-zero fixed-point root with retained itinerary",
+      "root_solver_success": true,
+      "root_solver_message": "The solution converged.",
+      "pre_refinement_cycle_error": 2.7411231892537913e-05,
+      "scaled_fixed_point_residual_max": 2.775557561562891e-15,
+      "fixed_point_state_error": 1.1102230246251565e-16,
+      "relay_returns_to_initial": true,
+      "itinerary_retained": true,
+      "response_period_cycles": 1.0,
+      "event_count": 2,
+      "event_directions": [
+        "rising_off",
+        "falling_on"
+      ],
+      "event_phases": [
+        "G1/S",
+        "M"
+      ],
+      "two_event_off_on_itinerary": true,
+      "maximum_guard_residual_v": 0.0,
+      "event_localized_relay_duty": 0.3537574996201404,
+      "cycle_recurrence_max_abs_state_error": 1.1102230246251565e-16,
+      "mean_delta_psi_mV": 134.66594428089948,
+      "range_delta_psi_mV": 31.665388979156578,
+      "mean_delta_pH": 0.6149187819756838,
+      "range_delta_pH": 0.05378697373809027,
+      "mean_delta_p_mV": 172.49680993378783,
+      "range_delta_p_mV": 34.97445651295911
+    },
+    {
+      "scenario": "short_g1_long_sg2_duration",
+      "synthetic_input": true,
+      "boundaries": [
+        0.0,
+        0.18,
+        0.32,
+        0.82,
+        1.0
+      ],
+      "phase_indices": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "source_range": [
+        0.12,
+        1.0
+      ],
+      "demand_range": [
+        0.46,
+        0.82
+      ],
+      "response_type": "phase_locked_period_one",
+      "phase_locked_to_cell_cycle": true,
+      "recurrent_response_resolved": true,
+      "refinement_method": "event-resolved phase-zero fixed-point root with retained itinerary",
+      "root_solver_success": true,
+      "root_solver_message": "The solution converged.",
+      "pre_refinement_cycle_error": 2.979918201961862e-05,
+      "scaled_fixed_point_residual_max": 8.074349270001139e-15,
+      "fixed_point_state_error": 4.440892098500626e-16,
+      "relay_returns_to_initial": true,
+      "itinerary_retained": true,
+      "response_period_cycles": 1.0,
+      "event_count": 2,
+      "event_directions": [
+        "rising_off",
+        "falling_on"
+      ],
+      "event_phases": [
+        "G1/S",
+        "M"
+      ],
+      "two_event_off_on_itinerary": true,
+      "maximum_guard_residual_v": 0.0,
+      "event_localized_relay_duty": 0.3453833524907557,
+      "cycle_recurrence_max_abs_state_error": 4.440892098500626e-16,
+      "mean_delta_psi_mV": 134.77802795232998,
+      "range_delta_psi_mV": 31.629804194143574,
+      "mean_delta_pH": 0.6167734641335119,
+      "range_delta_pH": 0.05391687562638292,
+      "mean_delta_p_mV": 172.7229968552706,
+      "range_delta_p_mV": 34.94686351650111
+    },
+    {
+      "scenario": "long_g1_short_sg2_duration",
+      "synthetic_input": true,
+      "boundaries": [
+        0.0,
+        0.32,
+        0.48,
+        0.78,
+        1.0
+      ],
+      "phase_indices": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "source_range": [
+        0.12,
+        1.0
+      ],
+      "demand_range": [
+        0.46,
+        0.82
+      ],
+      "response_type": "phase_locked_period_one",
+      "phase_locked_to_cell_cycle": true,
+      "recurrent_response_resolved": true,
+      "refinement_method": "event-resolved phase-zero fixed-point root with retained itinerary",
+      "root_solver_success": true,
+      "root_solver_message": "The solution converged.",
+      "pre_refinement_cycle_error": 3.237718407211876e-05,
+      "scaled_fixed_point_residual_max": 8.074349270001139e-15,
+      "fixed_point_state_error": 4.440892098500626e-16,
+      "relay_returns_to_initial": true,
+      "itinerary_retained": true,
+      "response_period_cycles": 1.0,
+      "event_count": 2,
+      "event_directions": [
+        "rising_off",
+        "falling_on"
+      ],
+      "event_phases": [
+        "G1",
+        "M"
+      ],
+      "two_event_off_on_itinerary": true,
+      "maximum_guard_residual_v": 0.0,
+      "event_localized_relay_duty": 0.3419815804465913,
+      "cycle_recurrence_max_abs_state_error": 4.440892098500626e-16,
+      "mean_delta_psi_mV": 134.88489614924222,
+      "range_delta_psi_mV": 31.553655113062003,
+      "mean_delta_pH": 0.6158459583034254,
+      "range_delta_pH": 0.053661852873496785,
+      "mean_delta_p_mV": 172.77280329137994,
+      "range_delta_p_mV": 34.85502499514603
+    }
+  ],
+  "basal_fraction_sensitivity": [
+    {
+      "basal_pump_fraction": 0.0,
+      "structural_scenario_not_fitted": true,
+      "recurrent_response_resolved": true,
+      "response_type": "phase_locked_period_one",
+      "response_period_cycles": 1.0,
+      "unresolved_reason": null,
+      "event_count": 2,
+      "event_directions": "rising_off|falling_on",
+      "event_phases": "G1|M",
+      "event_localized_relay_duty": 0.39111322568703133,
+      "mean_delta_psi_mV": 134.57732915201615,
+      "mean_delta_pH": 0.6145259556109027,
+      "mean_delta_p_mV": 172.38402744839087,
+      "cycle_recurrence_max_abs_state_error": 7.771561172376096e-16
+    },
+    {
+      "basal_pump_fraction": 0.025,
+      "structural_scenario_not_fitted": true,
+      "recurrent_response_resolved": true,
+      "response_type": "phase_locked_period_one",
+      "response_period_cycles": 1.0,
+      "unresolved_reason": null,
+      "event_count": 2,
+      "event_directions": "rising_off|falling_on",
+      "event_phases": "G1|M",
+      "event_localized_relay_duty": 0.37116774685209536,
+      "mean_delta_psi_mV": 134.5625081386192,
+      "mean_delta_pH": 0.6145719931031146,
+      "mean_delta_p_mV": 172.37203874103807,
+      "cycle_recurrence_max_abs_state_error": 1.1102230246251565e-16
+    },
+    {
+      "basal_pump_fraction": 0.05,
+      "structural_scenario_not_fitted": true,
+      "recurrent_response_resolved": true,
+      "response_type": "phase_locked_period_one",
+      "response_period_cycles": 1.0,
+      "unresolved_reason": null,
+      "event_count": 2,
+      "event_directions": "rising_off|falling_on",
+      "event_phases": "G1/S|M",
+      "event_localized_relay_duty": 0.3488543677384822,
+      "mean_delta_psi_mV": 134.6358110546773,
+      "mean_delta_pH": 0.6153461223385449,
+      "mean_delta_p_mV": 172.49296742485924,
+      "cycle_recurrence_max_abs_state_error": 3.3306690738754696e-16
+    },
+    {
+      "basal_pump_fraction": 0.075,
+      "structural_scenario_not_fitted": true,
+      "recurrent_response_resolved": false,
+      "response_type": "phase_locked_period_one",
+      "response_period_cycles": 1.0,
+      "unresolved_reason": "No validated period-one root was obtained on the settled itinerary.",
+      "event_count": null,
+      "event_directions": "",
+      "event_phases": "",
+      "event_localized_relay_duty": null,
+      "mean_delta_psi_mV": null,
+      "mean_delta_pH": null,
+      "mean_delta_p_mV": null,
+      "cycle_recurrence_max_abs_state_error": null
+    },
+    {
+      "basal_pump_fraction": 0.1,
+      "structural_scenario_not_fitted": true,
+      "recurrent_response_resolved": false,
+      "response_type": "phase_locked_period_one",
+      "response_period_cycles": 1.0,
+      "unresolved_reason": "No validated period-one root was obtained on the settled itinerary.",
+      "event_count": null,
+      "event_directions": "",
+      "event_phases": "",
+      "event_localized_relay_duty": null,
+      "mean_delta_psi_mV": null,
+      "mean_delta_pH": null,
+      "mean_delta_p_mV": null,
+      "cycle_recurrence_max_abs_state_error": null
+    }
+  ],
+  "basal_fraction_sensitivity_summary": {
+    "resolved_fractions": [
+      0.0,
+      0.025,
+      0.05
+    ],
+    "unresolved_fractions": [
+      0.075,
+      0.1
+    ],
+    "interpretation": "Only root-validated period-one responses receive event and state summaries. An unresolved fraction is retained as an unresolved response, not summarized from a final transient."
+  },
+  "invariant_findings": {
+    "event_guards_satisfied_when_crossed": true,
+    "all_responses_reach_recurrent_cycle": true,
+    "unresolved_scenarios": [],
+    "phase_locked_periods_cycles": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "autonomous_periods_cycles": [
+      1.09000070688137
+    ],
+    "nominal_two_event_itinerary": true,
+    "two_event_itinerary_scenarios": [
+      "constant_forcing",
+      "nominal_synthetic_reference",
+      "g2m_source_activation",
+      "late_m_depolarizing_forcing",
+      "short_g1_long_sg2_duration",
+      "long_g1_short_sg2_duration"
+    ],
+    "interpretation": "Threshold crossing remains event-localized and the nominal synthetic schedule retains the off-then-on loop on a refined period-one response. Constant forcing is evaluated on its natural guard-to-guard cycle rather than on an arbitrary final unit window. These are computational properties, not empirical evidence of a cell-cycle program."
+  },
+  "schedule_contingent_findings": {
+    "event_counts_observed": [
+      2
+    ],
+    "event_phase_patterns_observed": [
+      "G1/S|M",
+      "G1/S|S/G2",
+      "G1|M"
+    ],
+    "relay_duty_range": [
+      0.3248032549669483,
+      0.3610700932391982
+    ],
+    "changed_itinerary_scenarios": [
+      "phase_permuted_forcing"
+    ],
+    "unresolved_scenarios_excluded_from_event_summaries": [],
+    "event_count_varies": false,
+    "event_phase_varies": true,
+    "relay_duty_varies": true,
+    "interpretation": "Switch count, phase of switching, duty, and electrochemical amplitudes must be reported as schedule-contingent whenever they vary across these synthetic inputs."
+  },
+  "claim_boundary": "The analysis tests sufficiency and robustness of the specified hybrid mechanism. It does not identify the biological phase schedule, prove that mitochondria implement the relay, or constitute empirical validation."
+}

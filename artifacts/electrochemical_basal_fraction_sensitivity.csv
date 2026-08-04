@@ -1,0 +1,6 @@
+basal_pump_fraction,structural_scenario_not_fitted,recurrent_response_resolved,response_type,response_period_cycles,unresolved_reason,event_count,event_directions,event_phases,event_localized_relay_duty,mean_delta_psi_mV,mean_delta_pH,mean_delta_p_mV,cycle_recurrence_max_abs_state_error
+0.0,True,True,phase_locked_period_one,1.0,,2,rising_off|falling_on,G1|M,0.39111322568703133,134.57732915201615,0.6145259556109027,172.38402744839087,7.771561172376096e-16
+0.025,True,True,phase_locked_period_one,1.0,,2,rising_off|falling_on,G1|M,0.37116774685209536,134.5625081386192,0.6145719931031146,172.37203874103807,1.1102230246251565e-16
+0.05,True,True,phase_locked_period_one,1.0,,2,rising_off|falling_on,G1/S|M,0.3488543677384822,134.6358110546773,0.6153461223385449,172.49296742485924,3.3306690738754696e-16
+0.075,True,False,phase_locked_period_one,1.0,No validated period-one root was obtained on the settled itinerary.,,,,,,,,
+0.1,True,False,phase_locked_period_one,1.0,No validated period-one root was obtained on the settled itinerary.,,,,,,,,

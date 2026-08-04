@@ -1,0 +1,8 @@
+parameter,relative_sensitivity_norm
+hysteresis_off_v,136.78014986650356
+electrical_storage_time,136.15767334681556
+hysteresis_on_v,89.60183708149907
+cell_cycle_pump_gain,27.39654564900787
+atp_load_conductance,9.952447715649678
+chemical_storage_time,8.917233969635108
+proton_leak_conductance,3.878444238240841

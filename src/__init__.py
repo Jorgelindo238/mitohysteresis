@@ -1,22 +1,42 @@
-"""Mitochondrial protonic--geometry control and hysteresis model."""
+"""Active reduced electrochemical models for the manuscript.
 
-from .model_circuit import CircuitParameters, MitochondrialCircuitModel
-from .simulation_circuit import (
-    CircuitSimulationResult,
-    concatenate_cycles,
-    continuation_sweep,
-    simulate,
-    simulate_to_periodic_cycle,
+The earlier geometry-coupled implementation remains available in the repository
+for provenance, but it is not exported by this package and is not part of the
+manuscript-aligned S1 archive.
+"""
+
+from .electrochemical_hysteresis import (
+    CellCycleForcingProgram,
+    ElectrochemicalParameters,
+    cell_cycle_program,
+    derivatives,
+    flux_equivalents,
+    proton_motive_force,
+    relay_update,
+    simulate_cycle,
+)
+from .energetic_state_reversal import (
+    EnergeticStateReversalParameters,
+    rectangular_pulses,
+    simulate_slow_state_only,
+    simulate_state_reversal,
+    slow_state_derivative,
 )
 
-__version__ = "0.5.0"
+__version__ = "1.0.0"
 
 __all__ = [
-    "CircuitParameters",
-    "MitochondrialCircuitModel",
-    "CircuitSimulationResult",
-    "simulate",
-    "simulate_to_periodic_cycle",
-    "continuation_sweep",
-    "concatenate_cycles",
+    "CellCycleForcingProgram",
+    "ElectrochemicalParameters",
+    "EnergeticStateReversalParameters",
+    "cell_cycle_program",
+    "derivatives",
+    "flux_equivalents",
+    "proton_motive_force",
+    "rectangular_pulses",
+    "relay_update",
+    "simulate_cycle",
+    "simulate_slow_state_only",
+    "simulate_state_reversal",
+    "slow_state_derivative",
 ]

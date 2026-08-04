@@ -1,0 +1,15 @@
+scenario,synthetic_input,phase_coordinate,response_coordinate,time_from_response_start_cycles,coordinate_definition,direction,from_relay,to_relay,phase,threshold_v,delta_p_at_event_v,guard_residual_v
+constant_forcing,True,,0.3610700932391982,0.3935666568644482,natural_guard_cycle_fraction,rising_off,1,0,not_applicable_constant_forcing,0.19,0.19,0.0
+constant_forcing,True,,1.0,1.09000070688137,natural_guard_cycle_fraction,falling_on,0,1,not_applicable_constant_forcing,0.155,0.155,0.0
+nominal_synthetic_reference,True,0.262705945440956,0.262705945440956,0.262705945440956,cell_cycle_phase,rising_off,1,0,G1/S,0.19,0.19,0.0
+nominal_synthetic_reference,True,0.9138515777024749,0.9138515777024749,0.9138515777024749,cell_cycle_phase,falling_on,0,1,M,0.155,0.155,0.0
+phase_permuted_forcing,True,0.3707243817083633,0.3707243817083633,0.3707243817083633,cell_cycle_phase,falling_on,0,1,G1/S,0.155,0.15500000000000003,2.7755575615628914e-17
+phase_permuted_forcing,True,0.6955276366753116,0.6955276366753116,0.6955276366753116,cell_cycle_phase,rising_off,1,0,S/G2,0.19,0.19,0.0
+g2m_source_activation,True,0.18817332005503057,0.18817332005503057,0.18817332005503057,cell_cycle_phase,rising_off,1,0,G1,0.19,0.19,0.0
+g2m_source_activation,True,0.8629128630105775,0.8629128630105775,0.8629128630105775,cell_cycle_phase,falling_on,0,1,M,0.155,0.155,0.0
+late_m_depolarizing_forcing,True,0.28292440137432057,0.28292440137432057,0.28292440137432057,cell_cycle_phase,rising_off,1,0,G1/S,0.19,0.19,0.0
+late_m_depolarizing_forcing,True,0.9291669017541802,0.9291669017541802,0.9291669017541802,cell_cycle_phase,falling_on,0,1,M,0.155,0.155,0.0
+short_g1_long_sg2_duration,True,0.27856449393692495,0.27856449393692495,0.27856449393692495,cell_cycle_phase,rising_off,1,0,G1/S,0.19,0.19,0.0
+short_g1_long_sg2_duration,True,0.9331811414461693,0.9331811414461693,0.9331811414461693,cell_cycle_phase,falling_on,0,1,M,0.155,0.155,0.0
+long_g1_short_sg2_duration,True,0.27006558098083,0.27006558098083,0.27006558098083,cell_cycle_phase,rising_off,1,0,G1,0.19,0.19,0.0
+long_g1_short_sg2_duration,True,0.9280840005342387,0.9280840005342387,0.9280840005342387,cell_cycle_phase,falling_on,0,1,M,0.155,0.155,0.0

@@ -1,0 +1,95 @@
+{
+  "analysis": "exploratory-event-resolved-threshold-width-response-scan-v2",
+  "evidence_status": "exploratory response scan; not a continuation or bifurcation proof",
+  "scan_parameter": {
+    "name": "hysteresis_width_v",
+    "definition": "p_off - p_on at fixed threshold centre",
+    "threshold_centre_v": 0.1725,
+    "nominal_width_v": 0.035,
+    "bounded_interval_v": [
+      0.005,
+      0.13
+    ]
+  },
+  "method": {
+    "reference_seed": "nominal stable two-event fixed-phase response",
+    "directions": [
+      "toward_narrower_gap",
+      "toward_wider_gap"
+    ],
+    "settling_cycles_per_point": 16,
+    "periodic_point_refinement": "phase-zero root solve constrained to the observed event itinerary",
+    "local_stability": "continuous variational flow plus identity-reset saltation matrices",
+    "phase_zero_relay_state_rule": "the relay state returned by the preceding sampled response seeds the next width; classifications can therefore depend on scan direction and phase-zero relay state"
+  },
+  "sample_count_including_duplicate_nominal": 17,
+  "classification_counts": {
+    "two_switch_periodic_orbit": 5,
+    "nonstandard_or_nonperiod_one_itinerary": 8,
+    "multi_switch_periodic_orbit": 1,
+    "continuously_engaged_periodic_orbit": 3
+  },
+  "nominal_directional_consistency": {
+    "records": 2,
+    "same_classification": true,
+    "maximum_multiplier_spread": 0.0
+  },
+  "itinerary_change_candidate_brackets": [
+    {
+      "scan_direction": "toward_narrower_gap",
+      "lower_width_v": 0.02,
+      "upper_width_v": 0.025,
+      "bracket_width_v": 0.005000000000000001,
+      "classification_at_first_sample": "two_switch_periodic_orbit",
+      "classification_at_second_sample": "nonstandard_or_nonperiod_one_itinerary",
+      "candidate_mechanism": "event-itinerary change; grazing-or-border candidate",
+      "status": "exploratory itinerary-change candidate bracket; unresolved roots and phase-zero relay-state dependence retained; not bifurcation evidence"
+    },
+    {
+      "scan_direction": "toward_narrower_gap",
+      "lower_width_v": 0.015,
+      "upper_width_v": 0.02,
+      "bracket_width_v": 0.005000000000000001,
+      "classification_at_first_sample": "nonstandard_or_nonperiod_one_itinerary",
+      "classification_at_second_sample": "multi_switch_periodic_orbit",
+      "candidate_mechanism": "event-itinerary change; grazing-or-border candidate",
+      "status": "exploratory itinerary-change candidate bracket; unresolved roots and phase-zero relay-state dependence retained; not bifurcation evidence"
+    },
+    {
+      "scan_direction": "toward_narrower_gap",
+      "lower_width_v": 0.01,
+      "upper_width_v": 0.015,
+      "bracket_width_v": 0.004999999999999999,
+      "classification_at_first_sample": "multi_switch_periodic_orbit",
+      "classification_at_second_sample": "nonstandard_or_nonperiod_one_itinerary",
+      "candidate_mechanism": "event-itinerary change; grazing-or-border candidate",
+      "status": "exploratory itinerary-change candidate bracket; unresolved roots and phase-zero relay-state dependence retained; not bifurcation evidence"
+    },
+    {
+      "scan_direction": "toward_wider_gap",
+      "lower_width_v": 0.04,
+      "upper_width_v": 0.045,
+      "bracket_width_v": 0.0049999999999999975,
+      "classification_at_first_sample": "two_switch_periodic_orbit",
+      "classification_at_second_sample": "nonstandard_or_nonperiod_one_itinerary",
+      "candidate_mechanism": "event-itinerary change; grazing-or-border candidate",
+      "status": "exploratory itinerary-change candidate bracket; unresolved roots and phase-zero relay-state dependence retained; not bifurcation evidence"
+    },
+    {
+      "scan_direction": "toward_wider_gap",
+      "lower_width_v": 0.07,
+      "upper_width_v": 0.085,
+      "bracket_width_v": 0.015,
+      "classification_at_first_sample": "nonstandard_or_nonperiod_one_itinerary",
+      "classification_at_second_sample": "continuously_engaged_periodic_orbit",
+      "candidate_mechanism": "event-itinerary change; grazing-or-border candidate",
+      "status": "exploratory itinerary-change candidate bracket; unresolved roots and phase-zero relay-state dependence retained; not bifurcation evidence"
+    }
+  ],
+  "unresolved_root_count": 10,
+  "phase_zero_relay_states_observed": [
+    0,
+    1
+  ],
+  "claim_boundary": "This exploratory event-resolved threshold-width response scan samples a bounded interval and reports itinerary-change candidate brackets. Several roots remain unresolved, and results can depend on scan direction and the phase-zero relay state. The calculation is not bifurcation, branch-continuation, uniqueness, or global-structure evidence."
+}

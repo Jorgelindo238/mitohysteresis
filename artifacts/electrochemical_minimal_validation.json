@@ -1,0 +1,319 @@
+{
+  "model": "minimal-electrochemical-hysteresis-v0.2",
+  "status": "developmental-not-yet-fitted-to-phase-resolved-data",
+  "state_definition": {
+    "delta_psi": "abs(psi_matrix - psi_IMS), V",
+    "delta_pH": "pH_matrix - pH_IMS, pH units",
+    "delta_p": "delta_psi + (2.303RT/F) delta_pH, V"
+  },
+  "free_parameter_count": 7,
+  "free_parameter_names": [
+    "electrical_storage_time",
+    "chemical_storage_time",
+    "proton_leak_conductance",
+    "atp_load_conductance",
+    "cell_cycle_pump_gain",
+    "hysteresis_on_v",
+    "hysteresis_off_v"
+  ],
+  "parameters": {
+    "temperature_k": 310.0,
+    "faraday_c_per_mol": 96485.33212,
+    "gas_constant_j_per_mol_k": 8.314462618,
+    "electrical_storage_time": 2.0,
+    "chemical_storage_time": 5.4,
+    "proton_leak_conductance": 0.22,
+    "atp_load_conductance": 0.82,
+    "cell_cycle_pump_gain": 0.5,
+    "hysteresis_on_v": 0.155,
+    "hysteresis_off_v": 0.19,
+    "pump_reversal_v": 0.24,
+    "electrical_partition": 0.78,
+    "reference_voltage_v": 1.0
+  },
+  "baseline": {
+    "mean_delta_psi_mV": 134.71366245922746,
+    "min_delta_psi_mV": 118.94682792249046,
+    "max_delta_psi_mV": 150.71291225179016,
+    "mean_delta_pH": 0.6123641944402819,
+    "min_delta_pH": 0.5854941669541934,
+    "max_delta_pH": 0.6391353366403999,
+    "mean_delta_p_mV": 172.38736547424708,
+    "min_delta_p_mV": 154.96744043237106,
+    "max_delta_p_mV": 190.0336221783454,
+    "pump_duty": 0.390625,
+    "mean_pump_flux_equivalent": 0.13086312451864013,
+    "switches_per_cycle": 2
+  },
+  "phase_summary": [
+    {
+      "phase": "G1",
+      "mean_delta_psi_mV": 144.27375397361916,
+      "mean_delta_pH": 0.6279062786580749,
+      "mean_delta_p_mV": 182.90363285648283,
+      "pump_duty": 0.79
+    },
+    {
+      "phase": "G1/S",
+      "mean_delta_psi_mV": 143.9672106713729,
+      "mean_delta_pH": 0.6283654020197401,
+      "mean_delta_p_mV": 182.62533561651722,
+      "pump_duty": 0.0
+    },
+    {
+      "phase": "S/G2",
+      "mean_delta_psi_mV": 129.3919437389032,
+      "mean_delta_pH": 0.603887494458046,
+      "mean_delta_p_mV": 166.54414552870816,
+      "pump_duty": 0.0
+    },
+    {
+      "phase": "M",
+      "mean_delta_psi_mV": 126.46682434777726,
+      "mean_delta_pH": 0.597889083447919,
+      "mean_delta_p_mV": 163.24999353082754,
+      "pump_duty": 0.965625
+    }
+  ],
+  "cycle_convergence": {
+    "delta_psi_cycle_nrmse": 0.0014945728398978808,
+    "delta_pH_cycle_nrmse": 0.0071370027803616815,
+    "periodic_tolerance": 0.02,
+    "periodic": true
+  },
+  "cycle_map_stability": {
+    "map": "phase-zero one-cycle map in [DeltaPsi_m, Delta pH]",
+    "settling_cycles": 64,
+    "steps_per_cycle": 4000,
+    "fixed_point_state": {
+      "delta_psi_mV": 133.39272894168448,
+      "delta_pH": 0.6116687977454667,
+      "relay": 1
+    },
+    "mapped_relay": 1,
+    "scaled_residual_max": 2.5492545680466154e-05,
+    "finite_difference_calculations": [
+      {
+        "finite_difference_fraction": 0.0005,
+        "jacobian": [
+          [
+            0.26659292481533536,
+            -0.047122156371846524
+          ],
+          [
+            -0.9927459597254259,
+            0.7693241315917736
+          ]
+        ],
+        "return_map_eigenvalues": [
+          {
+            "real": 0.18634882249754858,
+            "imag": 0.0,
+            "modulus": 0.18634882249754858
+          },
+          {
+            "real": 0.8495682339095604,
+            "imag": 0.0,
+            "modulus": 0.8495682339095604
+          }
+        ],
+        "spectral_radius": 0.8495682339095604,
+        "relay_endpoint_consistent": true
+      },
+      {
+        "finite_difference_fraction": 0.001,
+        "jacobian": [
+          [
+            0.3536789611289966,
+            -0.04712490728332445
+          ],
+          [
+            -0.834890991987352,
+            0.769319943291639
+          ]
+        ],
+        "return_map_eigenvalues": [
+          {
+            "real": 0.27421298002207106,
+            "imag": 0.0,
+            "modulus": 0.27421298002207106
+          },
+          {
+            "real": 0.8487859243985645,
+            "imag": 0.0,
+            "modulus": 0.8487859243985645
+          }
+        ],
+        "spectral_radius": 0.8487859243985645,
+        "relay_endpoint_consistent": true
+      },
+      {
+        "finite_difference_fraction": 0.002,
+        "jacobian": [
+          [
+            0.3712621584600794,
+            -0.03377634378509592
+          ],
+          [
+            -0.8137545439357616,
+            0.7911679413826695
+          ]
+        ],
+        "return_map_eigenvalues": [
+          {
+            "real": 0.31369706946844006,
+            "imag": 0.0,
+            "modulus": 0.31369706946844006
+          },
+          {
+            "real": 0.8487330303743088,
+            "imag": 0.0,
+            "modulus": 0.8487330303743088
+          }
+        ],
+        "spectral_radius": 0.8487330303743088,
+        "relay_endpoint_consistent": true
+      }
+    ],
+    "spectral_radius_range": [
+      0.8487330303743088,
+      0.8495682339095604
+    ],
+    "consistent_with_local_contraction": true,
+    "interpretation": "These are finite-difference eigenvalues of the discretized phase-zero stroboscopic map while the relay itinerary is retained. They are not formal hybrid Floquet multipliers and do not establish global stability."
+  },
+  "scenarios": {
+    "baseline": {
+      "mean_delta_psi_mV": 134.71366245922746,
+      "min_delta_psi_mV": 118.94682792249046,
+      "max_delta_psi_mV": 150.71291225179016,
+      "mean_delta_pH": 0.6123641944402819,
+      "min_delta_pH": 0.5854941669541934,
+      "max_delta_pH": 0.6391353366403999,
+      "mean_delta_p_mV": 172.38736547424708,
+      "min_delta_p_mV": 154.96744043237106,
+      "max_delta_p_mV": 190.0336221783454,
+      "pump_duty": 0.390625,
+      "mean_pump_flux_equivalent": 0.13086312451864013,
+      "switches_per_cycle": 2
+    },
+    "moderate_proton_leak": {
+      "mean_delta_psi_mV": 135.07692444237136,
+      "min_delta_psi_mV": 118.78187154810458,
+      "max_delta_psi_mV": 150.50910428063278,
+      "mean_delta_pH": 0.6159231361345268,
+      "min_delta_pH": 0.5881633358336302,
+      "max_delta_pH": 0.6420563847680502,
+      "mean_delta_p_mV": 172.96957969799234,
+      "min_delta_p_mV": 154.96669593806212,
+      "max_delta_p_mV": 190.00952213370104,
+      "pump_duty": 0.49375,
+      "mean_pump_flux_equivalent": 0.16197404243502148,
+      "switches_per_cycle": 2
+    },
+    "moderate_etc_source_reduction": {
+      "mean_delta_psi_mV": 134.1820972210205,
+      "min_delta_psi_mV": 118.39033179723347,
+      "max_delta_psi_mV": 150.0785961820533,
+      "mean_delta_pH": 0.6219433514696764,
+      "min_delta_pH": 0.5945485800050866,
+      "max_delta_pH": 0.6491327233327889,
+      "mean_delta_p_mV": 172.44512652313554,
+      "min_delta_p_mV": 154.9679874382306,
+      "max_delta_p_mV": 190.0143626070043,
+      "pump_duty": 0.3875,
+      "mean_pump_flux_equivalent": 0.0766930919113054,
+      "switches_per_cycle": 2
+    },
+    "severe_etc_source_reduction": {
+      "mean_delta_psi_mV": 126.76303716553522,
+      "min_delta_psi_mV": 123.78807632189391,
+      "max_delta_psi_mV": 128.1983993424299,
+      "mean_delta_pH": 0.579760482640031,
+      "min_delta_pH": 0.5746139644869698,
+      "max_delta_pH": 0.5821997649689371,
+      "mean_delta_p_mV": 162.43090351227502,
+      "min_delta_p_mV": 159.14995264730325,
+      "max_delta_p_mV": 164.0160165758292,
+      "pump_duty": 1.0,
+      "mean_pump_flux_equivalent": 0.12410389256199124,
+      "switches_per_cycle": 0
+    },
+    "increased_atp_linked_proton_return": {
+      "mean_delta_psi_mV": 135.03731765412354,
+      "min_delta_psi_mV": 118.81722558966334,
+      "max_delta_psi_mV": 150.57443150996298,
+      "mean_delta_pH": 0.6151486289475396,
+      "min_delta_pH": 0.5875273969303428,
+      "max_delta_pH": 0.6413946307178703,
+      "mean_delta_p_mV": 172.88232388974882,
+      "min_delta_p_mV": 154.9629259197956,
+      "max_delta_p_mV": 190.03413711077707,
+      "pump_duty": 0.484375,
+      "mean_pump_flux_equivalent": 0.1594052311181876,
+      "switches_per_cycle": 2
+    }
+  },
+  "robustness": {
+    "seed": 20260727,
+    "draws": 128,
+    "accepted": 128,
+    "accepted_fraction": 1.0,
+    "sampling": "independent \u00b120% variation of the five kinetic parameters, \u00b120% threshold-width variation, and \u00b15 mV common threshold shift",
+    "acceptance_window": {
+      "delta_psi_mV": [
+        80,
+        200
+      ],
+      "delta_pH": [
+        0.1,
+        1.2
+      ],
+      "delta_p_mV": [
+        120,
+        230
+      ],
+      "maximum_switches_per_cycle": 6
+    },
+    "interpretation": "Numerical boundedness screen under a prescribed sampling distribution; not evidence of biological robustness or a population-level acceptance probability."
+  },
+  "switching_regime_map": {
+    "pump_scale_range": [
+      0.25,
+      1.2
+    ],
+    "leak_scale_range": [
+      0.5,
+      2.5
+    ],
+    "grid_shape": [
+      25,
+      25
+    ],
+    "regime_counts": {
+      "continuously_engaged": 284,
+      "two_switch_cycle": 309,
+      "other_switching": 32
+    },
+    "interpretation": "This finite-resolution map classifies final-cycle switching events. It does not assign asymptotic regimes or bifurcation types because recurrence and local stability were not evaluated at every grid point."
+  },
+  "local_identifiability": {
+    "observable": "sampled DeltaPsi_m and Z_T Delta pH under baseline, proton-leak, ATP-linked-proton-return, and normalized-ETC-source-scale protocols",
+    "finite_difference_fraction": 0.01,
+    "singular_values": [
+      152.5332957053287,
+      146.58791198223372,
+      34.4483261857362,
+      16.38095649979575,
+      2.7045301843098644,
+      1.698135153440856,
+      0.8652399120583636
+    ],
+    "numerical_rank": 7,
+    "parameter_count": 7,
+    "condition_number": 176.29017522141277,
+    "interpretation": "Full numerical rank applies only to this scaled local finite-difference calculation at the nominal parameter vector. It establishes neither structural nor practical identifiability; the condition number quantifies local anisotropy."
+  },
+  "claim_boundary": "The relay encodes the hypothesized hysteresis. The simulation tests its consequences; it does not prove that physiological cell-cycle hysteresis exists.",
+  "reference_map": "reviews/electrochemical_model_reference_map.md"
+}

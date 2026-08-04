@@ -1,0 +1,807 @@
+{
+  "accessibility": {
+    "analysis": "u_D_only_high_response_accessibility_challenge",
+    "classification": "The final recurring response must be closer to the independently phase-closed high-W reference than the low-W reference, have W>0.5, and differ from the low reference by W>0.5 and P>20.0 mV.",
+    "closure_error_reporting": "Closure values are dimensionless errors normalized to the declared closure tolerances; values below 1 pass.",
+    "final_input": {
+      "all_other_disturbance_inputs": 0.0,
+      "complete_input_vector_order_uR_uL_uD_uS_uK": [
+        0.0,
+        0.0,
+        1.9,
+        0.0,
+        0.0
+      ],
+      "u_D": 1.9
+    },
+    "high_response_reached_by_any_tested_protocol": false,
+    "input_bounds": [
+      0.0,
+      2.0
+    ],
+    "input_status": {
+      "calibration_status": "uncalibrated_normalized_coordinate",
+      "experimentally_operational": false,
+      "intervention_facing": true
+    },
+    "interpretation": "No tested u_D-only history induced the high-W response from the default low-W reference.",
+    "interpretation_guard": "Failure in this finite phase-aligned library is evidence about the declared protocols, not a mathematical proof of global unreachability. It supports retention/local coexistence at u_D=1.9 but not u_D-only induction. Sub-cycle timing, combined inputs, noise, parameter variation and values above u_D=2 were not tested.",
+    "maximum_final_W_mean": 0.003440511785808953,
+    "maximum_transient_W": 0.003986695214394851,
+    "minimum_distance_to_high_reference": 1.0436508715903527,
+    "n_high_response_reached": 0,
+    "n_protocols": 48,
+    "n_transient_W_above_0p5": 0,
+    "protocol_library": {
+      "direct_steps": 1,
+      "finite_staircase_ramps": 6,
+      "phase_aligned_constant_pre_exposures": 40,
+      "pulse_amplitudes": [
+        0.25,
+        0.5,
+        0.75,
+        1.0,
+        1.25,
+        1.5,
+        1.75,
+        2.0
+      ],
+      "pulse_durations_cycles": [
+        1,
+        2,
+        4,
+        8,
+        16
+      ],
+      "quasistatic_phase_closed_ramps": 1
+    },
+    "starting_condition": "phase-closed default low-W reference at u_D=0 with all other disturbance inputs zero"
+  },
+  "actuator_sensitivity": {
+    "all_configurations_retained_operational_pair": false,
+    "all_other_disturbance_inputs": 0.0,
+    "all_retained_pairs_locally_stable": true,
+    "analysis": "u_D_1p9_actuator_representation_and_bound_sensitivity",
+    "closure_error_reporting": "Closure values are dimensionless errors normalized to the declared closure tolerances; values below 1 pass.",
+    "complete_input_vector": {
+      "composite_sigma": 0.0,
+      "order": [
+        "u_R",
+        "u_L",
+        "u_D",
+        "u_S",
+        "u_K"
+      ],
+      "value": [
+        0.0,
+        0.0,
+        1.9,
+        0.0,
+        0.0
+      ]
+    },
+    "configurations": [
+      {
+        "G_gap": 0.08257631282971878,
+        "P_gap_mV": 61.70694528405427,
+        "W_gap": 0.9555667203279944,
+        "actuator_kind": "hard_clip",
+        "actuator_upper_bound": 1.0,
+        "both_floquet_stable": true,
+        "both_phase_closed": true,
+        "configuration": "base_hard_clip_1p00",
+        "floquet": {
+          "error": null,
+          "high_override": {
+            "fd_relative_spectral_change": 5.234525345195186e-09,
+            "multipliers": [
+              {
+                "abs": 0.5447753511842032,
+                "imag": 0.0,
+                "real": 0.5447753511842032
+              },
+              {
+                "abs": 0.2160256755405101,
+                "imag": 0.0,
+                "real": 0.2160256755405101
+              },
+              {
+                "abs": 0.10196482241600241,
+                "imag": 0.0,
+                "real": 0.10196482241600241
+              },
+              {
+                "abs": 9.642742235160894e-10,
+                "imag": 0.0,
+                "real": 9.642742235160894e-10
+              },
+              {
+                "abs": 0.01459508353192284,
+                "imag": 0.0,
+                "real": 0.01459508353192284
+              }
+            ],
+            "refined": true,
+            "refinement_message": "`gtol` termination condition is satisfied.",
+            "refinement_success": true,
+            "scaled_map_residual_max": 3.4770757384450235e-09,
+            "spectral_radius": 0.5447753511842032,
+            "stable": true
+          },
+          "low_override": {
+            "fd_relative_spectral_change": 0.0001236402954183576,
+            "multipliers": [
+              {
+                "abs": 0.45406747727966457,
+                "imag": 0.0,
+                "real": 0.45406747727966457
+              },
+              {
+                "abs": 0.09546723867313425,
+                "imag": 0.0,
+                "real": 0.09546723867313425
+              },
+              {
+                "abs": 2.871631022546712e-06,
+                "imag": 0.0,
+                "real": -2.871631022546712e-06
+              },
+              {
+                "abs": 0.01589428876159076,
+                "imag": 0.0,
+                "real": 0.01589428876159076
+              },
+              {
+                "abs": 0.053898598873868685,
+                "imag": 0.0,
+                "real": 0.053898598873868685
+              }
+            ],
+            "refined": true,
+            "refinement_message": "`xtol` termination condition is satisfied.",
+            "refinement_success": true,
+            "scaled_map_residual_max": 9.932077634292047e-10,
+            "spectral_radius": 0.45406747727966457,
+            "stable": true
+          }
+        },
+        "high_actual_hard_upper_saturation_fraction": 1.0,
+        "high_configured_upper_margin_min": -0.689517665721302,
+        "high_smooth_upper_transition_layer_fraction": 0.0,
+        "low_actual_hard_upper_saturation_fraction": 0.0,
+        "low_configured_upper_margin_min": 0.26030015163039366,
+        "low_smooth_upper_transition_layer_fraction": 0.0,
+        "operational_two_response_criterion_met": true,
+        "preserve_maximum_pump_capacity": false,
+        "smooth_width": 0.05
+      },
+      {
+        "G_gap": 0.08257629744053452,
+        "P_gap_mV": 61.706934305538184,
+        "W_gap": 0.9555667191461624,
+        "actuator_kind": "smooth_clip",
+        "actuator_upper_bound": 1.0,
+        "both_floquet_stable": true,
+        "both_phase_closed": true,
+        "configuration": "smooth_clip_1p00_width_0p025",
+        "floquet": {
+          "error": null,
+          "high_override": {
+            "fd_relative_spectral_change": 5.3551501779117114e-09,
+            "multipliers": [
+              {
+                "abs": 0.5447753511440458,
+                "imag": 0.0,
+                "real": 0.5447753511440458
+              },
+              {
+                "abs": 0.21602567555578733,
+                "imag": 0.0,
+                "real": 0.21602567555578733
+              },
+              {
+                "abs": 0.10196482240887382,
+                "imag": 0.0,
+                "real": 0.10196482240887382
+              },
+              {
+                "abs": 9.790021449718146e-10,
+                "imag": 0.0,
+                "real": 9.790021449718146e-10
+              },
+              {
+                "abs": 0.014595083487490081,
+                "imag": 0.0,
+                "real": 0.014595083487490081
+              }
+            ],
+            "refined": true,
+            "refinement_message": "`gtol` termination condition is satisfied.",
+            "refinement_success": true,
+            "scaled_map_residual_max": 3.4770025747477007e-09,
+            "spectral_radius": 0.5447753511440458,
+            "stable": true
+          },
+          "low_override": {
+            "fd_relative_spectral_change": 0.00012905621464482365,
+            "multipliers": [
+              {
+                "abs": 0.45406464315201706,
+                "imag": 0.0,
+                "real": 0.45406464315201706
+              },
+              {
+                "abs": 0.09546169464467356,
+                "imag": 0.0,
+                "real": 0.09546169464467356
+              },
+              {
+                "abs": 1.2650276948748246e-06,
+                "imag": 0.0,
+                "real": -1.2650276948748246e-06
+              },
+              {
+                "abs": 0.015941400735970994,
+                "imag": 0.0,
+                "real": 0.015941400735970994
+              },
+              {
+                "abs": 0.05389820044943897,
+                "imag": 0.0,
+                "real": 0.05389820044943897
+              }
+            ],
+            "refined": true,
+            "refinement_message": "`xtol` termination condition is satisfied.",
+            "refinement_success": true,
+            "scaled_map_residual_max": 4.1495351599252217e-10,
+            "spectral_radius": 0.45406464315201706,
+            "stable": true
+          }
+        },
+        "high_actual_hard_upper_saturation_fraction": 0.0,
+        "high_configured_upper_margin_min": -0.6895176657219777,
+        "high_smooth_upper_transition_layer_fraction": 1.0,
+        "low_actual_hard_upper_saturation_fraction": 0.0,
+        "low_configured_upper_margin_min": 0.2602998473444318,
+        "low_smooth_upper_transition_layer_fraction": 0.0,
+        "operational_two_response_criterion_met": true,
+        "preserve_maximum_pump_capacity": false,
+        "smooth_width": 0.025
+      },
+      {
+        "G_gap": 0.08256892149693584,
+        "P_gap_mV": 61.70152487715886,
+        "W_gap": 0.9555661431175007,
+        "actuator_kind": "smooth_clip",
+        "actuator_upper_bound": 1.0,
+        "both_floquet_stable": true,
+        "both_phase_closed": true,
+        "configuration": "smooth_clip_1p00_width_0p050",
+        "floquet": {
+          "error": null,
+          "high_override": {
+            "fd_relative_spectral_change": 2.1112317671258784e-09,
+            "multipliers": [
+              {
+                "abs": 0.5447743296453936,
+                "imag": 0.0,
+                "real": 0.5447743296453936
+              },
+              {
+                "abs": 0.21602497535749957,
+                "imag": 0.0,
+                "real": 0.21602497535749957
+              },
+              {
+                "abs": 0.10196482847846892,
+                "imag": 0.0,
+                "real": 0.10196482847846892
+              },
+              {
+                "abs": 1.039102393055109e-09,
+                "imag": 0.0,
+                "real": 1.039102393055109e-09
+              },
+              {
+                "abs": 0.014595077765149934,
+                "imag": 0.0,
+                "real": 0.014595077765149934
+              }
+            ],
+            "refined": true,
+            "refinement_message": "`gtol` termination condition is satisfied.",
+            "refinement_success": true,
+            "scaled_map_residual_max": 3.4777956070541904e-09,
+            "spectral_radius": 0.5447743296453936,
+            "stable": true
+          },
+          "low_override": {
+            "fd_relative_spectral_change": 0.00020116844635349352,
+            "multipliers": [
+              {
+                "abs": 0.4540721903212142,
+                "imag": 0.0,
+                "real": 0.4540721903212142
+              },
+              {
+                "abs": 0.09549946334136304,
+                "imag": 0.0,
+                "real": 0.09549946334136304
+              },
+              {
+                "abs": 3.008156019556681e-06,
+                "imag": 0.0,
+                "real": 3.008156019556681e-06
+              },
+              {
+                "abs": 0.015927731841575914,
+                "imag": 0.0,
+                "real": 0.015927731841575914
+              },
+              {
+                "abs": 0.05392394056089589,
+                "imag": 0.0,
+                "real": 0.05392394056089589
+              }
+            ],
+            "refined": true,
+            "refinement_message": "`gtol` termination condition is satisfied.",
+            "refinement_success": true,
+            "scaled_map_residual_max": 7.183854955350455e-09,
+            "spectral_radius": 0.4540721903212142,
+            "stable": true
+          }
+        },
+        "high_actual_hard_upper_saturation_fraction": 0.0,
+        "high_configured_upper_margin_min": -0.6895178875134003,
+        "high_smooth_upper_transition_layer_fraction": 1.0,
+        "low_actual_hard_upper_saturation_fraction": 0.0,
+        "low_configured_upper_margin_min": 0.2601881797868367,
+        "low_smooth_upper_transition_layer_fraction": 0.0,
+        "operational_two_response_criterion_met": true,
+        "preserve_maximum_pump_capacity": false,
+        "smooth_width": 0.05
+      },
+      {
+        "G_gap": 0.08237341157702094,
+        "P_gap_mV": 61.55573397557551,
+        "W_gap": 0.9555870355438555,
+        "actuator_kind": "smooth_clip",
+        "actuator_upper_bound": 1.0,
+        "both_floquet_stable": true,
+        "both_phase_closed": true,
+        "configuration": "smooth_clip_1p00_width_0p100",
+        "floquet": {
+          "error": null,
+          "high_override": {
+            "fd_relative_spectral_change": 1.3119276340623742e-09,
+            "multipliers": [
+              {
+                "abs": 0.5442384983513422,
+                "imag": 0.0,
+                "real": 0.5442384983513422
+              },
+              {
+                "abs": 0.21560846176054718,
+                "imag": 0.0,
+                "real": 0.21560846176054718
+              },
+              {
+                "abs": 0.10197063288235073,
+                "imag": 0.0,
+                "real": 0.10197063288235073
+              },
+              {
+                "abs": 9.808242497315164e-10,
+                "imag": 0.0,
+                "real": 9.808242497315164e-10
+              },
+              {
+                "abs": 0.014593586743210554,
+                "imag": 0.0,
+                "real": 0.014593586743210554
+              }
+            ],
+            "refined": true,
+            "refinement_message": "`gtol` termination condition is satisfied.",
+            "refinement_success": true,
+            "scaled_map_residual_max": 4.1763728031440905e-09,
+            "spectral_radius": 0.5442384983513422,
+            "stable": true
+          },
+          "low_override": {
+            "fd_relative_spectral_change": 0.00012572599368690523,
+            "multipliers": [
+              {
+                "abs": 0.45414519653394275,
+                "imag": 0.0,
+                "real": 0.45414519653394275
+              },
+              {
+                "abs": 0.09545701805435314,
+                "imag": 0.0,
+                "real": 0.09545701805435314
+              },
+              {
+                "abs": 2.126422852764752e-06,
+                "imag": 0.0,
+                "real": 2.126422852764752e-06
+              },
+              {
+                "abs": 0.015881215427121405,
+                "imag": 0.0,
+                "real": 0.015881215427121405
+              },
+              {
+                "abs": 0.0539574387810203,
+                "imag": 0.0,
+                "real": 0.0539574387810203
+              }
+            ],
+            "refined": true,
+            "refinement_message": "`gtol` termination condition is satisfied.",
+            "refinement_success": true,
+            "scaled_map_residual_max": 8.20262857637033e-10,
+            "spectral_radius": 0.45414519653394275,
+            "stable": true
+          }
+        },
+        "high_actual_hard_upper_saturation_fraction": 0.0,
+        "high_configured_upper_margin_min": -0.6897699514808311,
+        "high_smooth_upper_transition_layer_fraction": 1.0,
+        "low_actual_hard_upper_saturation_fraction": 0.0,
+        "low_configured_upper_margin_min": 0.2572969055043349,
+        "low_smooth_upper_transition_layer_fraction": 0.8125,
+        "operational_two_response_criterion_met": true,
+        "preserve_maximum_pump_capacity": false,
+        "smooth_width": 0.1
+      },
+      {
+        "G_gap": 0.07594436358172452,
+        "P_gap_mV": 56.76042205449711,
+        "W_gap": 0.9549599646058302,
+        "actuator_kind": "hard_clip",
+        "actuator_upper_bound": 1.25,
+        "both_floquet_stable": true,
+        "both_phase_closed": true,
+        "configuration": "hard_clip_1p25_capacity_preserved",
+        "floquet": {
+          "error": null,
+          "high_override": {
+            "fd_relative_spectral_change": 5.411526095668557e-09,
+            "multipliers": [
+              {
+                "abs": 0.5447753512348009,
+                "imag": 0.0,
+                "real": 0.5447753512348009
+              },
+              {
+                "abs": 0.21602567557025515,
+                "imag": 0.0,
+                "real": 0.21602567557025515
+              },
+              {
+                "abs": 0.10196482240673846,
+                "imag": 0.0,
+                "real": 0.10196482240673846
+              },
+              {
+                "abs": 9.667332041921013e-10,
+                "imag": 0.0,
+                "real": 9.667332041921013e-10
+              },
+              {
+                "abs": 0.014595083512379627,
+                "imag": 0.0,
+                "real": 0.014595083512379627
+              }
+            ],
+            "refined": true,
+            "refinement_message": "`gtol` termination condition is satisfied.",
+            "refinement_success": true,
+            "scaled_map_residual_max": 3.4770445411780315e-09,
+            "spectral_radius": 0.5447753512348009,
+            "stable": true
+          },
+          "low_override": {
+            "fd_relative_spectral_change": 5.656488299236286e-05,
+            "multipliers": [
+              {
+                "abs": 0.454064271715109,
+                "imag": 0.0,
+                "real": 0.454064271715109
+              },
+              {
+                "abs": 0.09551913856278944,
+                "imag": 0.0,
+                "real": 0.09551913856278944
+              },
+              {
+                "abs": 1.0175843312670346e-06,
+                "imag": 0.0,
+                "real": 1.0175843312670346e-06
+              },
+              {
+                "abs": 0.015894506223197186,
+                "imag": 0.0,
+                "real": 0.015894506223197186
+              },
+              {
+                "abs": 0.054728227897687665,
+                "imag": 0.0,
+                "real": 0.054728227897687665
+              }
+            ],
+            "refined": true,
+            "refinement_message": "`gtol` termination condition is satisfied.",
+            "refinement_success": true,
+            "scaled_map_residual_max": 1.7760227915067373e-09,
+            "spectral_radius": 0.454064271715109,
+            "stable": true
+          }
+        },
+        "high_actual_hard_upper_saturation_fraction": 1.0,
+        "high_configured_upper_margin_min": -0.4395176657213027,
+        "high_smooth_upper_transition_layer_fraction": 0.0,
+        "low_actual_hard_upper_saturation_fraction": 0.0,
+        "low_configured_upper_margin_min": 0.43802269254386705,
+        "low_smooth_upper_transition_layer_fraction": 0.0,
+        "operational_two_response_criterion_met": true,
+        "preserve_maximum_pump_capacity": true,
+        "smooth_width": 0.05
+      },
+      {
+        "G_gap": 0.0700234054453226,
+        "P_gap_mV": 52.342797820692894,
+        "W_gap": 0.9543256552489748,
+        "actuator_kind": "hard_clip",
+        "actuator_upper_bound": 1.5,
+        "both_floquet_stable": true,
+        "both_phase_closed": true,
+        "configuration": "hard_clip_1p50_capacity_preserved",
+        "floquet": {
+          "error": null,
+          "high_override": {
+            "fd_relative_spectral_change": 5.510806699873286e-09,
+            "multipliers": [
+              {
+                "abs": 0.5447753511317208,
+                "imag": 0.0,
+                "real": 0.5447753511317208
+              },
+              {
+                "abs": 0.21602567554133115,
+                "imag": 0.0,
+                "real": 0.21602567554133115
+              },
+              {
+                "abs": 0.1019648223911123,
+                "imag": 0.0,
+                "real": 0.1019648223911123
+              },
+              {
+                "abs": 9.708887239489408e-10,
+                "imag": 0.0,
+                "real": 9.708887239489408e-10
+              },
+              {
+                "abs": 0.01459508353296486,
+                "imag": 0.0,
+                "real": 0.01459508353296486
+              }
+            ],
+            "refined": true,
+            "refinement_message": "`gtol` termination condition is satisfied.",
+            "refinement_success": true,
+            "scaled_map_residual_max": 3.4770901713443436e-09,
+            "spectral_radius": 0.5447753511317208,
+            "stable": true
+          },
+          "low_override": {
+            "fd_relative_spectral_change": 5.877395264263974e-06,
+            "multipliers": [
+              {
+                "abs": 0.45403923952024455,
+                "imag": 0.0,
+                "real": 0.45403923952024455
+              },
+              {
+                "abs": 0.09549002630844373,
+                "imag": 0.0,
+                "real": 0.09549002630844373
+              },
+              {
+                "abs": 1.1325851906547292e-06,
+                "imag": 0.0,
+                "real": -1.1325851906547292e-06
+              },
+              {
+                "abs": 0.015936294348886576,
+                "imag": 0.0,
+                "real": 0.015936294348886576
+              },
+              {
+                "abs": 0.055624975120372566,
+                "imag": 0.0,
+                "real": 0.055624975120372566
+              }
+            ],
+            "refined": true,
+            "refinement_message": "`gtol` termination condition is satisfied.",
+            "refinement_success": true,
+            "scaled_map_residual_max": 1.6709854611107744e-09,
+            "spectral_radius": 0.45403923952024455,
+            "stable": true
+          }
+        },
+        "high_actual_hard_upper_saturation_fraction": 1.0,
+        "high_configured_upper_margin_min": -0.18951766572130269,
+        "high_smooth_upper_transition_layer_fraction": 0.0,
+        "low_actual_hard_upper_saturation_fraction": 0.0,
+        "low_configured_upper_margin_min": 0.6231733977600817,
+        "low_smooth_upper_transition_layer_fraction": 0.0,
+        "operational_two_response_criterion_met": true,
+        "preserve_maximum_pump_capacity": true,
+        "smooth_width": 0.05
+      },
+      {
+        "G_gap": 7.788543500342193e-05,
+        "P_gap_mV": 0.0026019753436514748,
+        "W_gap": 1.2317476048455834e-05,
+        "actuator_kind": "hard_clip",
+        "actuator_upper_bound": 1.5,
+        "both_floquet_stable": null,
+        "both_phase_closed": true,
+        "configuration": "hard_clip_1p50_unscaled_capacity",
+        "floquet": {
+          "error": null,
+          "high_override": null,
+          "low_override": null
+        },
+        "high_actual_hard_upper_saturation_fraction": 0.0,
+        "high_configured_upper_margin_min": 0.7601835771252665,
+        "high_smooth_upper_transition_layer_fraction": 0.0,
+        "low_actual_hard_upper_saturation_fraction": 0.0,
+        "low_configured_upper_margin_min": 0.7603001516303937,
+        "low_smooth_upper_transition_layer_fraction": 0.0,
+        "operational_two_response_criterion_met": false,
+        "preserve_maximum_pump_capacity": false,
+        "smooth_width": 0.05
+      }
+    ],
+    "configurations_not_retaining_pair": [
+      "hard_clip_1p50_unscaled_capacity"
+    ],
+    "high_branch_initialization": "The high response is initialized from the imposed high_override phase-zero seed; this analysis tests retention, not induction.",
+    "input_status": {
+      "calibration_status": "uncalibrated_normalized_coordinate",
+      "experimentally_operational": false,
+      "intervention_facing": true
+    },
+    "interpretation_guard": "These are two-seed, one-input local recurrence and Floquet tests. They do not prove global coexistence or accessibility, and the normalized u_D coordinate is not a calibrated exposure.",
+    "n_configurations": 7,
+    "n_retaining_operational_pair": 6,
+    "operational_thresholds": {
+      "strict_P_gap_mV_greater_than": 20.0,
+      "strict_W_gap_greater_than": 0.5
+    },
+    "standard_seeds": [
+      "low_override",
+      "high_override"
+    ],
+    "u_D": 1.9
+  },
+  "artifact_files": {
+    "accessibility_json": "decomposed_input_accessibility.json",
+    "accessibility_rows": "decomposed_input_accessibility.csv",
+    "actuator_branch_rows": "decomposed_input_actuator_sensitivity.csv",
+    "actuator_comparisons": "decomposed_input_actuator_sensitivity_comparisons.csv",
+    "actuator_json": "decomposed_input_actuator_sensitivity.json",
+    "bundle": "decomposed_input_followup.json",
+    "solver_crosscheck_json": "decomposed_input_solver_crosscheck.json"
+  },
+  "schema_version": "1.0",
+  "solver_crosscheck": {
+    "absolute_differences": {
+      "high_override": {
+        "absolute_G_mean_difference": 3.2836592467333503e-07,
+        "absolute_P_mean_difference_mV": 5.313172835030855e-05,
+        "absolute_W_mean_difference": 9.137905299105853e-08
+      },
+      "low_override": {
+        "absolute_G_mean_difference": 5.03988230038388e-08,
+        "absolute_P_mean_difference_mV": 9.007571009078674e-06,
+        "absolute_W_mean_difference": 9.093719096752578e-09
+      }
+    },
+    "agreement_within_tolerances": true,
+    "analysis": "u_D_1p9_two_solver_crosscheck",
+    "both_solvers_retain_operational_pair": true,
+    "closure_error_reporting": "Closure values are dimensionless errors normalized to tolerance; values below 1 pass.",
+    "complete_input_vector_order_uR_uL_uD_uS_uK": [
+      0.0,
+      0.0,
+      1.9,
+      0.0,
+      0.0
+    ],
+    "prespecified_agreement_tolerances": {
+      "G_mean": 0.001,
+      "P_mean_mV": 0.1,
+      "W_mean": 0.0005
+    },
+    "solvers": {
+      "DOP853": {
+        "responses": {
+          "high_override": {
+            "G_mean": 0.7149989560425144,
+            "P_mean_mV": 118.37792493962839,
+            "W_mean": 0.958994239152282,
+            "cycles_to_close": 6,
+            "endpoint_closure_normalized_to_tolerance": 0.36838323936289574,
+            "periodic": true,
+            "rho_mean": 0.3139295524725577,
+            "trajectory_closure_normalized_to_tolerance": 0.6826669185320762
+          },
+          "low_override": {
+            "G_mean": 0.7975748901074855,
+            "P_mean_mV": 180.0848080843833,
+            "W_mean": 0.0034276011096215434,
+            "cycles_to_close": 9,
+            "endpoint_closure_normalized_to_tolerance": 0.348402857350904,
+            "periodic": true,
+            "rho_mean": 0.2509870080033047,
+            "trajectory_closure_normalized_to_tolerance": 0.7678334482945877
+          },
+          "pair": {
+            "P_gap_mV": 61.70688314475491,
+            "W_gap": 0.9555666380426604,
+            "operational_two_response_criterion_met": true
+          }
+        },
+        "settings": {
+          "atol": 2e-10,
+          "max_step": 0.25,
+          "method": "DOP853",
+          "rtol": 2e-08
+        }
+      },
+      "RK45": {
+        "responses": {
+          "high_override": {
+            "G_mean": 0.7149986276765897,
+            "P_mean_mV": 118.37787180790004,
+            "W_mean": 0.958994330531335,
+            "cycles_to_close": 6,
+            "endpoint_closure_normalized_to_tolerance": 0.36839079624439375,
+            "periodic": true,
+            "rho_mean": 0.31392963029439974,
+            "trajectory_closure_normalized_to_tolerance": 0.6826800302699266
+          },
+          "low_override": {
+            "G_mean": 0.7975749405063085,
+            "P_mean_mV": 180.0848170919543,
+            "W_mean": 0.00342761020334064,
+            "cycles_to_close": 9,
+            "endpoint_closure_normalized_to_tolerance": 0.3484020862726912,
+            "periodic": true,
+            "rho_mean": 0.2509870008375788,
+            "trajectory_closure_normalized_to_tolerance": 0.767830505430523
+          },
+          "pair": {
+            "P_gap_mV": 61.70694528405427,
+            "W_gap": 0.9555667203279944,
+            "operational_two_response_criterion_met": true
+          }
+        },
+        "settings": {
+          "atol": 1e-08,
+          "max_step": 0.5,
+          "method": "RK45",
+          "rtol": 1e-06
+        }
+      }
+    }
+  }
+}

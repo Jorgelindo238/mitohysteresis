@@ -1,0 +1,114 @@
+{
+  "model": "mitochondrial-energetic-state-reversal-v0.1",
+  "status": "prospective-bioenergetic-persistence-hypothesis",
+  "fast_plant": "minimal-electrochemical-hysteresis-v0.2",
+  "state_definition": {
+    "z": "latent slow coordinate; 0 phase-responsive attractor, 1 phase-restricted attractor",
+    "cycle_modulation": "mu = 1-z; attenuation factor for phase schedules",
+    "claim_boundary": "z quantifies modeled attenuation of phase-resolved bioenergetic variation and is neither a measured biomarker nor a cell-identity variable"
+  },
+  "free_parameter_count": 8,
+  "free_parameter_names": [
+    "electrical_storage_time",
+    "chemical_storage_time",
+    "proton_leak_conductance",
+    "atp_load_conductance",
+    "cell_cycle_pump_gain",
+    "hysteresis_on_v",
+    "hysteresis_off_v",
+    "commitment_time"
+  ],
+  "new_free_parameter_count": 1,
+  "new_free_parameter": "commitment_time",
+  "slow_parameters": {
+    "commitment_time_cycles": 2.5,
+    "fixed_separatrix": 0.5,
+    "fixed_landscape_strength": 4.0
+  },
+  "derived_coupling": {
+    "pmf_setpoint_mV": 172.5,
+    "steady_pump_engagement": 0.34379237711765753,
+    "description": "No new setpoint parameter: the anchor is the midpoint of the existing relay thresholds, and the continuous relay-equivalent value balances mean proton return at that PMF anchor."
+  },
+  "protocol": {
+    "restriction_pulse": {
+      "start_cycle": 4.0,
+      "end_cycle": 7.0,
+      "amplitude": 0.8
+    },
+    "short_recovery_pulse": {
+      "start_cycle": 15.0,
+      "end_cycle": 15.6,
+      "amplitude": 0.5
+    },
+    "long_recovery_pulse": {
+      "start_cycle": 20.0,
+      "end_cycle": 23.0,
+      "amplitude": 1.0
+    }
+  },
+  "window_metrics": {
+    "phase_responsive_baseline": {
+      "mean_slow_state": 0.004685106762211578,
+      "mean_cycle_modulation": 0.9953148932377884,
+      "delta_psi_span_mV": 31.785604929141993,
+      "delta_pH_span": 0.0540804028113655,
+      "delta_p_span_mV": 35.05802680351525,
+      "state_space_path_per_cycle": 1.857274532713691,
+      "relay_switches_per_cycle": 2.0
+    },
+    "phase_restricted_post_input": {
+      "mean_slow_state": 0.8252114522011257,
+      "mean_cycle_modulation": 0.1747885477988743,
+      "delta_psi_span_mV": 3.891684991307792,
+      "delta_pH_span": 0.008260191198965261,
+      "delta_p_span_mV": 3.900087266946711,
+      "state_space_path_per_cycle": 0.1007814090455969,
+      "relay_switches_per_cycle": 0.0
+    },
+    "phase_restricted_after_short_recovery": {
+      "mean_slow_state": 0.9853777771296134,
+      "mean_cycle_modulation": 0.014622222870386614,
+      "delta_psi_span_mV": 2.333915528258096,
+      "delta_pH_span": 0.005077133193943539,
+      "delta_p_span_mV": 2.646269532383283,
+      "state_space_path_per_cycle": 0.035837146583278946,
+      "relay_switches_per_cycle": 0.0
+    },
+    "phase_responsive_after_long_recovery": {
+      "mean_slow_state": 0.0294575324262254,
+      "mean_cycle_modulation": 0.9705424675737746,
+      "delta_psi_span_mV": 31.699018902974732,
+      "delta_pH_span": 0.05506878349840738,
+      "delta_p_span_mV": 35.03004161726539,
+      "state_space_path_per_cycle": 1.8798076562494472,
+      "relay_switches_per_cycle": 2.0
+    }
+  },
+  "final_slow_state": 0.005867619615691478,
+  "dose_duration": {
+    "amplitude_range": [
+      0.2,
+      1.2
+    ],
+    "duration_range_cycles": [
+      0.25,
+      4.0
+    ],
+    "grid_points": 806,
+    "persistent_reversal_points": 194,
+    "classification": "final z below the zero-input basin boundary after eight cycles with both inputs set to zero"
+  },
+  "quasistatic_hysteresis": {
+    "bias_range": [
+      -0.8,
+      0.8
+    ],
+    "relaxation_cycles_per_bias": 8.0,
+    "forward_jump_bias": 0.30000000000000004,
+    "reverse_jump_bias": -0.30000000000000004,
+    "forward_final_slow_state": 0.9999999999999901,
+    "reverse_final_slow_state": 1.021841825086095e-89
+  },
+  "falsification_boundary": "The bioenergetic-persistence hypothesis is not supported if matched post-withdrawal conditions show convergent phase-resolved trajectories. Any biological interpretation beyond bioenergetic persistence requires concordant independent molecular and functional measurements."
+}

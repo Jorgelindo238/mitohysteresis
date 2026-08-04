@@ -1,0 +1,560 @@
+{
+  "analysis": "event-resolved-hybrid-numerics-v1",
+  "model_parameters": {
+    "temperature_k": 310.0,
+    "faraday_c_per_mol": 96485.33212,
+    "gas_constant_j_per_mol_k": 8.314462618,
+    "electrical_storage_time": 2.0,
+    "chemical_storage_time": 5.4,
+    "proton_leak_conductance": 0.22,
+    "atp_load_conductance": 0.82,
+    "cell_cycle_pump_gain": 0.5,
+    "hysteresis_on_v": 0.155,
+    "hysteresis_off_v": 0.19,
+    "pump_reversal_v": 0.24,
+    "electrical_partition": 0.78,
+    "reference_voltage_v": 1.0,
+    "basal_pump_fraction": 0.05
+  },
+  "parameter_status": {
+    "free_parameter_count": 7,
+    "basal_pump_fraction": "fixed structural scenario constant; not fitted",
+    "forcing_program": "nominal synthetic prescribed input; not empirical calibration"
+  },
+  "reference_output_samples_per_cycle": 4000,
+  "integration_contract": {
+    "method": "DOP853 with active-guard root localization",
+    "prescribed_phase_boundaries": [
+      0.25,
+      0.4,
+      0.8,
+      1.0
+    ],
+    "output_sampling_is_independent_of_internal_integration": true,
+    "max_internal_step": 0.0078125,
+    "relative_tolerance": 1e-11,
+    "absolute_tolerance": 1e-13
+  },
+  "mathematical_structure": {
+    "continuous_subsystems": "On the positive, sub-reversal PMF branch, each fixed-relay and fixed-program-phase subsystem is affine in [DeltaPsi_m, Delta pH].",
+    "time_dependence": "G1, G1/S, and M have constant affine coefficients; S/G2 is explicitly time-varying because its source gain and ATP-linked return schedule vary linearly with phase.",
+    "hybrid_elements": "Two state-triggered PMF guard surfaces change q with an identity state reset. Prescribed phase boundaries are fixed-time coefficient changes with continuous states."
+  },
+  "periodic_point": {
+    "delta_psi_v": 0.1260748890975138,
+    "delta_pH": 0.5999568054471845,
+    "relay": 1,
+    "mapped_delta_psi_v": 0.12607488909751383,
+    "mapped_delta_pH": 0.599956805447185,
+    "mapped_relay": 1,
+    "root_success": true,
+    "root_message": "The solution converged.",
+    "relay_returns_to_initial": true,
+    "itinerary": [
+      {
+        "from_relay": 1,
+        "to_relay": 0,
+        "phase": "G1/S"
+      },
+      {
+        "from_relay": 0,
+        "to_relay": 1,
+        "phase": "M"
+      }
+    ],
+    "scaled_fixed_point_residual_max": 8.074349270001139e-15
+  },
+  "event_itinerary": {
+    "events": [
+      {
+        "time_cycles": 0.26270594544094744,
+        "from_relay": 1,
+        "to_relay": 0,
+        "direction": "rising_off",
+        "phase": "G1/S",
+        "threshold_v": 0.19,
+        "delta_p_at_event_v": 0.18999999999999997,
+        "guard_residual_v": -2.7755575615628914e-17,
+        "delta_psi_v": 0.15050490964223268,
+        "delta_pH": 0.6419697894215014
+      },
+      {
+        "time_cycles": 0.9138515777024655,
+        "from_relay": 0,
+        "to_relay": 1,
+        "direction": "falling_on",
+        "phase": "M",
+        "threshold_v": 0.155,
+        "delta_p_at_event_v": 0.155,
+        "guard_residual_v": 0.0,
+        "delta_psi_v": 0.11881929101995484,
+        "delta_pH": 0.5880964422321494
+      }
+    ],
+    "event_count": 2,
+    "expected_nominal_order": [
+      "rising_off",
+      "falling_on"
+    ],
+    "order_matches": true,
+    "minimum_dwell_time_cycles": 0.0861484222975345,
+    "maximum_guard_residual_v": 2.7755575615628914e-17
+  },
+  "weighted_flux_conservation": {
+    "identity": "(tau_Psi/V0) d(DeltaPsi_m)/dt + (tau_H/V0) d(Z_T Delta pH)/dt = j_pump - j_return",
+    "maximum_absolute_residual": 5.551115123125783e-17,
+    "status": "satisfied_to_floating_point_precision",
+    "scope": "The identity follows from f_Psi + (1-f_Psi) = 1 and e_Psi + e_H = 1 on the positive-PMF branch. It verifies internal flux bookkeeping; the allocation fractions remain a closure assumption rather than an independently validated mechanism."
+  },
+  "timestep_convergence": {
+    "reference_max_internal_step_cycles": 0.00390625,
+    "rows": [
+      {
+        "max_internal_step_cycles": 0.03125,
+        "final_delta_psi_error_v": 2.7755575615628914e-17,
+        "final_delta_pH_error": 1.1102230246251565e-16,
+        "maximum_event_time_error_cycles": 6.661338147750939e-16,
+        "maximum_guard_residual_v": 0.0,
+        "event_count": 2,
+        "itinerary_matches_reference": true
+      },
+      {
+        "max_internal_step_cycles": 0.015625,
+        "final_delta_psi_error_v": 0.0,
+        "final_delta_pH_error": 5.551115123125783e-16,
+        "maximum_event_time_error_cycles": 6.661338147750939e-16,
+        "maximum_guard_residual_v": 0.0,
+        "event_count": 2,
+        "itinerary_matches_reference": true
+      },
+      {
+        "max_internal_step_cycles": 0.0078125,
+        "final_delta_psi_error_v": 1.3877787807814457e-16,
+        "final_delta_pH_error": 1.1102230246251565e-15,
+        "maximum_event_time_error_cycles": 2.55351295663786e-15,
+        "maximum_guard_residual_v": 2.7755575615628914e-17,
+        "event_count": 2,
+        "itinerary_matches_reference": true
+      },
+      {
+        "max_internal_step_cycles": 0.00390625,
+        "final_delta_psi_error_v": 0.0,
+        "final_delta_pH_error": 0.0,
+        "maximum_event_time_error_cycles": 0.0,
+        "maximum_guard_residual_v": 2.7755575615628914e-17,
+        "event_count": 2,
+        "itinerary_matches_reference": true
+      }
+    ],
+    "all_itineraries_match": true
+  },
+  "output_sampling_convergence": {
+    "sample_counts": [
+      1000,
+      2000,
+      4000,
+      8000
+    ],
+    "rows": [
+      {
+        "samples_per_cycle": 1000,
+        "mean_delta_psi_v": 0.13463581897342433,
+        "mean_delta_pH": 0.6153461417138224,
+        "mean_delta_p_v": 0.17249297653560686,
+        "sampled_relay_duty": 0.349,
+        "delta_psi_mean_error_to_8000_v": 9.192853533956935e-09,
+        "delta_pH_mean_error_to_8000": 1.580302289028168e-08,
+        "delta_p_mean_error_to_8000_v": 1.0165082775515089e-08,
+        "relay_duty_error_to_event_exact": 0.0001456322615179806,
+        "maximum_event_time_error_to_8000_cycles": 0.0,
+        "event_localized_relay_duty": 0.348854367738482
+      },
+      {
+        "samples_per_cycle": 2000,
+        "mean_delta_psi_v": 0.13463582690056752,
+        "mean_delta_pH": 0.6153461553215285,
+        "mean_delta_p_v": 0.17249298529991958,
+        "sampled_relay_duty": 0.34900000000000003,
+        "delta_psi_mean_error_to_8000_v": 1.2657103420909976e-09,
+        "delta_pH_mean_error_to_8000": 2.1953168172217374e-09,
+        "delta_p_mean_error_to_8000_v": 1.400770055504097e-09,
+        "relay_duty_error_to_event_exact": 0.0001456322615180361,
+        "maximum_event_time_error_to_8000_cycles": 0.0,
+        "event_localized_relay_duty": 0.348854367738482
+      },
+      {
+        "samples_per_cycle": 4000,
+        "mean_delta_psi_v": 0.1346358284444377,
+        "mean_delta_pH": 0.6153461579799552,
+        "mean_delta_p_v": 0.17249298700734075,
+        "sampled_relay_duty": 0.34874999999999995,
+        "delta_psi_mean_error_to_8000_v": 2.781598285039877e-10,
+        "delta_pH_mean_error_to_8000": 4.631098837748482e-10,
+        "delta_p_mean_error_to_8000_v": 3.0665112116246007e-10,
+        "relay_duty_error_to_event_exact": 0.00010436773848204739,
+        "maximum_event_time_error_to_8000_cycles": 0.0,
+        "event_localized_relay_duty": 0.348854367738482
+      },
+      {
+        "samples_per_cycle": 8000,
+        "mean_delta_psi_v": 0.13463582816627787,
+        "mean_delta_pH": 0.6153461575168453,
+        "mean_delta_p_v": 0.17249298670068963,
+        "sampled_relay_duty": 0.34887499999999994,
+        "delta_psi_mean_error_to_8000_v": 0.0,
+        "delta_pH_mean_error_to_8000": 0.0,
+        "delta_p_mean_error_to_8000_v": 0.0,
+        "relay_duty_error_to_event_exact": 2.0632261517938844e-05,
+        "maximum_event_time_error_to_8000_cycles": 0.0,
+        "event_localized_relay_duty": 0.348854367738482
+      }
+    ],
+    "interpretation": "Continuous states and relay event times come from the same adaptive event-resolved solution. Sampling affects numerical quadrature of displayed summaries, not switch localization."
+  },
+  "finite_difference_poincare": {
+    "method": "central differences of the event-localized phase-zero Poincare map",
+    "calculations": [
+      {
+        "state_scale_fraction": 0.0001,
+        "state_steps": [
+          3.5000000000000004e-06,
+          5.500000000000001e-06
+        ],
+        "jacobian": [
+          [
+            0.604021982308118,
+            -0.023594748200693835
+          ],
+          [
+            -0.44072368894048397,
+            0.8072670672739948
+          ]
+        ],
+        "eigenvalues": [
+          {
+            "real": 0.5616795790322772,
+            "imag": 0.0,
+            "modulus": 0.5616795790322772
+          },
+          {
+            "real": 0.8496094705498356,
+            "imag": 0.0,
+            "modulus": 0.8496094705498356
+          }
+        ],
+        "spectral_radius": 0.8496094705498356,
+        "itinerary_retained_for_all_stencil_points": true
+      },
+      {
+        "state_scale_fraction": 3e-05,
+        "state_steps": [
+          1.0500000000000001e-06,
+          1.65e-06
+        ],
+        "jacobian": [
+          [
+            0.604021982100612,
+            -0.023594748259569302
+          ],
+          [
+            -0.4407236894480145,
+            0.8072670672336231
+          ]
+        ],
+        "eigenvalues": [
+          {
+            "real": 0.5616795787176408,
+            "imag": 0.0,
+            "modulus": 0.5616795787176408
+          },
+          {
+            "real": 0.8496094706165942,
+            "imag": 0.0,
+            "modulus": 0.8496094706165942
+          }
+        ],
+        "spectral_radius": 0.8496094706165942,
+        "itinerary_retained_for_all_stencil_points": true
+      },
+      {
+        "state_scale_fraction": 1e-05,
+        "state_steps": [
+          3.5000000000000004e-07,
+          5.5e-07
+        ],
+        "jacobian": [
+          [
+            0.604021982113829,
+            -0.02359474822592618
+          ],
+          [
+            -0.4407236896066178,
+            0.8072670664261882
+          ]
+        ],
+        "eigenvalues": [
+          {
+            "real": 0.5616795786486737,
+            "imag": 0.0,
+            "modulus": 0.5616795786486737
+          },
+          {
+            "real": 0.8496094698913433,
+            "imag": 0.0,
+            "modulus": 0.8496094698913433
+          }
+        ],
+        "spectral_radius": 0.8496094698913433,
+        "itinerary_retained_for_all_stencil_points": true
+      }
+    ],
+    "jacobian_infinity_norm_spread_to_smallest_step": 1.5139404174746574e-09,
+    "reference_jacobian": [
+      [
+        0.604021982113829,
+        -0.02359474822592618
+      ],
+      [
+        -0.4407236896066178,
+        0.8072670664261882
+      ]
+    ]
+  },
+  "saltation_monodromy": {
+    "method": "continuous variational flow with identity-reset saltation matrices; programmed phase changes occur at fixed times and therefore have identity state jump maps",
+    "validity_condition": "nominal trajectory remains on the positive, sub-reversal PMF branch and all relay crossings are transverse",
+    "saltation_events": [
+      {
+        "time": 0.26270594544094744,
+        "direction": "rising_off",
+        "normal_velocity_before": 0.0654512616205103,
+        "transverse": true,
+        "matrix": [
+          [
+            -0.7689689569515938,
+            -0.10883002587683539
+          ],
+          [
+            -3.0036961985702093,
+            0.815207421401068
+          ]
+        ]
+      },
+      {
+        "time": 0.9138515777024655,
+        "direction": "falling_on",
+        "normal_velocity_before": -0.051368664201336976,
+        "transverse": true,
+        "matrix": [
+          [
+            -1.707718356366756,
+            -0.16658351048646464
+          ],
+          [
+            -4.597685732051066,
+            0.7171424319085061
+          ]
+        ]
+      }
+    ],
+    "monodromy_matrix": [
+      [
+        0.6040219820931162,
+        -0.02359474818969359
+      ],
+      [
+        -0.44072368915511184,
+        0.8072670673157631
+      ]
+    ],
+    "eigenvalues": [
+      {
+        "real": 0.5616795788542852,
+        "imag": 0.0,
+        "modulus": 0.5616795788542852
+      },
+      {
+        "real": 0.8496094705545941,
+        "imag": 0.0,
+        "modulus": 0.8496094705545941
+      }
+    ],
+    "spectral_radius": 0.8496094705545941,
+    "relay_returns_to_initial": true
+  },
+  "analytic_state_jacobian_audit": {
+    "method": "central finite differences of the implemented vector field on the positive, unsaturated branch",
+    "basal_pump_fraction": 0.05,
+    "q_zero_source_amplitude_before_backpressure": 0.05,
+    "q_zero_pump_gradient_is_nonzero": true,
+    "rows": [
+      {
+        "time_cycles": 0.1,
+        "relay": 0,
+        "analytic_jacobian": [
+          [
+            -0.37984999999999997,
+            -0.004998640347952042
+          ],
+          [
+            -0.13796189875168494,
+            -0.11908024691358023
+          ]
+        ],
+        "finite_difference_jacobian": [
+          [
+            -0.3798500000651295,
+            -0.004998640390496689
+          ],
+          [
+            -0.13796189881482013,
+            -0.11908024687840024
+          ]
+        ],
+        "maximum_absolute_difference": 6.512951289394664e-11
+      },
+      {
+        "time_cycles": 0.1,
+        "relay": 1,
+        "analytic_jacobian": [
+          [
+            -2.4793499999999997,
+            -0.13416350693903278
+          ],
+          [
+            -3.7028973624952233,
+            -0.33840123456790117
+          ]
+        ],
+        "finite_difference_jacobian": [
+          [
+            -2.479350000098024,
+            -0.13416350690131917
+          ],
+          [
+            -3.70289736262297,
+            -0.3384012342566578
+          ]
+        ],
+        "maximum_absolute_difference": 3.112433644147927e-10
+      },
+      {
+        "time_cycles": 0.55,
+        "relay": 0,
+        "analytic_jacobian": [
+          [
+            -0.46902499999999997,
+            -0.004998640347952042
+          ],
+          [
+            -0.13796189875168494,
+            -0.152108024691358
+          ]
+        ],
+        "finite_difference_jacobian": [
+          [
+            -0.4690250000188856,
+            -0.004998640390496689
+          ],
+          [
+            -0.13796189864134778,
+            -0.15210802464804551
+          ]
+        ],
+        "maximum_absolute_difference": 1.1033715607844385e-10
+      },
+      {
+        "time_cycles": 0.55,
+        "relay": 1,
+        "analytic_jacobian": [
+          [
+            -2.45274375,
+            -0.12704044444320112
+          ],
+          [
+            -3.506301656774072,
+            -0.35933410493827145
+          ]
+        ],
+        "finite_difference_jacobian": [
+          [
+            -2.452743750117059,
+            -0.12704044441425033
+          ],
+          [
+            -3.506301657074662,
+            -0.359334104832465
+          ]
+        ],
+        "maximum_absolute_difference": 3.005897752927922e-10
+      },
+      {
+        "time_cycles": 0.9,
+        "relay": 0,
+        "analytic_jacobian": [
+          [
+            -0.52745,
+            -0.004998640347952042
+          ],
+          [
+            -0.13796189875168494,
+            -0.17374691358024688
+          ]
+        ],
+        "finite_difference_jacobian": [
+          [
+            -0.5274500000304605,
+            -0.00499864035580222
+          ],
+          [
+            -0.13796189871073672,
+            -0.17374691359262062
+          ]
+        ],
+        "maximum_absolute_difference": 4.094821703937157e-11
+      },
+      {
+        "time_cycles": 0.9,
+        "relay": 1,
+        "analytic_jacobian": [
+          [
+            -2.163825,
+            -0.10567125695570617
+          ],
+          [
+            -2.9165145396106196,
+            -0.3446882716049382
+          ]
+        ],
+        "finite_difference_jacobian": [
+          [
+            -2.1638250001509984,
+            -0.1056712569530438
+          ],
+          [
+            -2.9165145395970704,
+            -0.3446882714669419
+          ]
+        ],
+        "maximum_absolute_difference": 1.509983249547986e-10
+      }
+    ],
+    "maximum_absolute_jacobian_difference": 3.112433644147927e-10,
+    "passes_tolerance": true
+  },
+  "cross_method_agreement": {
+    "matrix_infinity_norm_difference": 1.3410809129865697e-09,
+    "relative_matrix_infinity_norm_difference": 1.0745920240458665e-09,
+    "finite_difference_spectral_radius_range": [
+      0.8496094698913433,
+      0.8496094706165942
+    ],
+    "saltation_spectral_radius": 0.8496094705545941,
+    "fixed_phase_return_map_locally_asymptotically_stable": true
+  },
+  "claim_boundary": "This establishes numerical convergence and local asymptotic stability of the nominal fixed-phase return map only for the retained transverse two-event itinerary. The periodically forced-map formulation excludes the autonomous clock phase and therefore does not include a neutral time-shift multiplier. It does not establish global stability, exclude grazing or border-collision bifurcations elsewhere, identify parameters, or provide biological validation.",
+  "formal_vs_numerical": {
+    "formal": "The piecewise-affine subsystem Jacobian, guard normal, and identity-reset saltation formula follow analytically from the stated equations on the declared unsaturated branch.",
+    "numerical": "The periodic point, event times, matrix exponentiation, Floquet multipliers, convergence errors, and cross-method agreement are numerical evaluations at the nominal parameter vector."
+  }
+}

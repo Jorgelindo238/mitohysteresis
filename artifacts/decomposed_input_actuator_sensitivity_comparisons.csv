@@ -1,0 +1,8 @@
+configuration,actuator_kind,actuator_upper_bound,smooth_width,preserve_maximum_pump_capacity,both_phase_closed,W_gap,P_gap_mV,G_gap,operational_two_response_criterion_met,low_actual_hard_upper_saturation_fraction,high_actual_hard_upper_saturation_fraction,low_smooth_upper_transition_layer_fraction,high_smooth_upper_transition_layer_fraction,low_configured_upper_margin_min,high_configured_upper_margin_min,both_floquet_stable
+base_hard_clip_1p00,hard_clip,1.0,0.05,False,True,0.9555667203279944,61.70694528405427,0.08257631282971878,True,0.0,1.0,0.0,0.0,0.26030015163039366,-0.689517665721302,True
+smooth_clip_1p00_width_0p025,smooth_clip,1.0,0.025,False,True,0.9555667191461624,61.706934305538184,0.08257629744053452,True,0.0,0.0,0.0,1.0,0.2602998473444318,-0.6895176657219777,True
+smooth_clip_1p00_width_0p050,smooth_clip,1.0,0.05,False,True,0.9555661431175007,61.70152487715886,0.08256892149693584,True,0.0,0.0,0.0,1.0,0.2601881797868367,-0.6895178875134003,True
+smooth_clip_1p00_width_0p100,smooth_clip,1.0,0.1,False,True,0.9555870355438555,61.55573397557551,0.08237341157702094,True,0.0,0.0,0.8125,1.0,0.2572969055043349,-0.6897699514808311,True
+hard_clip_1p25_capacity_preserved,hard_clip,1.25,0.05,True,True,0.9549599646058302,56.76042205449711,0.07594436358172452,True,0.0,1.0,0.0,0.0,0.43802269254386705,-0.4395176657213027,True
+hard_clip_1p50_capacity_preserved,hard_clip,1.5,0.05,True,True,0.9543256552489748,52.342797820692894,0.0700234054453226,True,0.0,1.0,0.0,0.0,0.6231733977600817,-0.18951766572130269,True
+hard_clip_1p50_unscaled_capacity,hard_clip,1.5,0.05,False,True,1.2317476048455834e-05,0.0026019753436514748,7.788543500342193e-05,False,0.0,0.0,0.0,0.0,0.7603001516303937,0.7601835771252665,
