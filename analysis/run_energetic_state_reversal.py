@@ -15,9 +15,11 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from src.energetic_state_reversal import (  # noqa: E402
+    ATP_RETURN_LOAD_MEAN,
+    ETC_SOURCE_GAIN_MEAN,
     EnergeticStateReversalParameters,
-    slow_state_derivative,
     rectangular_pulses,
+    simulate_slow_state_batch,
     simulate_slow_state_only,
     simulate_state_reversal,
     window_metrics,
@@ -150,17 +152,16 @@ def _dose_duration_artifact(
     rows: list[dict[str, object]] = []
     reversed_count = 0
     for duration in durations:
-        for amplitude in amplitudes:
-            final_slow_state = simulate_slow_state_only(
-                initial_slow_state=1.0,
-                pulse_amplitude=float(amplitude),
-                pulse_duration=float(duration),
-                direction="recovery",
-                washout_duration=8.0,
-                parameters=parameters,
-                steps_per_cycle=300,
-            )
-            reversed_state = final_slow_state < parameters.separatrix
+        final_states = simulate_slow_state_batch(
+            initial_slow_state=1.0,
+            pulse_amplitudes=amplitudes,
+            pulse_duration=float(duration),
+            direction="recovery",
+            washout_duration=8.0,
+            parameters=parameters,
+        )
+        for amplitude, final_slow_state in zip(amplitudes, final_states):
+            reversed_state = bool(final_slow_state < parameters.separatrix)
             reversed_count += int(reversed_state)
             rows.append(
                 {
@@ -170,7 +171,7 @@ def _dose_duration_artifact(
                     "final_slow_state_after_input_free_recovery": float(
                         final_slow_state
                     ),
-                    "persistent_reversal": bool(reversed_state),
+                    "persistent_reversal": reversed_state,
                 }
             )
     _write_csv(
@@ -196,28 +197,15 @@ def _relax_slow_state(
     parameters: EnergeticStateReversalParameters,
     *,
     duration: float = 8.0,
-    dt: float = 0.005,
 ) -> float:
-    slow_state = float(initial)
-    steps = int(round(duration / dt))
-    restriction = max(bias, 0.0)
-    recovery = max(-bias, 0.0)
-    for _ in range(steps):
-        slow_state = float(
-            np.clip(
-                slow_state
-                + dt
-                * slow_state_derivative(
-                    slow_state,
-                    restriction,
-                    recovery,
-                    parameters,
-                ),
-                0.0,
-                1.0,
-            )
-        )
-    return slow_state
+    return simulate_slow_state_only(
+        initial_slow_state=float(initial),
+        pulse_amplitude=abs(float(bias)),
+        pulse_duration=float(duration),
+        direction="restriction" if bias >= 0.0 else "recovery",
+        washout_duration=0.0,
+        parameters=parameters,
+    )
 
 
 def _hysteresis_artifact(
@@ -278,12 +266,95 @@ def _hysteresis_artifact(
     }
 
 
+def _equation_specification(
+    parameters: EnergeticStateReversalParameters,
+    protocol_result: dict[str, np.ndarray],
+) -> dict[str, object]:
+    crossing_mask = protocol_result["event_direction"] != "initial_projection"
+    crossing_residuals = protocol_result["event_guard_residual_v"][crossing_mask]
+    max_guard_residual_v = (
+        float(np.max(crossing_residuals)) if crossing_residuals.size else 0.0
+    )
+    u_crit_restriction = float(
+        parameters.landscape_strength * (parameters.separatrix**2) / 4.0
+    )
+    u_crit_recovery = float(
+        parameters.landscape_strength * ((1.0 - parameters.separatrix) ** 2) / 4.0
+    )
+    return {
+        "slow_state_ode": (
+            "tau_z * dz/dt = lambda_z * z * (1 - z) * (z - theta) "
+            "+ u_res(t) * (1 - z) - u_rec(t) * z"
+        ),
+        "slow_state_ode_latex": (
+            r"\tau_z \dot{z} = 4 z(1 - z)(z - \theta) "
+            r"+ u_{\mathrm{res}}(t)(1 - z) - u_{\mathrm{rec}}(t) z"
+        ),
+        "slow_state_parameters": {
+            "tau_z_cycles": float(parameters.commitment_time),
+            "theta": float(parameters.separatrix),
+            "landscape_strength_lambda_z": float(parameters.landscape_strength),
+        },
+        "domain_invariance": (
+            "z in [0, 1] is strictly positively invariant for all u_res >= 0, "
+            "u_rec >= 0 because dz/dt|_{z=0} = u_res / tau_z >= 0 and "
+            "dz/dt|_{z=1} = -u_rec / tau_z <= 0."
+        ),
+        "quasistatic_saddle_node": {
+            "u_crit": u_crit_restriction,
+            "u_crit_restriction": u_crit_restriction,
+            "u_crit_recovery": u_crit_recovery,
+            "z_saddle_node_restriction": float(0.5 * parameters.separatrix),
+            "z_saddle_node_recovery": float(0.5 * (1.0 + parameters.separatrix)),
+        },
+        "coupling_equations": {
+            "cycle_modulation": "mu(z) = 1 - z",
+            "source_gain_effective": (
+                f"s_c_eff(t, z) = {ETC_SOURCE_GAIN_MEAN:.3f} "
+                f"+ (1 - z) * (s_c(t) - {ETC_SOURCE_GAIN_MEAN:.3f})"
+            ),
+            "atp_return_load_effective": (
+                f"D_c_eff(t, z) = {ATP_RETURN_LOAD_MEAN:.3f} "
+                f"+ (1 - z) * (D_c(t) - {ATP_RETURN_LOAD_MEAN:.3f})"
+            ),
+            "effective_engagement": "q_eff(q, z) = (1 - z) * q + z * q_steady",
+            "pmf_setpoint_v": "Delta_p_star = 0.5 * (p_on + p_off)",
+            "steady_engagement": (
+                "q_steady = ([(g_ATP * D_c_bar + g_L) * (Delta_p_star / V_0)] "
+                "/ (1 - Delta_p_star / Delta_p_rev) - b_0) "
+                "/ ((1 - b_0) * (1 + k_c * s_c_bar))"
+            ),
+            "coupling_mechanism_note": (
+                "The slow state z attenuates cell-cycle phase modulation (mu = 1 - z) "
+                "and blends the binary relay q into the derived continuous steady "
+                "engagement q_steady; it does not attenuate maximal ETC source capacity."
+            ),
+        },
+        "numerical_solver": {
+            "method": "scipy.integrate.solve_ivp(method='DOP853')",
+            "event_handling": (
+                "exact directed terminal guard events (delta_p = p_on falling "
+                "when q = 0; delta_p = p_off rising when q = 1) with exact segment "
+                "splitting at cell-cycle boundaries (0.25, 0.40, 0.80, 1.0) and "
+                "external rectangular pulse start/end breakpoints"
+            ),
+            "relative_tolerance": 1e-10,
+            "absolute_tolerance": 1e-12,
+            "max_internal_step": 1.0 / 64.0,
+            "protocol_relay_event_count": int(crossing_residuals.size),
+            "max_guard_residual_v": max_guard_residual_v,
+            "max_guard_residual_mV": 1000.0 * max_guard_residual_v,
+        },
+    }
+
+
 def main() -> None:
     parameters = EnergeticStateReversalParameters()
     parameters.validate()
-    protocol, _ = _protocol_artifacts(parameters)
+    protocol, protocol_result = _protocol_artifacts(parameters)
     dose_duration = _dose_duration_artifact(parameters)
     hysteresis = _hysteresis_artifact(parameters)
+    equation_spec = _equation_specification(parameters, protocol_result)
     report = {
         "model": "mitochondrial-energetic-state-reversal-v0.1",
         "status": "prospective-bioenergetic-persistence-hypothesis",
@@ -300,6 +371,7 @@ def main() -> None:
                 "nor a cell-identity variable"
             ),
         },
+        "equation_specification": equation_spec,
         "free_parameter_count": len(parameters.free_parameter_names),
         "free_parameter_names": list(parameters.free_parameter_names),
         "new_free_parameter_count": 1,
