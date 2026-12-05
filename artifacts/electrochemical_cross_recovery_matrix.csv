@@ -1,0 +1,10 @@
+truth_controller_kind,fitted_controller_kind,calibration_weighted_rss,total_heldout_gaussian_nll,mean_heldout_trajectory_nrmse,optimizer_success,heldout_rank,delta_heldout_gaussian_nll,is_true_generator,is_winner
+two_threshold_relay,two_threshold_relay,123.59640283067856,-457.5442024608945,0.030761277231070853,True,1,0.0,True,True
+two_threshold_relay,single_threshold_relaxation,274.97590352855906,746.3324648812595,0.32746988230770757,True,2,1203.876667342154,False,False
+two_threshold_relay,memoryless_sigmoid,551.7155071617922,1220.8615948836455,0.3936821009455924,True,3,1678.40579734454,False,False
+memoryless_sigmoid,memoryless_sigmoid,129.96902217252477,-445.5161480151523,0.10546437596888472,True,1,0.0,True,True
+memoryless_sigmoid,single_threshold_relaxation,130.90412740742647,-421.23993410956234,0.13362248360193996,True,2,24.27621390558994,False,False
+memoryless_sigmoid,two_threshold_relay,153.80617385032886,-320.41650856183645,0.23447695530628232,True,3,125.09963945331583,False,False
+single_threshold_relaxation,single_threshold_relaxation,125.95075108361053,-432.4084909363754,0.1281981059369977,True,1,0.0,True,True
+single_threshold_relaxation,memoryless_sigmoid,155.15075189820624,-180.16347735977425,0.3646729879878219,True,2,252.24501357660117,False,False
+single_threshold_relaxation,two_threshold_relay,145.7026273362618,-37.85984374996929,0.45272904534881275,True,3,394.54864718640613,False,False
