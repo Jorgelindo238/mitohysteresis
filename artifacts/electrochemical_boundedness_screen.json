@@ -1,5 +1,6 @@
 {
-  "analysis": "finite-horizon-electrochemical-boundedness-screen-v1",
+  "analysis": "finite-horizon-electrochemical-boundedness-screen-v2",
+  "model": "minimal-electrochemical-hysteresis-v0.3",
   "model_parameters": {
     "temperature_k": 310.0,
     "faraday_c_per_mol": 96485.33212,
@@ -20,9 +21,33 @@
   "screen": {
     "seed": 20260727,
     "draws": 128,
+    "sampling_method": "scipy.stats.qmc.LatinHypercube",
+    "integration_cycles": 20,
     "accepted": 128,
     "accepted_fraction": 1.0,
-    "sampling": "independent \u00b120% variation of the five kinetic parameters, \u00b120% threshold-width variation, and \u00b15 mV common threshold shift",
+    "period1_two_switch_draws": 69,
+    "period1_two_switch_fraction": 0.5390625,
+    "period1_multi_switch_draws": 0,
+    "period1_multi_switch_fraction": 0.0,
+    "unswitched_draws": 0,
+    "unswitched_fraction": 0.0,
+    "subharmonic_or_unlocked_draws": 59,
+    "subharmonic_or_unlocked_fraction": 0.4609375,
+    "higher_period_closed_draws": 13,
+    "unlocked_draws": 46,
+    "odd_final_cycle_switch_draws": 20,
+    "regime_counts": {
+      "period1_two_switch": 69,
+      "period1_multi_switch": 0,
+      "unswitched": 0,
+      "subharmonic_or_unlocked": 59
+    },
+    "closure_tolerances": {
+      "delta_p_mV": 0.5,
+      "delta_psi_mV": 0.5,
+      "delta_pH": 0.01
+    },
+    "sampling": "seeded 7D Latin-hypercube design (scipy.stats.qmc.LatinHypercube): \u00b120% variation of the five kinetic parameters, \u00b120% threshold-width variation, and \u00b15 mV common threshold shift",
     "acceptance_window": {
       "delta_psi_mV": [
         80,
@@ -38,8 +63,8 @@
       ],
       "maximum_switches_per_cycle": 6
     },
-    "interpretation": "Numerical boundedness screen under a prescribed sampling distribution; not evidence of biological robustness or a population-level acceptance probability."
+    "interpretation": "Numerical boundedness and period-1 two-switch closure screen under a prescribed Latin-hypercube distribution; distinguishes trajectory boundedness from genuine 1:1 two-switch periodic locking and is not evidence of biological robustness or a population probability."
   },
-  "claim_boundary": "This is a seeded finite-horizon boundedness screen under a prespecified artificial parameter distribution. It is not a recurrent-orbit, stability, biological-robustness, or population probability result.",
+  "claim_boundary": "This is a seeded finite-horizon Latin-hypercube boundedness and period-1 closure screen under a prespecified artificial parameter distribution. It is not a global-stability, biological-robustness, or population probability result.",
   "supersedes_boundedness_section_only_of": "artifacts/electrochemical_minimal_validation.json"
 }

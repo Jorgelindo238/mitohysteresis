@@ -15,10 +15,11 @@ def _report():
 
 def test_validation_artifact_preserves_the_minimal_model_contract():
     report = _report()
-    assert report["model"] == "minimal-electrochemical-hysteresis-v0.2"
+    assert report["model"] == "minimal-electrochemical-hysteresis-v0.3"
     assert report["status"] == "developmental-not-yet-fitted-to-phase-resolved-data"
     assert report["free_parameter_count"] == 7
     assert len(report["free_parameter_names"]) == 7
+    assert report["fixed_structural_constants"]["basal_pump_fraction"] == 0.05
     assert report["state_definition"]["delta_psi"].startswith("abs(")
     assert "delta_psi" in report["state_definition"]["delta_p"]
 
@@ -36,7 +37,10 @@ def test_robustness_and_multi_protocol_local_identifiability_are_reported():
     robustness = report["robustness"]
     identifiability = report["local_identifiability"]
     assert robustness["draws"] == 128
+    assert robustness["sampling_method"] == "scipy.stats.qmc.LatinHypercube"
     assert robustness["accepted_fraction"] >= 0.95
+    assert sum(robustness["regime_counts"].values()) == 128
+    assert 0 < robustness["period1_two_switch_draws"] < 128
     assert identifiability["numerical_rank"] == identifiability["parameter_count"] == 7
     assert identifiability["condition_number"] < 500
     assert "ATP-linked-proton-return" in identifiability[
