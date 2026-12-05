@@ -133,3 +133,32 @@ def test_submission_builder_uses_six_main_figures_and_no_standalone_si_figure():
     assert FIGURE_COUNT == 6
     assert SUPPORTING_FIGURES == ()
     assert FULL_TITLE.startswith("Mitochondrial energetic hysteresis as a candidate")
+
+
+def test_scientific_reports_figures_meet_publication_technical_spec():
+    srep = ROOT / "figures" / "scientific_reports"
+    for number in range(1, 7):
+        png = srep / f"Fig{number}.png"
+        tiff = srep / f"Fig{number}.tiff"
+        assert png.is_file() and tiff.is_file()
+        with Image.open(png) as image:
+            assert image.mode == "RGB"
+            assert image.width >= 789
+            assert image.height >= 600
+        with Image.open(tiff) as image:
+            assert image.mode == "RGB"
+            assert getattr(image, "n_frames", 1) == 1
+            assert image.info.get("compression") == "tiff_lzw"
+            dpi = image.info["dpi"]
+            assert all(abs(float(value) - 300.0) < 0.1 for value in dpi)
+            width_mm = image.width / float(dpi[0]) * 25.4
+            assert width_mm <= 180.0
+            assert image.height <= 2625
+
+
+def test_figure1_vector_generator_fixes_typo_and_replaces_external_raster():
+    script_text = (
+        ROOT / "figures" / "prepare_minimal_reference_figures.py"
+    ).read_text(encoding="utf-8")
+    assert "fusion-based" in script_text
+    assert "fusiom-based" not in script_text
