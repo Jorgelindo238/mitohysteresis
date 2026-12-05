@@ -1,5 +1,5 @@
 {
-  "model": "minimal-electrochemical-hysteresis-v0.2",
+  "model": "minimal-electrochemical-hysteresis-v0.3",
   "status": "developmental-not-yet-fitted-to-phase-resolved-data",
   "state_definition": {
     "delta_psi": "abs(psi_matrix - psi_IMS), V",
@@ -16,6 +16,11 @@
     "hysteresis_on_v",
     "hysteresis_off_v"
   ],
+  "fixed_structural_constants": {
+    "basal_pump_fraction": 0.05,
+    "status": "Fixed at 0.05 in the reference scenario, excluded from the seven fitted quantities, and scanned from 0 to 0.10 in artifacts/electrochemical_basal_fraction_sensitivity.csv."
+  },
+  "forcing_status": "The nominal phase-linked source and proton-return inputs are a synthetic prescribed scenario, not an empirically calibrated cell-cycle program.",
   "parameters": {
     "temperature_k": 310.0,
     "faraday_c_per_mol": 96485.33212,
@@ -29,237 +34,529 @@
     "hysteresis_off_v": 0.19,
     "pump_reversal_v": 0.24,
     "electrical_partition": 0.78,
-    "reference_voltage_v": 1.0
+    "reference_voltage_v": 1.0,
+    "basal_pump_fraction": 0.05
+  },
+  "numerical_method": {
+    "continuous_integrator": "adaptive DOP853",
+    "relay_switching": "active-guard root localization",
+    "prescribed_phase_changes": "exact segment boundaries",
+    "reference_output_samples_per_cycle": 1200,
+    "output_sampling_note": "Output sampling is independent of adaptive internal integration.",
+    "authoritative_hybrid_numerics_artifact": "artifacts/electrochemical_hybrid_numerics_validation.json"
   },
   "baseline": {
-    "mean_delta_psi_mV": 134.71366245922746,
-    "min_delta_psi_mV": 118.94682792249046,
-    "max_delta_psi_mV": 150.71291225179016,
-    "mean_delta_pH": 0.6123641944402819,
-    "min_delta_pH": 0.5854941669541934,
-    "max_delta_pH": 0.6391353366403999,
-    "mean_delta_p_mV": 172.38736547424708,
-    "min_delta_p_mV": 154.96744043237106,
-    "max_delta_p_mV": 190.0336221783454,
-    "pump_duty": 0.390625,
-    "mean_pump_flux_equivalent": 0.13086312451864013,
+    "mean_delta_psi_mV": 134.76734460758826,
+    "min_delta_psi_mV": 118.9701852496682,
+    "max_delta_psi_mV": 150.62964108138118,
+    "mean_delta_pH": 0.6131463199093101,
+    "min_delta_pH": 0.5860989302255528,
+    "max_delta_pH": 0.6396598027722057,
+    "mean_delta_p_mV": 172.4891653324743,
+    "min_delta_p_mV": 155.02824274002612,
+    "max_delta_p_mV": 189.98261707030665,
+    "pump_duty": 0.3491666666666667,
+    "mean_pump_flux_equivalent": 0.1312842607540782,
     "switches_per_cycle": 2
   },
   "phase_summary": [
     {
       "phase": "G1",
-      "mean_delta_psi_mV": 144.27375397361916,
-      "mean_delta_pH": 0.6279062786580749,
-      "mean_delta_p_mV": 182.90363285648283,
-      "pump_duty": 0.79
+      "mean_delta_psi_mV": 139.38525988286912,
+      "mean_delta_pH": 0.6200538262566984,
+      "mean_delta_p_mV": 177.53204232999255,
+      "pump_duty": 1.0
     },
     {
       "phase": "G1/S",
-      "mean_delta_psi_mV": 143.9672106713729,
-      "mean_delta_pH": 0.6283654020197401,
-      "mean_delta_p_mV": 182.62533561651722,
-      "pump_duty": 0.0
+      "mean_delta_psi_mV": 147.1098976905707,
+      "mean_delta_pH": 0.6340853568788245,
+      "mean_delta_p_mV": 186.11992413906373,
+      "pump_duty": 0.08333333333333333
     },
     {
       "phase": "S/G2",
-      "mean_delta_psi_mV": 129.3919437389032,
-      "mean_delta_pH": 0.603887494458046,
-      "mean_delta_p_mV": 166.54414552870816,
+      "mean_delta_psi_mV": 133.59164819661848,
+      "mean_delta_pH": 0.6118083788157946,
+      "mean_delta_p_mV": 171.23115647432624,
       "pump_duty": 0.0
     },
     {
       "phase": "M",
-      "mean_delta_psi_mV": 126.46682434777726,
-      "mean_delta_pH": 0.597889083447919,
-      "mean_delta_p_mV": 163.24999353082754,
-      "pump_duty": 0.965625
+      "mean_delta_psi_mV": 122.08942852318998,
+      "mean_delta_pH": 0.59148354143497,
+      "mean_delta_p_mV": 158.47851769693034,
+      "pump_duty": 0.43333333333333335
     }
   ],
   "cycle_convergence": {
-    "delta_psi_cycle_nrmse": 0.0014945728398978808,
-    "delta_pH_cycle_nrmse": 0.0071370027803616815,
+    "delta_psi_cycle_nrmse": 0.0007690119916927634,
+    "delta_pH_cycle_nrmse": 0.007278430041007102,
     "periodic_tolerance": 0.02,
-    "periodic": true
+    "periodic": true,
+    "comparison": "phase-aligned complete cycles including both endpoints",
+    "stability_inference": "none; recurrence diagnostic only",
+    "authoritative_hybrid_numerics_artifact": "artifacts/electrochemical_hybrid_numerics_validation.json"
   },
-  "cycle_map_stability": {
-    "map": "phase-zero one-cycle map in [DeltaPsi_m, Delta pH]",
-    "settling_cycles": 64,
-    "steps_per_cycle": 4000,
-    "fixed_point_state": {
-      "delta_psi_mV": 133.39272894168448,
-      "delta_pH": 0.6116687977454667,
-      "relay": 1
+  "hybrid_stability": {
+    "source_artifact": "artifacts/electrochemical_hybrid_numerics_validation.json",
+    "analysis": "event-resolved-hybrid-numerics-v1",
+    "periodic_point": {
+      "delta_psi_v": 0.1260748890975138,
+      "delta_pH": 0.5999568054471845,
+      "relay": 1,
+      "mapped_delta_psi_v": 0.12607488909751383,
+      "mapped_delta_pH": 0.599956805447185,
+      "mapped_relay": 1,
+      "root_success": true,
+      "root_message": "The solution converged.",
+      "relay_returns_to_initial": true,
+      "itinerary": [
+        {
+          "from_relay": 1,
+          "to_relay": 0,
+          "phase": "G1/S"
+        },
+        {
+          "from_relay": 0,
+          "to_relay": 1,
+          "phase": "M"
+        }
+      ],
+      "scaled_fixed_point_residual_max": 8.074349270001139e-15
     },
-    "mapped_relay": 1,
-    "scaled_residual_max": 2.5492545680466154e-05,
-    "finite_difference_calculations": [
-      {
-        "finite_difference_fraction": 0.0005,
-        "jacobian": [
-          [
-            0.26659292481533536,
-            -0.047122156371846524
-          ],
-          [
-            -0.9927459597254259,
-            0.7693241315917736
+    "event_itinerary": {
+      "events": [
+        {
+          "time_cycles": 0.26270594544094744,
+          "from_relay": 1,
+          "to_relay": 0,
+          "direction": "rising_off",
+          "phase": "G1/S",
+          "threshold_v": 0.19,
+          "delta_p_at_event_v": 0.18999999999999997,
+          "guard_residual_v": -2.7755575615628914e-17,
+          "delta_psi_v": 0.15050490964223268,
+          "delta_pH": 0.6419697894215014
+        },
+        {
+          "time_cycles": 0.9138515777024655,
+          "from_relay": 0,
+          "to_relay": 1,
+          "direction": "falling_on",
+          "phase": "M",
+          "threshold_v": 0.155,
+          "delta_p_at_event_v": 0.155,
+          "guard_residual_v": 0.0,
+          "delta_psi_v": 0.11881929101995484,
+          "delta_pH": 0.5880964422321494
+        }
+      ],
+      "event_count": 2,
+      "expected_nominal_order": [
+        "rising_off",
+        "falling_on"
+      ],
+      "order_matches": true,
+      "minimum_dwell_time_cycles": 0.0861484222975345,
+      "maximum_guard_residual_v": 2.7755575615628914e-17
+    },
+    "timestep_convergence": {
+      "reference_max_internal_step_cycles": 0.00390625,
+      "rows": [
+        {
+          "max_internal_step_cycles": 0.03125,
+          "final_delta_psi_error_v": 2.7755575615628914e-17,
+          "final_delta_pH_error": 1.1102230246251565e-16,
+          "maximum_event_time_error_cycles": 6.661338147750939e-16,
+          "maximum_guard_residual_v": 0.0,
+          "event_count": 2,
+          "itinerary_matches_reference": true
+        },
+        {
+          "max_internal_step_cycles": 0.015625,
+          "final_delta_psi_error_v": 0.0,
+          "final_delta_pH_error": 5.551115123125783e-16,
+          "maximum_event_time_error_cycles": 6.661338147750939e-16,
+          "maximum_guard_residual_v": 0.0,
+          "event_count": 2,
+          "itinerary_matches_reference": true
+        },
+        {
+          "max_internal_step_cycles": 0.0078125,
+          "final_delta_psi_error_v": 1.3877787807814457e-16,
+          "final_delta_pH_error": 1.1102230246251565e-15,
+          "maximum_event_time_error_cycles": 2.55351295663786e-15,
+          "maximum_guard_residual_v": 2.7755575615628914e-17,
+          "event_count": 2,
+          "itinerary_matches_reference": true
+        },
+        {
+          "max_internal_step_cycles": 0.00390625,
+          "final_delta_psi_error_v": 0.0,
+          "final_delta_pH_error": 0.0,
+          "maximum_event_time_error_cycles": 0.0,
+          "maximum_guard_residual_v": 2.7755575615628914e-17,
+          "event_count": 2,
+          "itinerary_matches_reference": true
+        }
+      ],
+      "all_itineraries_match": true
+    },
+    "output_sampling_convergence": {
+      "sample_counts": [
+        1000,
+        2000,
+        4000,
+        8000
+      ],
+      "rows": [
+        {
+          "samples_per_cycle": 1000,
+          "mean_delta_psi_v": 0.13463581897342433,
+          "mean_delta_pH": 0.6153461417138224,
+          "mean_delta_p_v": 0.17249297653560686,
+          "sampled_relay_duty": 0.349,
+          "delta_psi_mean_error_to_8000_v": 9.192853533956935e-09,
+          "delta_pH_mean_error_to_8000": 1.580302289028168e-08,
+          "delta_p_mean_error_to_8000_v": 1.0165082775515089e-08,
+          "relay_duty_error_to_event_exact": 0.0001456322615179806,
+          "maximum_event_time_error_to_8000_cycles": 0.0,
+          "event_localized_relay_duty": 0.348854367738482
+        },
+        {
+          "samples_per_cycle": 2000,
+          "mean_delta_psi_v": 0.13463582690056752,
+          "mean_delta_pH": 0.6153461553215285,
+          "mean_delta_p_v": 0.17249298529991958,
+          "sampled_relay_duty": 0.34900000000000003,
+          "delta_psi_mean_error_to_8000_v": 1.2657103420909976e-09,
+          "delta_pH_mean_error_to_8000": 2.1953168172217374e-09,
+          "delta_p_mean_error_to_8000_v": 1.400770055504097e-09,
+          "relay_duty_error_to_event_exact": 0.0001456322615180361,
+          "maximum_event_time_error_to_8000_cycles": 0.0,
+          "event_localized_relay_duty": 0.348854367738482
+        },
+        {
+          "samples_per_cycle": 4000,
+          "mean_delta_psi_v": 0.1346358284444377,
+          "mean_delta_pH": 0.6153461579799552,
+          "mean_delta_p_v": 0.17249298700734075,
+          "sampled_relay_duty": 0.34874999999999995,
+          "delta_psi_mean_error_to_8000_v": 2.781598285039877e-10,
+          "delta_pH_mean_error_to_8000": 4.631098837748482e-10,
+          "delta_p_mean_error_to_8000_v": 3.0665112116246007e-10,
+          "relay_duty_error_to_event_exact": 0.00010436773848204739,
+          "maximum_event_time_error_to_8000_cycles": 0.0,
+          "event_localized_relay_duty": 0.348854367738482
+        },
+        {
+          "samples_per_cycle": 8000,
+          "mean_delta_psi_v": 0.13463582816627787,
+          "mean_delta_pH": 0.6153461575168453,
+          "mean_delta_p_v": 0.17249298670068963,
+          "sampled_relay_duty": 0.34887499999999994,
+          "delta_psi_mean_error_to_8000_v": 0.0,
+          "delta_pH_mean_error_to_8000": 0.0,
+          "delta_p_mean_error_to_8000_v": 0.0,
+          "relay_duty_error_to_event_exact": 2.0632261517938844e-05,
+          "maximum_event_time_error_to_8000_cycles": 0.0,
+          "event_localized_relay_duty": 0.348854367738482
+        }
+      ],
+      "interpretation": "Continuous states and relay event times come from the same adaptive event-resolved solution. Sampling affects numerical quadrature of displayed summaries, not switch localization."
+    },
+    "saltation_monodromy": {
+      "method": "continuous variational flow with identity-reset saltation matrices; programmed phase changes occur at fixed times and therefore have identity state jump maps",
+      "validity_condition": "nominal trajectory remains on the positive, sub-reversal PMF branch and all relay crossings are transverse",
+      "saltation_events": [
+        {
+          "time": 0.26270594544094744,
+          "direction": "rising_off",
+          "normal_velocity_before": 0.0654512616205103,
+          "transverse": true,
+          "matrix": [
+            [
+              -0.7689689569515938,
+              -0.10883002587683539
+            ],
+            [
+              -3.0036961985702093,
+              0.815207421401068
+            ]
           ]
-        ],
-        "return_map_eigenvalues": [
-          {
-            "real": 0.18634882249754858,
-            "imag": 0.0,
-            "modulus": 0.18634882249754858
-          },
-          {
-            "real": 0.8495682339095604,
-            "imag": 0.0,
-            "modulus": 0.8495682339095604
-          }
-        ],
-        "spectral_radius": 0.8495682339095604,
-        "relay_endpoint_consistent": true
-      },
-      {
-        "finite_difference_fraction": 0.001,
-        "jacobian": [
-          [
-            0.3536789611289966,
-            -0.04712490728332445
-          ],
-          [
-            -0.834890991987352,
-            0.769319943291639
+        },
+        {
+          "time": 0.9138515777024655,
+          "direction": "falling_on",
+          "normal_velocity_before": -0.051368664201336976,
+          "transverse": true,
+          "matrix": [
+            [
+              -1.707718356366756,
+              -0.16658351048646464
+            ],
+            [
+              -4.597685732051066,
+              0.7171424319085061
+            ]
           ]
+        }
+      ],
+      "monodromy_matrix": [
+        [
+          0.6040219820931162,
+          -0.02359474818969359
         ],
-        "return_map_eigenvalues": [
-          {
-            "real": 0.27421298002207106,
-            "imag": 0.0,
-            "modulus": 0.27421298002207106
-          },
-          {
-            "real": 0.8487859243985645,
-            "imag": 0.0,
-            "modulus": 0.8487859243985645
-          }
-        ],
-        "spectral_radius": 0.8487859243985645,
-        "relay_endpoint_consistent": true
-      },
-      {
-        "finite_difference_fraction": 0.002,
-        "jacobian": [
-          [
-            0.3712621584600794,
-            -0.03377634378509592
+        [
+          -0.44072368915511184,
+          0.8072670673157631
+        ]
+      ],
+      "eigenvalues": [
+        {
+          "real": 0.5616795788542852,
+          "imag": 0.0,
+          "modulus": 0.5616795788542852
+        },
+        {
+          "real": 0.8496094705545941,
+          "imag": 0.0,
+          "modulus": 0.8496094705545941
+        }
+      ],
+      "spectral_radius": 0.8496094705545941,
+      "relay_returns_to_initial": true
+    },
+    "finite_difference_poincare": {
+      "method": "central differences of the event-localized phase-zero Poincare map",
+      "calculations": [
+        {
+          "state_scale_fraction": 0.0001,
+          "state_steps": [
+            3.5000000000000004e-06,
+            5.500000000000001e-06
           ],
-          [
-            -0.8137545439357616,
-            0.7911679413826695
-          ]
+          "jacobian": [
+            [
+              0.604021982308118,
+              -0.023594748200693835
+            ],
+            [
+              -0.44072368894048397,
+              0.8072670672739948
+            ]
+          ],
+          "eigenvalues": [
+            {
+              "real": 0.5616795790322772,
+              "imag": 0.0,
+              "modulus": 0.5616795790322772
+            },
+            {
+              "real": 0.8496094705498356,
+              "imag": 0.0,
+              "modulus": 0.8496094705498356
+            }
+          ],
+          "spectral_radius": 0.8496094705498356,
+          "itinerary_retained_for_all_stencil_points": true
+        },
+        {
+          "state_scale_fraction": 3e-05,
+          "state_steps": [
+            1.0500000000000001e-06,
+            1.65e-06
+          ],
+          "jacobian": [
+            [
+              0.604021982100612,
+              -0.023594748259569302
+            ],
+            [
+              -0.4407236894480145,
+              0.8072670672336231
+            ]
+          ],
+          "eigenvalues": [
+            {
+              "real": 0.5616795787176408,
+              "imag": 0.0,
+              "modulus": 0.5616795787176408
+            },
+            {
+              "real": 0.8496094706165942,
+              "imag": 0.0,
+              "modulus": 0.8496094706165942
+            }
+          ],
+          "spectral_radius": 0.8496094706165942,
+          "itinerary_retained_for_all_stencil_points": true
+        },
+        {
+          "state_scale_fraction": 1e-05,
+          "state_steps": [
+            3.5000000000000004e-07,
+            5.5e-07
+          ],
+          "jacobian": [
+            [
+              0.604021982113829,
+              -0.02359474822592618
+            ],
+            [
+              -0.4407236896066178,
+              0.8072670664261882
+            ]
+          ],
+          "eigenvalues": [
+            {
+              "real": 0.5616795786486737,
+              "imag": 0.0,
+              "modulus": 0.5616795786486737
+            },
+            {
+              "real": 0.8496094698913433,
+              "imag": 0.0,
+              "modulus": 0.8496094698913433
+            }
+          ],
+          "spectral_radius": 0.8496094698913433,
+          "itinerary_retained_for_all_stencil_points": true
+        }
+      ],
+      "jacobian_infinity_norm_spread_to_smallest_step": 1.5139404174746574e-09,
+      "reference_jacobian": [
+        [
+          0.604021982113829,
+          -0.02359474822592618
         ],
-        "return_map_eigenvalues": [
-          {
-            "real": 0.31369706946844006,
-            "imag": 0.0,
-            "modulus": 0.31369706946844006
-          },
-          {
-            "real": 0.8487330303743088,
-            "imag": 0.0,
-            "modulus": 0.8487330303743088
-          }
-        ],
-        "spectral_radius": 0.8487330303743088,
-        "relay_endpoint_consistent": true
-      }
-    ],
-    "spectral_radius_range": [
-      0.8487330303743088,
-      0.8495682339095604
-    ],
-    "consistent_with_local_contraction": true,
-    "interpretation": "These are finite-difference eigenvalues of the discretized phase-zero stroboscopic map while the relay itinerary is retained. They are not formal hybrid Floquet multipliers and do not establish global stability."
+        [
+          -0.4407236896066178,
+          0.8072670664261882
+        ]
+      ]
+    },
+    "cross_method_agreement": {
+      "matrix_infinity_norm_difference": 1.3410809129865697e-09,
+      "relative_matrix_infinity_norm_difference": 1.0745920240458665e-09,
+      "finite_difference_spectral_radius_range": [
+        0.8496094698913433,
+        0.8496094706165942
+      ],
+      "saltation_spectral_radius": 0.8496094705545941,
+      "fixed_phase_return_map_locally_asymptotically_stable": true
+    },
+    "weighted_flux_conservation": {
+      "identity": "(tau_Psi/V0) d(DeltaPsi_m)/dt + (tau_H/V0) d(Z_T Delta pH)/dt = j_pump - j_return",
+      "maximum_absolute_residual": 5.551115123125783e-17,
+      "status": "satisfied_to_floating_point_precision",
+      "scope": "The identity follows from f_Psi + (1-f_Psi) = 1 and e_Psi + e_H = 1 on the positive-PMF branch. It verifies internal flux bookkeeping; the allocation fractions remain a closure assumption rather than an independently validated mechanism."
+    },
+    "claim_boundary": "This establishes numerical convergence and local asymptotic stability of the nominal fixed-phase return map only for the retained transverse two-event itinerary. The periodically forced-map formulation excludes the autonomous clock phase and therefore does not include a neutral time-shift multiplier. It does not establish global stability, exclude grazing or border-collision bifurcations elsewhere, identify parameters, or provide biological validation."
   },
   "scenarios": {
     "baseline": {
-      "mean_delta_psi_mV": 134.71366245922746,
-      "min_delta_psi_mV": 118.94682792249046,
-      "max_delta_psi_mV": 150.71291225179016,
-      "mean_delta_pH": 0.6123641944402819,
-      "min_delta_pH": 0.5854941669541934,
-      "max_delta_pH": 0.6391353366403999,
-      "mean_delta_p_mV": 172.38736547424708,
-      "min_delta_p_mV": 154.96744043237106,
-      "max_delta_p_mV": 190.0336221783454,
-      "pump_duty": 0.390625,
-      "mean_pump_flux_equivalent": 0.13086312451864013,
+      "mean_delta_psi_mV": 134.76734460758826,
+      "min_delta_psi_mV": 118.9701852496682,
+      "max_delta_psi_mV": 150.62964108138118,
+      "mean_delta_pH": 0.6131463199093101,
+      "min_delta_pH": 0.5860989302255528,
+      "max_delta_pH": 0.6396598027722057,
+      "mean_delta_p_mV": 172.4891653324743,
+      "min_delta_p_mV": 155.02824274002612,
+      "max_delta_p_mV": 189.98261707030665,
+      "pump_duty": 0.3491666666666667,
+      "mean_pump_flux_equivalent": 0.1312842607540782,
       "switches_per_cycle": 2
     },
     "moderate_proton_leak": {
-      "mean_delta_psi_mV": 135.07692444237136,
-      "min_delta_psi_mV": 118.78187154810458,
-      "max_delta_psi_mV": 150.50910428063278,
-      "mean_delta_pH": 0.6159231361345268,
-      "min_delta_pH": 0.5881633358336302,
-      "max_delta_pH": 0.6420563847680502,
-      "mean_delta_p_mV": 172.96957969799234,
-      "min_delta_p_mV": 154.96669593806212,
-      "max_delta_p_mV": 190.00952213370104,
-      "pump_duty": 0.49375,
-      "mean_pump_flux_equivalent": 0.16197404243502148,
+      "mean_delta_psi_mV": 134.57093528187988,
+      "min_delta_psi_mV": 118.90052762900025,
+      "max_delta_psi_mV": 150.5664222773353,
+      "mean_delta_pH": 0.6136052373344499,
+      "min_delta_pH": 0.5869168424206338,
+      "max_delta_pH": 0.6405954652010086,
+      "mean_delta_p_mV": 172.32098939947582,
+      "min_delta_p_mV": 155.00866559104816,
+      "max_delta_p_mV": 189.97681828930544,
+      "pump_duty": 0.46166666666666667,
+      "mean_pump_flux_equivalent": 0.1612486703460826,
       "switches_per_cycle": 2
     },
     "moderate_etc_source_reduction": {
-      "mean_delta_psi_mV": 134.1820972210205,
-      "min_delta_psi_mV": 118.39033179723347,
-      "max_delta_psi_mV": 150.0785961820533,
-      "mean_delta_pH": 0.6219433514696764,
-      "min_delta_pH": 0.5945485800050866,
-      "max_delta_pH": 0.6491327233327889,
-      "mean_delta_p_mV": 172.44512652313554,
-      "min_delta_p_mV": 154.9679874382306,
-      "max_delta_p_mV": 190.0143626070043,
-      "pump_duty": 0.3875,
-      "mean_pump_flux_equivalent": 0.0766930919113054,
+      "mean_delta_psi_mV": 134.98328775338496,
+      "min_delta_psi_mV": 118.44904008641096,
+      "max_delta_psi_mV": 150.07091083981828,
+      "mean_delta_pH": 0.6231592953209945,
+      "min_delta_pH": 0.5943503684619007,
+      "max_delta_pH": 0.6488738032052013,
+      "mean_delta_p_mV": 173.3211240216051,
+      "min_delta_p_mV": 155.01450141088873,
+      "max_delta_p_mV": 189.99074805127196,
+      "pump_duty": 0.36083333333333334,
+      "mean_pump_flux_equivalent": 0.07522210190647385,
       "switches_per_cycle": 2
     },
     "severe_etc_source_reduction": {
-      "mean_delta_psi_mV": 126.76303716553522,
-      "min_delta_psi_mV": 123.78807632189391,
-      "max_delta_psi_mV": 128.1983993424299,
-      "mean_delta_pH": 0.579760482640031,
-      "min_delta_pH": 0.5746139644869698,
-      "max_delta_pH": 0.5821997649689371,
-      "mean_delta_p_mV": 162.43090351227502,
-      "min_delta_p_mV": 159.14995264730325,
-      "max_delta_p_mV": 164.0160165758292,
+      "mean_delta_psi_mV": 126.30457728223979,
+      "min_delta_psi_mV": 123.4024073026712,
+      "max_delta_psi_mV": 127.69892868509194,
+      "mean_delta_pH": 0.577792628694212,
+      "min_delta_pH": 0.5727471836194946,
+      "max_delta_pH": 0.5801629856521653,
+      "mean_delta_p_mV": 161.8513778550418,
+      "min_delta_p_mV": 158.63880337917954,
+      "max_delta_p_mV": 163.39125810056206,
       "pump_duty": 1.0,
-      "mean_pump_flux_equivalent": 0.12410389256199124,
+      "mean_pump_flux_equivalent": 0.12366794341608871,
       "switches_per_cycle": 0
     },
     "increased_atp_linked_proton_return": {
-      "mean_delta_psi_mV": 135.03731765412354,
-      "min_delta_psi_mV": 118.81722558966334,
-      "max_delta_psi_mV": 150.57443150996298,
-      "mean_delta_pH": 0.6151486289475396,
-      "min_delta_pH": 0.5875273969303428,
-      "max_delta_pH": 0.6413946307178703,
-      "mean_delta_p_mV": 172.88232388974882,
-      "min_delta_p_mV": 154.9629259197956,
-      "max_delta_p_mV": 190.03413711077707,
-      "pump_duty": 0.484375,
-      "mean_pump_flux_equivalent": 0.1594052311181876,
+      "mean_delta_psi_mV": 134.5403347972488,
+      "min_delta_psi_mV": 118.93786494025812,
+      "max_delta_psi_mV": 150.61529348878378,
+      "mean_delta_pH": 0.612809634941046,
+      "min_delta_pH": 0.5862504811791391,
+      "max_delta_pH": 0.6398593862334339,
+      "mean_delta_p_mV": 172.24144208131122,
+      "min_delta_p_mV": 155.0050072076839,
+      "max_delta_p_mV": 189.98054819699632,
+      "pump_duty": 0.4533333333333333,
+      "mean_pump_flux_equivalent": 0.15874189383123022,
       "switches_per_cycle": 2
     }
   },
   "robustness": {
     "seed": 20260727,
     "draws": 128,
+    "sampling_method": "scipy.stats.qmc.LatinHypercube",
+    "integration_cycles": 20,
     "accepted": 128,
     "accepted_fraction": 1.0,
-    "sampling": "independent \u00b120% variation of the five kinetic parameters, \u00b120% threshold-width variation, and \u00b15 mV common threshold shift",
+    "period1_two_switch_draws": 69,
+    "period1_two_switch_fraction": 0.5390625,
+    "period1_multi_switch_draws": 0,
+    "period1_multi_switch_fraction": 0.0,
+    "unswitched_draws": 0,
+    "unswitched_fraction": 0.0,
+    "subharmonic_or_unlocked_draws": 59,
+    "subharmonic_or_unlocked_fraction": 0.4609375,
+    "higher_period_closed_draws": 13,
+    "unlocked_draws": 46,
+    "odd_final_cycle_switch_draws": 20,
+    "regime_counts": {
+      "period1_two_switch": 69,
+      "period1_multi_switch": 0,
+      "unswitched": 0,
+      "subharmonic_or_unlocked": 59
+    },
+    "closure_tolerances": {
+      "delta_p_mV": 0.5,
+      "delta_psi_mV": 0.5,
+      "delta_pH": 0.01
+    },
+    "sampling": "seeded 7D Latin-hypercube design (scipy.stats.qmc.LatinHypercube): \u00b120% variation of the five kinetic parameters, \u00b120% threshold-width variation, and \u00b15 mV common threshold shift",
     "acceptance_window": {
       "delta_psi_mV": [
         80,
@@ -275,7 +572,7 @@
       ],
       "maximum_switches_per_cycle": 6
     },
-    "interpretation": "Numerical boundedness screen under a prescribed sampling distribution; not evidence of biological robustness or a population-level acceptance probability."
+    "interpretation": "Numerical boundedness and period-1 two-switch closure screen under a prescribed Latin-hypercube distribution; distinguishes trajectory boundedness from genuine 1:1 two-switch periodic locking and is not evidence of biological robustness or a population probability."
   },
   "switching_regime_map": {
     "pump_scale_range": [
@@ -291,9 +588,9 @@
       25
     ],
     "regime_counts": {
-      "continuously_engaged": 284,
-      "two_switch_cycle": 309,
-      "other_switching": 32
+      "continuously_engaged": 287,
+      "two_switch_cycle": 278,
+      "other_switching": 60
     },
     "interpretation": "This finite-resolution map classifies final-cycle switching events. It does not assign asymptotic regimes or bifurcation types because recurrence and local stability were not evaluated at every grid point."
   },
@@ -301,17 +598,17 @@
     "observable": "sampled DeltaPsi_m and Z_T Delta pH under baseline, proton-leak, ATP-linked-proton-return, and normalized-ETC-source-scale protocols",
     "finite_difference_fraction": 0.01,
     "singular_values": [
-      152.5332957053287,
-      146.58791198223372,
-      34.4483261857362,
-      16.38095649979575,
-      2.7045301843098644,
-      1.698135153440856,
-      0.8652399120583636
+      145.92253381114878,
+      113.04485264821601,
+      38.47285581318695,
+      4.411558125029012,
+      1.8918593998043876,
+      0.48425029505994077,
+      0.39261363415403233
     ],
     "numerical_rank": 7,
     "parameter_count": 7,
-    "condition_number": 176.29017522141277,
+    "condition_number": 371.6695527539924,
     "interpretation": "Full numerical rank applies only to this scaled local finite-difference calculation at the nominal parameter vector. It establishes neither structural nor practical identifiability; the condition number quantifies local anisotropy."
   },
   "claim_boundary": "The relay encodes the hypothesized hysteresis. The simulation tests its consequences; it does not prove that physiological cell-cycle hysteresis exists.",

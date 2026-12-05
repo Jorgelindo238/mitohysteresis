@@ -135,3 +135,56 @@ def test_severe_etc_source_reduction_exhausts_threshold_reachability():
     tail = slice(-1200, None)
     assert np.all(failed["relay"][tail] == 1)
     assert np.max(failed["delta_p"][tail]) < parameters.hysteresis_off_v
+
+
+def test_perturbation_scenarios_close_periodic_orbits_and_conserve_flux():
+    from analysis.run_electrochemical_perturbation_scenarios import build_report
+
+    report = build_report(write_artifacts=False)
+    rows = {row["scenario"]: row for row in report["scenarios"]}
+    assert set(rows) == {
+        "nominal",
+        "proton_leak_1.8x",
+        "atp_linked_return_1.3x",
+        "etc_source_0.6x",
+        "etc_source_0.3x",
+    }
+
+    for name, row in rows.items():
+        assert row["periodic_orbit_closed"] is True, f"{name} did not close"
+        assert row["closure_delta_p_mV"] < 0.05, f"{name} closure_delta_p_mV too large"
+        assert abs(row["flux_balance_residual"]) < 1e-3, (
+            f"{name} violated periodic flux balance: {row['flux_balance_residual']}"
+        )
+        assert np.isclose(
+            row["flux_balance_residual"],
+            row["mean_pump_flux_equivalent"] - row["mean_return_flux_equivalent"],
+            atol=1e-12,
+        )
+        assert np.isclose(row["duty_fraction"], row["relay_on_fraction"], atol=1e-12)
+        assert np.isclose(
+            row["switches_per_cycle"],
+            row["switches_per_period"] / row["detected_period_cycles"],
+            atol=1e-12,
+        )
+
+    for period1_name, expected_switches in (
+        ("nominal", 2),
+        ("proton_leak_1.8x", 2),
+        ("atp_linked_return_1.3x", 2),
+        ("etc_source_0.3x", 0),
+    ):
+        row = rows[period1_name]
+        assert row["detected_period_cycles"] == 1
+        assert row["switches_per_period"] == expected_switches
+        assert row["switches_per_cycle"] == expected_switches
+
+    subharmonic = rows["etc_source_0.6x"]
+    assert subharmonic["detected_period_cycles"] == 2
+    assert subharmonic["switches_per_period"] == 2
+    assert np.isclose(subharmonic["switches_per_cycle"], 1.0)
+    assert 0.675 < subharmonic["duty_fraction"] < 0.685
+    assert 176.0 < subharmonic["mean_delta_p_mV"] < 176.6
+    assert 0.133 < subharmonic["mean_pump_flux_equivalent"] < 0.136
+    assert 0.133 < subharmonic["mean_return_flux_equivalent"] < 0.136
+    assert abs(subharmonic["flux_balance_residual"]) < 1e-3

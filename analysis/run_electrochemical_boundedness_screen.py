@@ -1,8 +1,9 @@
-"""Run the finite-horizon 128-draw boundedness screen for the current model.
+"""Run the finite-horizon 128-draw Latin-hypercube boundedness and closure screen.
 
-This deliberately does not regenerate the legacy broad validation artifact.
-It isolates the stochastic screen under the current fixed basal-source law and
-labels its limited evidential scope explicitly.
+This isolates the seeded Latin-hypercube parameter screen under the current
+fixed basal-source law (b0 = 0.05), separating numerical boundedness from
+genuine period-1 two-switch periodic closure and labeling its limited
+evidential scope explicitly.
 """
 
 from __future__ import annotations
@@ -29,15 +30,16 @@ def main() -> None:
     parameters = ElectrochemicalParameters()
     summary, rows = _robustness(parameters)
     report = {
-        "analysis": "finite-horizon-electrochemical-boundedness-screen-v1",
+        "analysis": "finite-horizon-electrochemical-boundedness-screen-v2",
+        "model": "minimal-electrochemical-hysteresis-v0.3",
         "model_parameters": asdict(parameters),
         "fixed_basal_source_fraction": parameters.basal_pump_fraction,
         "screen": summary,
         "claim_boundary": (
-            "This is a seeded finite-horizon boundedness screen under a "
-            "prespecified artificial parameter distribution. It is not a "
-            "recurrent-orbit, stability, biological-robustness, or population "
-            "probability result."
+            "This is a seeded finite-horizon Latin-hypercube boundedness and "
+            "period-1 closure screen under a prespecified artificial parameter "
+            "distribution. It is not a global-stability, biological-robustness, "
+            "or population probability result."
         ),
         "supersedes_boundedness_section_only_of": (
             "artifacts/electrochemical_minimal_validation.json"

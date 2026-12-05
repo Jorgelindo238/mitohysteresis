@@ -4,17 +4,23 @@ from __future__ import annotations
 
 import csv
 import json
+import os
 import sys
+from concurrent.futures import ProcessPoolExecutor
 from dataclasses import asdict, replace
 from pathlib import Path
 
 import numpy as np
+from scipy.stats import qmc
 
 
 ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
+from analysis.run_electrochemical_perturbation_scenarios import (  # noqa: E402
+    detect_periodic_orbit,
+)
 from src.electrochemical_hysteresis import (  # noqa: E402
     ElectrochemicalParameters,
     PHASE_NAMES,
@@ -24,9 +30,15 @@ from src.electrochemical_hysteresis import (  # noqa: E402
 
 
 ARTIFACTS = ROOT / "artifacts"
-REFERENCE_SAMPLES_PER_CYCLE = 4000
-ROBUSTNESS_OUTPUT_SAMPLES_PER_CYCLE = 900
-REGIME_MAP_OUTPUT_SAMPLES_PER_CYCLE = 700
+REFERENCE_SAMPLES_PER_CYCLE = 1200
+IDENTIFIABILITY_SAMPLES_PER_CYCLE = 240
+ROBUSTNESS_CYCLES = 20
+ROBUSTNESS_OUTPUT_SAMPLES_PER_CYCLE = 200
+ROBUSTNESS_MAX_INTERNAL_STEP = 1.0 / 16.0
+ROBUSTNESS_CLOSURE_DELTA_P_MV_TOL = 0.5
+ROBUSTNESS_CLOSURE_DELTA_PSI_MV_TOL = 0.5
+ROBUSTNESS_CLOSURE_DELTA_PH_TOL = 0.01
+REGIME_MAP_OUTPUT_SAMPLES_PER_CYCLE = 100
 CYCLES = 16
 
 
@@ -162,7 +174,10 @@ def _observable_vector(
         result = simulate_cycle(
             parameters,
             cycles=12,
-            steps_per_cycle=REFERENCE_SAMPLES_PER_CYCLE,
+            steps_per_cycle=IDENTIFIABILITY_SAMPLES_PER_CYCLE,
+            max_internal_step=1.0 / 8.0,
+            relative_tolerance=1e-8,
+            absolute_tolerance=1e-10,
             **protocol,
         )
         tail = cycle_slice(result, -1, include_endpoint=True)
@@ -239,60 +254,187 @@ def _local_identifiability(
     )
 
 
+def sample_latin_hypercube_parameters(
+    parameters: ElectrochemicalParameters,
+    *,
+    draws: int = 128,
+    seed: int = 20260727,
+) -> tuple[np.ndarray, list[ElectrochemicalParameters]]:
+    """Generate a seeded 7D Latin-hypercube parameter ensemble."""
+
+    sampler = qmc.LatinHypercube(d=7, seed=seed)
+    unit_samples = sampler.random(n=draws)
+    lower_bounds = np.array([0.8, 0.8, 0.8, 0.8, 0.8, 0.8, -0.005], dtype=float)
+    upper_bounds = np.array([1.2, 1.2, 1.2, 1.2, 1.2, 1.2, 0.005], dtype=float)
+    scaled = qmc.scale(unit_samples, lower_bounds, upper_bounds)
+
+    centre = 0.5 * (parameters.hysteresis_on_v + parameters.hysteresis_off_v)
+    base_width = parameters.hysteresis_off_v - parameters.hysteresis_on_v
+    candidates: list[ElectrochemicalParameters] = []
+    for row in scaled:
+        width = base_width * float(row[5])
+        shift = float(row[6])
+        candidates.append(
+            replace(
+                parameters,
+                electrical_storage_time=parameters.electrical_storage_time
+                * float(row[0]),
+                chemical_storage_time=parameters.chemical_storage_time
+                * float(row[1]),
+                proton_leak_conductance=parameters.proton_leak_conductance
+                * float(row[2]),
+                atp_load_conductance=parameters.atp_load_conductance
+                * float(row[3]),
+                cell_cycle_pump_gain=parameters.cell_cycle_pump_gain
+                * float(row[4]),
+                hysteresis_on_v=centre + shift - width / 2.0,
+                hysteresis_off_v=centre + shift + width / 2.0,
+            )
+        )
+    return unit_samples, candidates
+
+
+def _evaluate_robustness_draw(
+    task: tuple[int, ElectrochemicalParameters, int],
+) -> tuple[dict[str, object], bool, bool, int | None]:
+    sample, candidate, cycles = task
+    result = simulate_cycle(
+        candidate,
+        cycles=cycles,
+        steps_per_cycle=ROBUSTNESS_OUTPUT_SAMPLES_PER_CYCLE,
+        max_internal_step=ROBUSTNESS_MAX_INTERNAL_STEP,
+    )
+    summary = _summary(result)
+    valid = (
+        80 <= summary["min_delta_psi_mV"] <= summary["max_delta_psi_mV"] <= 200
+        and 0.1 <= summary["min_delta_pH"] <= summary["max_delta_pH"] <= 1.2
+        and 120 <= summary["min_delta_p_mV"] <= summary["max_delta_p_mV"] <= 230
+        and 0 <= summary["switches_per_cycle"] <= 6
+    )
+
+    orbit = detect_periodic_orbit(
+        result,
+        candidate_periods=(1, 2, 3, 4),
+        closure_delta_p_mv_tol=ROBUSTNESS_CLOSURE_DELTA_P_MV_TOL,
+        closure_delta_psi_mv_tol=ROBUSTNESS_CLOSURE_DELTA_PSI_MV_TOL,
+        closure_delta_ph_tol=ROBUSTNESS_CLOSURE_DELTA_PH_TOL,
+    )
+    end_idx = len(result["time"]) - 1
+    one_cycle_start_idx = end_idx - ROBUSTNESS_OUTPUT_SAMPLES_PER_CYCLE
+    closure_1cyc_delta_p_mv = 1000.0 * float(
+        abs(result["delta_p"][end_idx] - result["delta_p"][one_cycle_start_idx])
+    )
+    final_switches = int(summary["switches_per_cycle"])
+    even_switches = final_switches % 2 == 0
+
+    detected_period = orbit["detected_period_cycles"]
+    period1_closed = detected_period == 1
+    period1_two_switch = bool(period1_closed and final_switches == 2)
+    if period1_two_switch:
+        regime = "period1_two_switch"
+    elif period1_closed and final_switches == 0:
+        regime = "unswitched"
+    elif period1_closed and final_switches > 2:
+        regime = "period1_multi_switch"
+    else:
+        regime = "subharmonic_or_unlocked"
+
+    row: dict[str, object] = {
+        "sample": sample,
+        "accepted": bool(valid),
+        "numerically_bounded": bool(valid),
+        "detected_period_cycles": detected_period,
+        "period1_closed": bool(period1_closed),
+        "period1_two_switch": bool(period1_two_switch),
+        "final_cycle_even_switches": bool(even_switches),
+        "closure_delta_p_mV": closure_1cyc_delta_p_mv,
+        "orbit_closure_delta_p_mV": float(orbit["closure_delta_p_mV"]),
+        "dynamical_regime": regime,
+        **summary,
+    }
+    return row, bool(valid), bool(even_switches), (
+        int(detected_period) if detected_period is not None else None
+    )
+
+
 def _robustness(
     parameters: ElectrochemicalParameters,
+    *,
+    draws: int = 128,
+    seed: int = 20260727,
+    cycles: int = ROBUSTNESS_CYCLES,
 ) -> tuple[dict[str, object], list[dict[str, object]]]:
-    rng = np.random.default_rng(20260727)
+    _, candidates = sample_latin_hypercube_parameters(
+        parameters, draws=draws, seed=seed
+    )
+    tasks = [
+        (sample, candidate, cycles) for sample, candidate in enumerate(candidates)
+    ]
+    worker_count = max(1, min(6, os.cpu_count() or 1))
+    if worker_count > 1 and len(tasks) > 1:
+        with ProcessPoolExecutor(max_workers=worker_count) as pool:
+            evaluated = list(pool.map(_evaluate_robustness_draw, tasks))
+    else:
+        evaluated = [_evaluate_robustness_draw(task) for task in tasks]
+
     accepted = 0
-    summaries = []
+    odd_final_cycle_switch_draws = 0
+    higher_period_closed_draws = 0
+    unlocked_draws = 0
+    regime_counts: dict[str, int] = {
+        "period1_two_switch": 0,
+        "period1_multi_switch": 0,
+        "unswitched": 0,
+        "subharmonic_or_unlocked": 0,
+    }
     rows: list[dict[str, object]] = []
-    for sample in range(128):
-        factors = rng.uniform(0.8, 1.2, size=5)
-        centre = 0.5 * (parameters.hysteresis_on_v + parameters.hysteresis_off_v)
-        width = (
-            parameters.hysteresis_off_v - parameters.hysteresis_on_v
-        ) * rng.uniform(0.8, 1.2)
-        shift = rng.uniform(-0.005, 0.005)
-        candidate = replace(
-            parameters,
-            electrical_storage_time=parameters.electrical_storage_time * factors[0],
-            chemical_storage_time=parameters.chemical_storage_time * factors[1],
-            proton_leak_conductance=parameters.proton_leak_conductance * factors[2],
-            atp_load_conductance=parameters.atp_load_conductance * factors[3],
-            cell_cycle_pump_gain=parameters.cell_cycle_pump_gain * factors[4],
-            hysteresis_on_v=centre + shift - width / 2,
-            hysteresis_off_v=centre + shift + width / 2,
-        )
-        result = simulate_cycle(
-            candidate,
-            cycles=7,
-            steps_per_cycle=ROBUSTNESS_OUTPUT_SAMPLES_PER_CYCLE,
-        )
-        summary = _summary(result)
-        valid = (
-            80 <= summary["min_delta_psi_mV"] <= summary["max_delta_psi_mV"] <= 200
-            and 0.1 <= summary["min_delta_pH"] <= summary["max_delta_pH"] <= 1.2
-            and 120 <= summary["min_delta_p_mV"] <= summary["max_delta_p_mV"] <= 230
-            and 0 <= summary["switches_per_cycle"] <= 6
-        )
+    for row, valid, even_switches, detected_period in evaluated:
         accepted += int(valid)
-        summaries.append(summary)
-        rows.append(
-            {
-                "sample": sample,
-                "accepted": bool(valid),
-                **summary,
-            }
-        )
+        if not even_switches:
+            odd_final_cycle_switch_draws += 1
+        regime = str(row["dynamical_regime"])
+        regime_counts[regime] += 1
+        if regime == "subharmonic_or_unlocked":
+            if detected_period is not None:
+                higher_period_closed_draws += 1
+            else:
+                unlocked_draws += 1
+        rows.append(row)
+
+    total = len(rows)
     return (
         {
-            "seed": 20260727,
-            "draws": len(summaries),
+            "seed": seed,
+            "draws": total,
+            "sampling_method": "scipy.stats.qmc.LatinHypercube",
+            "integration_cycles": cycles,
             "accepted": accepted,
-            "accepted_fraction": accepted / len(summaries),
+            "accepted_fraction": accepted / total,
+            "period1_two_switch_draws": regime_counts["period1_two_switch"],
+            "period1_two_switch_fraction": regime_counts["period1_two_switch"] / total,
+            "period1_multi_switch_draws": regime_counts["period1_multi_switch"],
+            "period1_multi_switch_fraction": regime_counts["period1_multi_switch"]
+            / total,
+            "unswitched_draws": regime_counts["unswitched"],
+            "unswitched_fraction": regime_counts["unswitched"] / total,
+            "subharmonic_or_unlocked_draws": regime_counts["subharmonic_or_unlocked"],
+            "subharmonic_or_unlocked_fraction": regime_counts[
+                "subharmonic_or_unlocked"
+            ]
+            / total,
+            "higher_period_closed_draws": higher_period_closed_draws,
+            "unlocked_draws": unlocked_draws,
+            "odd_final_cycle_switch_draws": odd_final_cycle_switch_draws,
+            "regime_counts": regime_counts,
+            "closure_tolerances": {
+                "delta_p_mV": ROBUSTNESS_CLOSURE_DELTA_P_MV_TOL,
+                "delta_psi_mV": ROBUSTNESS_CLOSURE_DELTA_PSI_MV_TOL,
+                "delta_pH": ROBUSTNESS_CLOSURE_DELTA_PH_TOL,
+            },
             "sampling": (
-                "independent ±20% variation of the five kinetic parameters, "
-                "±20% threshold-width variation, and ±5 mV common threshold shift"
+                "seeded 7D Latin-hypercube design (scipy.stats.qmc.LatinHypercube): "
+                "±20% variation of the five kinetic parameters, ±20% threshold-width "
+                "variation, and ±5 mV common threshold shift"
             ),
             "acceptance_window": {
                 "delta_psi_mV": [80, 200],
@@ -301,13 +443,47 @@ def _robustness(
                 "maximum_switches_per_cycle": 6,
             },
             "interpretation": (
-                "Numerical boundedness screen under a prescribed sampling "
-                "distribution; not evidence of biological robustness or a "
-                "population-level acceptance probability."
+                "Numerical boundedness and period-1 two-switch closure screen under "
+                "a prescribed Latin-hypercube distribution; distinguishes trajectory "
+                "boundedness from genuine 1:1 two-switch periodic locking and is not "
+                "evidence of biological robustness or a population probability."
             ),
         },
         rows,
     )
+
+
+def _evaluate_regime_point(
+    task: tuple[ElectrochemicalParameters, float, float],
+) -> dict[str, object]:
+    parameters, leak_scale, pump_scale = task
+    result = simulate_cycle(
+        parameters,
+        cycles=9,
+        steps_per_cycle=REGIME_MAP_OUTPUT_SAMPLES_PER_CYCLE,
+        max_internal_step=1.0 / 8.0,
+        relative_tolerance=1e-7,
+        absolute_tolerance=1e-9,
+        pump_scale=pump_scale,
+        leak_scale=leak_scale,
+    )
+    summary = _summary(result)
+    switches = int(summary["switches_per_cycle"])
+    duty = float(summary["pump_duty"])
+    if switches == 2:
+        regime = "two_switch_cycle"
+    elif switches == 0 and duty >= 0.95:
+        regime = "continuously_engaged"
+    elif switches == 0 and duty <= 0.05:
+        regime = "continuously_disengaged"
+    else:
+        regime = "other_switching"
+    return {
+        "pump_scale": pump_scale,
+        "leak_scale": leak_scale,
+        "regime": regime,
+        **summary,
+    }
 
 
 def _switching_regime_map(
@@ -317,37 +493,21 @@ def _switching_regime_map(
 
     pump_scales = np.linspace(0.25, 1.20, 25)
     leak_scales = np.linspace(0.50, 2.50, 25)
-    rows: list[dict[str, object]] = []
+    tasks = [
+        (parameters, float(leak_scale), float(pump_scale))
+        for leak_scale in leak_scales
+        for pump_scale in pump_scales
+    ]
+    worker_count = max(1, min(6, os.cpu_count() or 1))
+    if worker_count > 1:
+        with ProcessPoolExecutor(max_workers=worker_count) as pool:
+            rows = list(pool.map(_evaluate_regime_point, tasks))
+    else:
+        rows = [_evaluate_regime_point(task) for task in tasks]
     counts: dict[str, int] = {}
-    for leak_scale in leak_scales:
-        for pump_scale in pump_scales:
-            result = simulate_cycle(
-                parameters,
-                cycles=9,
-                steps_per_cycle=REGIME_MAP_OUTPUT_SAMPLES_PER_CYCLE,
-                pump_scale=float(pump_scale),
-                leak_scale=float(leak_scale),
-            )
-            summary = _summary(result)
-            switches = int(summary["switches_per_cycle"])
-            duty = float(summary["pump_duty"])
-            if switches == 2:
-                regime = "two_switch_cycle"
-            elif switches == 0 and duty >= 0.95:
-                regime = "continuously_engaged"
-            elif switches == 0 and duty <= 0.05:
-                regime = "continuously_disengaged"
-            else:
-                regime = "other_switching"
-            counts[regime] = counts.get(regime, 0) + 1
-            rows.append(
-                {
-                    "pump_scale": float(pump_scale),
-                    "leak_scale": float(leak_scale),
-                    "regime": regime,
-                    **summary,
-                }
-            )
+    for row in rows:
+        regime = str(row["regime"])
+        counts[regime] = counts.get(regime, 0) + 1
     return (
         {
             "pump_scale_range": [
@@ -394,6 +554,29 @@ def _write_trace(result: dict[str, np.ndarray]) -> None:
             writer.writerow({field: result[field][index] for field in fields})
 
 
+def _load_or_run_robustness(
+    parameters: ElectrochemicalParameters,
+) -> tuple[dict[str, object], list[dict[str, object]]]:
+    """Reuse the matching LHS boundedness screen artifact if up-to-date, else compute."""
+
+    json_path = ARTIFACTS / "electrochemical_boundedness_screen.json"
+    csv_path = ARTIFACTS / "electrochemical_boundedness_screen.csv"
+    if json_path.exists() and csv_path.exists():
+        cached = json.loads(json_path.read_text(encoding="utf-8"))
+        screen = cached.get("screen", {})
+        if (
+            cached.get("model_parameters") == asdict(parameters)
+            and screen.get("sampling_method") == "scipy.stats.qmc.LatinHypercube"
+            and screen.get("draws") == 128
+            and screen.get("integration_cycles") == ROBUSTNESS_CYCLES
+        ):
+            with csv_path.open("r", newline="", encoding="utf-8") as stream:
+                rows = list(csv.DictReader(stream))
+            if len(rows) == 128:
+                return screen, rows
+    return _robustness(parameters)
+
+
 def main() -> None:
     ARTIFACTS.mkdir(parents=True, exist_ok=True)
     parameters = ElectrochemicalParameters()
@@ -402,6 +585,7 @@ def main() -> None:
         parameters,
         cycles=CYCLES,
         steps_per_cycle=REFERENCE_SAMPLES_PER_CYCLE,
+        max_internal_step=ROBUSTNESS_MAX_INTERNAL_STEP,
     )
 
     scenarios = {
@@ -417,13 +601,14 @@ def main() -> None:
                 parameters,
                 cycles=CYCLES,
                 steps_per_cycle=REFERENCE_SAMPLES_PER_CYCLE,
+                max_internal_step=ROBUSTNESS_MAX_INTERNAL_STEP,
                 **protocol,
             )
         )
         for name, protocol in scenarios.items()
     }
     identifiability, sensitivity_rows = _local_identifiability(parameters)
-    robustness, robustness_rows = _robustness(parameters)
+    robustness, robustness_rows = _load_or_run_robustness(parameters)
     regime_map, regime_rows = _switching_regime_map(parameters)
     report = {
         "model": "minimal-electrochemical-hysteresis-v0.3",
