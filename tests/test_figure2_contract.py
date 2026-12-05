@@ -92,6 +92,7 @@ def test_title_free_figure2_derivative_is_used_for_the_manuscript():
         / "figures"
         / "fig02_control_architecture_revised.png",
         ROOT / "manuscript" / "plos_figures" / "Fig2.png",
+        ROOT / "figures" / "scientific_reports" / "Fig2.png",
     )
     def digest(path: Path) -> str:
         return hashlib.sha256(path.read_bytes()).hexdigest()
@@ -99,7 +100,16 @@ def test_title_free_figure2_derivative_is_used_for_the_manuscript():
     assert all(path.is_file() for path in canonical_outputs)
     assert supplied.is_file()
     assert (ROOT / "manuscript" / "plos_figures" / "Fig2.tif").is_file()
+    assert (ROOT / "figures" / "scientific_reports" / "Fig2.tiff").is_file()
     assert len({digest(path) for path in canonical_outputs}) == 1
     # The canonical derivative preserves the supplied visual language but fixes
     # the implemented causal arrows, relay hold rule, and dimensional scale.
     assert digest(canonical_outputs[0]) != digest(supplied)
+
+
+def test_figure2_source_script_enforces_dimensional_leak_law():
+    script_text = (
+        ROOT / "figures" / "generate_electrochemical_replan.py"
+    ).read_text(encoding="utf-8")
+    assert r"j_{\mathrm{leak}} = g_L \Delta p / V_0" in script_text
+    assert "j_{leak}=g_L\\Delta p$" not in script_text
