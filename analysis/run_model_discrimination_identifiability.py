@@ -23,7 +23,9 @@ from analysis.electrochemical_model_discrimination import (  # noqa: E402
     ControllerSettings,
     comparison_metric_convergence,
     conditional_coefficient_identifiability,
+    cross_recovery_confusion_matrix,
     evaluate_heldout_discrimination,
+    evaluate_unknown_initial_mode_heldout,
     fit_controller_competitors,
     multiscale_identifiability,
     noisy_parameter_recovery,
@@ -35,7 +37,8 @@ from src.electrochemical_hysteresis import ElectrochemicalParameters  # noqa: E4
 
 ARTIFACTS = ROOT / "artifacts"
 COMPARISON_DETERMINISTIC_STARTS = 5
-COMPARISON_MAX_NFEV = 120
+COMPARISON_GLOBAL_SAMPLES = 120
+COMPARISON_MAX_NFEV = 14
 
 
 def _write_csv(path: Path, rows: list[dict[str, object]]) -> None:
@@ -183,6 +186,7 @@ def _fit_diagnostic_rows(
                 {
                     "controller_kind": kind,
                     "start_index": diagnostic["start_index"],
+                    "oracle_initialized": diagnostic["oracle_initialized"],
                     "calibration_weighted_rss": diagnostic[
                         "calibration_weighted_rss"
                     ],
@@ -221,23 +225,43 @@ def main(*, refresh_extended: bool = True) -> None:
     fits, _ = fit_controller_competitors(
         parameters,
         deterministic_starts=COMPARISON_DETERMINISTIC_STARTS,
+        global_samples=COMPARISON_GLOBAL_SAMPLES,
         max_nfev=COMPARISON_MAX_NFEV,
     )
+    print("[stage 1/6] fit_controller_competitors complete", file=sys.stderr, flush=True)
     heldout_rows, traces = evaluate_heldout_discrimination(fits, parameters)
     comparison = _controller_comparison_summary(fits, heldout_rows)
     convergence, convergence_rows = comparison_metric_convergence(
         fits,
         parameters,
     )
+    unknown_q0_report, unknown_q0_rows = evaluate_unknown_initial_mode_heldout(
+        fits,
+        parameters,
+    )
+    print("[stage 2/6] heldout + convergence + unknown_q0 complete", file=sys.stderr, flush=True)
+    cross_recovery_report, cross_recovery_rows = (
+        cross_recovery_confusion_matrix(
+            parameters,
+            deterministic_starts=3,
+            global_samples=COMPARISON_GLOBAL_SAMPLES,
+            max_nfev=COMPARISON_MAX_NFEV,
+            precomputed_relay=(fits, heldout_rows),
+        )
+    )
+    print("[stage 3/6] 3x3 cross_recovery complete", file=sys.stderr, flush=True)
     if refresh_extended:
         identifiability = multiscale_identifiability(parameters)
         conditional_identifiability = conditional_coefficient_identifiability(
             parameters
         )
+        print("[stage 4/6] identifiability complete", file=sys.stderr, flush=True)
         recovery, recovery_rows, replicate_correlations = (
             noisy_parameter_recovery(parameters)
         )
+        print("[stage 5/6] 10-replicate noisy_parameter_recovery complete", file=sys.stderr, flush=True)
         structural_rows = structural_choice_sensitivity(parameters)
+        print("[stage 6/6] structural_choice_sensitivity complete", file=sys.stderr, flush=True)
     else:
         identifiability = prior_report.get("multiscale_identifiability", {})
         conditional_identifiability = prior_report.get(
@@ -268,6 +292,14 @@ def main(*, refresh_extended: bool = True) -> None:
     _write_csv(
         ARTIFACTS / "electrochemical_comparison_solver_convergence.csv",
         convergence_rows,
+    )
+    _write_csv(
+        ARTIFACTS / "electrochemical_unknown_q0_heldout.csv",
+        unknown_q0_rows,
+    )
+    _write_csv(
+        ARTIFACTS / "electrochemical_cross_recovery_matrix.csv",
+        cross_recovery_rows,
     )
     _write_heldout_trajectories(traces)
     if refresh_extended:
@@ -335,6 +367,9 @@ def main(*, refresh_extended: bool = True) -> None:
             "sample_times_per_observable_per_protocol": 32,
             "conditioned_on_observed_initial_states": True,
             "conditioned_on_observed_initial_controller_state": True,
+            "oracle_starts_used": False,
+            "optimizer_pipeline": "two_stage_de_nelder_mead_powell_trf_exact_dop853",
+            "global_lhs_samples_per_family": COMPARISON_GLOBAL_SAMPLES,
             "deterministic_starts_per_family": COMPARISON_DETERMINISTIC_STARTS,
             "maximum_function_evaluations_per_start": COMPARISON_MAX_NFEV,
             "parameter_bounds": "broad phenomenological ranges; stored per family",
@@ -355,6 +390,8 @@ def main(*, refresh_extended: bool = True) -> None:
         "event_metrics_role": "diagnostic only; excluded from ranking",
         "heldout_protocol_scores": heldout_rows,
         "comparison_solver_convergence": convergence,
+        "unknown_initial_mode_heldout": unknown_q0_report,
+        "symmetric_cross_recovery": cross_recovery_report,
         "single_threshold_ablation": ablation,
         "multiscale_identifiability": identifiability,
         "conditional_coefficient_identifiability": conditional_identifiability,
@@ -409,6 +446,17 @@ def main(*, refresh_extended: bool = True) -> None:
                 "best_competitor": best_competitor,
                 "best_nonrelay_minus_relay_total_nll": delta_nll,
                 "comparison_solver_convergence": convergence,
+                "unknown_initial_mode_heldout": {
+                    "known_q0_winner": unknown_q0_report["known_q0_winner"],
+                    "misspecified_q0_winner": unknown_q0_report["misspecified_q0_winner"],
+                    "marginalized_q0_winner": unknown_q0_report["marginalized_q0_winner"],
+                    "prefix_selected_q0_winner": unknown_q0_report["prefix_selected_q0_winner"],
+                },
+                "symmetric_cross_recovery": {
+                    "winners_by_truth": cross_recovery_report.get("winners_by_truth", {}),
+                    "diagonal_recovery_count": cross_recovery_report.get("diagonal_recovery_count", 0),
+                    "relay_false_positive_count": cross_recovery_report.get("relay_false_positive_count", 0),
+                },
                 "recovery": recovery,
                 "single_threshold_ablation": ablation,
             },
