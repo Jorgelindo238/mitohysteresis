@@ -400,30 +400,6 @@ def _phase_end_time(
     return float(base + 1.0)
 
 
-def _program_in_phase(time: float, phase_index: int) -> tuple[float, float]:
-    """Evaluate the nominal inputs while retaining the selected phase.
-
-    The explicit phase index avoids evaluating the right-hand program at the
-    left-hand endpoint of a programmed discontinuity during ODE integration.
-    """
-
-    if phase_index == 0:
-        return 0.72, 0.46
-    if phase_index == 1:
-        return 1.00, 0.72
-    if phase_index == 2:
-        phase_coordinate = time - np.floor(time)
-        if np.isclose(phase_coordinate, 0.40, rtol=0.0, atol=2e-13):
-            phase_coordinate = 0.40
-        elif phase_coordinate < 0.40:
-            phase_coordinate += 1.0
-        progress = np.clip((phase_coordinate - 0.40) / 0.40, 0.0, 1.0)
-        return float(0.72 - 0.40 * progress), float(0.64 + 0.10 * progress)
-    if phase_index == 3:
-        return 0.12, 0.82
-    raise ValueError("phase_index must be one of 0, 1, 2, or 3.")
-
-
 def _program_in_segment(
     time: float,
     segment_index: int,

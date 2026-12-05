@@ -49,6 +49,7 @@ ACTIVE_SOURCE_FILES = (
     "figures/prepare_minimal_reference_figures.py",
     "manuscript/manuscript_plos_source.md",
     "manuscript/build_plos_docx.py",
+    "manuscript/build_scientific_reports.py",
     "manuscript/build_submission_package.py",
     "tests/test_active_model_manifest.py",
     "tests/test_energetic_state_reversal.py",
@@ -61,6 +62,7 @@ ACTIVE_ARTIFACT_PATTERNS = (
     "electrochemical_basal_fraction_sensitivity.csv",
     "electrochemical_comparison_solver_convergence.csv",
     "electrochemical_controller_*.csv",
+    "electrochemical_cross_recovery_matrix.csv",
     "electrochemical_event_bifurcation*.csv",
     "electrochemical_event_bifurcation.json",
     "electrochemical_forcing_scenario*.csv",
@@ -74,6 +76,7 @@ ACTIVE_ARTIFACT_PATTERNS = (
     "electrochemical_perturbation_scenarios.*",
     "electrochemical_single_threshold_ablation.csv",
     "electrochemical_structural_sensitivity.csv",
+    "electrochemical_unknown_q0_heldout.csv",
     "energetic_state_reversal_*.csv",
     "energetic_state_reversal_validation.json",
     "experimental_observation_operator.json",
@@ -142,9 +145,10 @@ def main() -> None:
     artifacts = _active_artifacts()
     manifest = {
         "model_revision": "minimal-electrochemical-hysteresis-v0.2",
+        "journal": "Scientific Reports",
         "manuscript_title": (
-            "Mitochondrial energetic hysteresis as a candidate organizing principle "
-            "for cell-cycle-conditioned bioenergetic control"
+            "A two-threshold model of mitochondrial energetic hysteresis "
+            "under cell-cycle forcing"
         ),
         "generated_at_utc": datetime.now(timezone.utc).isoformat(),
         "environment": {

@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "mitochondrial-electrochemical-hysteresis"
 version = "1.0.0"
-description = "Minimal electrochemical model of candidate cell-cycle-conditioned mitochondrial energetic hysteresis"
+description = "A two-threshold model of mitochondrial energetic hysteresis under cell-cycle forcing"
 readme = "README.md"
 requires-python = ">=3.11"
 license = {file = "LICENSE"}
@@ -13,10 +13,16 @@ dependencies = [
   "numpy>=2.0",
   "scipy>=1.13",
   "matplotlib>=3.8",
+  "Pillow>=10",
 ]
 
 [project.optional-dependencies]
 test = ["pytest>=8"]
+manuscript = [
+  "python-docx>=1.2",
+  "lxml>=6.1",
+  "latex2mathml>=3.81",
+]
 
 [tool.setuptools.packages.find]
 include = ["src*"]

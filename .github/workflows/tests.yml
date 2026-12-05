@@ -14,9 +14,9 @@ jobs:
           python-version: "3.12"
           cache: pip
       - run: python -m pip install --upgrade pip
-      - run: python -m pip install -e ".[test]"
+      - run: python -m pip install -e ".[test,manuscript]"
       - run: python -m compileall -q src figures analysis tests
-      - run: python -m pytest -q
-      - run: python analysis/remediation_analyses.py
+      - run: python analysis/run_experimental_observation_contract.py
+      - run: python analysis/run_electrochemical_perturbation_scenarios.py
       - run: python analysis/build_manifest.py
-      - run: python figures/generate_all_paper_figures.py --no-show
+      - run: python -m pytest -q

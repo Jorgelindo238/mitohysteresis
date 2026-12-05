@@ -1,9 +1,4 @@
-"""Active reduced electrochemical models for the manuscript.
-
-The earlier geometry-coupled implementation remains available in the repository
-for provenance, but it is not exported by this package and is not part of the
-manuscript-aligned S1 archive.
-"""
+"""Active reduced electrochemical models for the Scientific Reports manuscript."""
 
 from .electrochemical_hysteresis import (
     CellCycleForcingProgram,

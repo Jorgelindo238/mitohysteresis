@@ -51,18 +51,6 @@ STRICT_SOLVER = {
 }
 
 
-def _event_mask(result: dict[str, np.ndarray], start: float, end: float) -> np.ndarray:
-    """Select guard crossings in the half-open cycle interval [start, end)."""
-
-    times = np.asarray(result["event_time"], dtype=float)
-    directions = np.asarray(result["event_direction"])
-    return (
-        (times >= start - 1e-12)
-        & (times < end - 1e-12)
-        & (directions != "initial_projection")
-    )
-
-
 def _itinerary(result: dict[str, np.ndarray]) -> tuple[tuple[int, int, int], ...]:
     """Return the ordered (from, to, phase) guard itinerary."""
 

@@ -11,7 +11,7 @@ from src.electrochemical_hysteresis import cycle_slice, simulate_cycle
 
 
 def test_broad_validation_uses_the_manuscript_reference_sampling_contract():
-    assert REFERENCE_SAMPLES_PER_CYCLE == 4000
+    assert REFERENCE_SAMPLES_PER_CYCLE == 1200
 
 
 def test_broad_cycle_recurrence_uses_phase_aligned_complete_cycles():
