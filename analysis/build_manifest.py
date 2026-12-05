@@ -47,10 +47,8 @@ ACTIVE_SOURCE_FILES = (
     "figures/generate_electrochemical_replan.py",
     "figures/generate_energetic_state_reversal_figures.py",
     "figures/prepare_minimal_reference_figures.py",
-    "manuscript/manuscript_plos_source.md",
-    "manuscript/build_plos_docx.py",
     "manuscript/build_scientific_reports.py",
-    "manuscript/build_submission_package.py",
+    "manuscript/requirements.txt",
     "tests/test_active_model_manifest.py",
     "tests/test_energetic_state_reversal.py",
     "tests/test_event_resolved_bifurcation.py",
@@ -103,8 +101,6 @@ def _active_sources() -> list[Path]:
     paths.extend(sorted((ROOT / "tests").glob("test_*hybrid*.py")))
     paths.extend(sorted((ROOT / "tests").glob("test_*observation*.py")))
     paths.extend(sorted((ROOT / "tests").glob("test_*forcing*.py")))
-    paths.extend(sorted((ROOT / "tests").glob("test_*figure*.py")))
-    paths.extend(sorted((ROOT / "tests").glob("test_frontmatter_contract.py")))
     paths.extend(
         sorted((ROOT / "tests").glob("test_manuscript_scientific_consistency.py"))
     )
