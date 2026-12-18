@@ -4,6 +4,14 @@ This repository holds the reproducible model, analysis scripts, figure generator
 
 The active model tracks two continuous inner-membrane electrochemical states, computes the protonmotive force, and regulates a normalized electron transport chain (ETC) proton-pumping term through a two-threshold relay.
 
+## Seven-figure review package
+
+[Read the manuscript](review/02_Manuscript_Reading_Copy.pdf) · [Supplementary Information](review/Supplementary_Information.pdf) · [Download the review package](review/Scientific_Reports_Review.zip) · [Reproduction guide](revision_srep/README.md)
+
+Figure 7 compares two imposed demand schedules. All plotted values are synthetic. The first-cycle potential response changes sign across threshold widths and within the same simulation over repeated cycles. See Supplementary Fig. S5 and Table S3. For the distinction between hysteresis and slow relaxation see Supplementary Fig. S4.
+
+The editable manuscript, references and checksummed code archive are in the download. The editorial cover letter is excluded. Reviewers can comment on the [manuscript text](review/Manuscript.md) or the simulation code. Use the PDF for typeset equations and figures.
+
 ## Fast electrochemical model
 
 The sign convention is:
@@ -103,23 +111,7 @@ python analysis/build_manifest.py
 python -m pytest -q
 ```
 
-To rebuild the *Scientific Reports* submission package:
-
-```bash
-python manuscript/build_scientific_reports.py
-```
-
-## Submission package
-
-The *Scientific Reports* submission folder `manuscript/submission_package_scientific_reports/` contains:
-
-- `01_Cover_Letter_Scientific_Reports.docx`
-- `02_Manuscript_Scientific_Reports.docx`
-- `Figures_individuelles/Fig1.tiff` through `Fig6.tiff` (300 DPI LZW RGB TIFF files)
-- `Supplementary_Code_and_Data.zip`
-- `SHA256SUMS.txt`
-
-The historical pre-refactor five-state model is archived in `archive/2026-07-27_pre_electrochemical_refactor.zip` and in git history.
+The legacy manuscript builder in this repository predates the seven-figure revision. Use the [current reproduction guide](revision_srep/README.md) for the review package.
 
 ## Principal machine-readable artifacts
 

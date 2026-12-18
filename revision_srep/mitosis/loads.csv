@@ -1,0 +1,13 @@
+load,phase,demand
+Nominal,0.7,0.715
+Nominal,0.8,0.74
+Nominal,0.8,0.82
+Nominal,0.9,0.82
+Nominal,0.9,0.82
+Nominal,1.0,0.82
+Reduced,0.7,0.715
+Reduced,0.8,0.74
+Reduced,0.8,0.41
+Reduced,0.9,0.41
+Reduced,0.9,0.82
+Reduced,1.0,0.82

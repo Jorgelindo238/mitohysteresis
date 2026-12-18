@@ -47,7 +47,8 @@ ACTIVE_SOURCE_FILES = (
     "figures/generate_electrochemical_replan.py",
     "figures/generate_energetic_state_reversal_figures.py",
     "figures/prepare_minimal_reference_figures.py",
-    "manuscript/build_scientific_reports.py",
+    "revision_srep/README.md",
+    "tests/test_simulated_mitosis.py",
     "manuscript/requirements.txt",
     "tests/test_active_model_manifest.py",
     "tests/test_energetic_state_reversal.py",
@@ -96,6 +97,8 @@ def sha256(path: Path) -> str:
 
 def _active_sources() -> list[Path]:
     paths = [ROOT / relative for relative in ACTIVE_SOURCE_FILES]
+    paths.extend((ROOT / "revision_srep").rglob("*.py"))
+    paths.append(ROOT / "revision_srep" / "supplement.html")
     paths.extend(sorted((ROOT / "tests").glob("test_electrochemical*.py")))
     paths.extend(sorted((ROOT / "tests").glob("test_*hysteresis*.py")))
     paths.extend(sorted((ROOT / "tests").glob("test_*hybrid*.py")))
@@ -126,6 +129,9 @@ def _active_artifacts() -> list[Path]:
         for path in artifact_dir.glob(pattern)
         if path.is_file() and path.name != "model_manifest.json"
     }
+    for pattern in ("*.csv", "*.json", "*.svg"):
+        paths.update((ROOT / "revision_srep").rglob(pattern))
+    paths.update((ROOT / "Supplementary_Figures").glob("*.svg"))
     return sorted(paths, key=lambda path: path.relative_to(ROOT).as_posix())
 
 

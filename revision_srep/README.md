@@ -1,0 +1,55 @@
+# Reproducing the seven-figure revision
+
+Use the repository root or extract Supplementary_Code_and_Data.zip into a new folder. The code works offline after installing dependencies. The scripts regenerate files in place. Check MANIFEST_SHA256.txt before rerunning an extracted archive. The curated input tables contain simulated observations only. Time is measured in cycles.
+
+Use Python 3.11 or later and install the project with `python -m pip install -e ".[test,manuscript]"`. The new numerical runs used Python 3.14.11, NumPy 2.4.3, SciPy 1.17.1 and Matplotlib 3.10.7. To produce the optional SI PDF install Playwright and its Chromium browser separately.
+
+## Main Figure 7 and Supplementary Figure S5
+
+Run the following commands in order.
+
+```sh
+python -B revision_srep/mitosis/simulate.py
+python -B revision_srep/mitosis/plot.py
+python -B revision_srep/mitosis/repeat.py
+python -B revision_srep/persistence/figures.py
+python -B -m pytest -q tests/test_simulated_mitosis.py
+```
+
+- In `mitosis/loads.csv`, demand follows the nominal trajectory through late S/G2. Nominal demand remains 0.82 from phase 0.80 until the cycle ends. Reduced demand is 0.41 during [0.80, 0.90) and 0.82 thereafter. Repeated phase coordinates draw vertical jumps. The input is a dimensionless perturbation with no empirical fit.
+- In `mitosis/metrics.csv`, return_ratio and change_mV compare early M with [0.70, 0.80). Both runs start at 126.0748890975138 mV, ΔpH 0.5999568054471845 and q = 1. The peak gap uses a separate pair initialized at ΔΨm 135 mV and a pH contribution of 37.5 mV, with opposite commands. This pair probes initial-state sensitivity. The free order experiment in S1 starts each arm with the same command. Absolute refinement differences compare 4,000 and 8,000 intervals, also halving the maximum internal step.
+- In `persistence/repeat.csv`, each width uses 40 continuous cycles of the reduced schedule. The last 20 are serial outputs. The coarse estimate subsamples every fourth grid point. Table S3 is calculated directly in `supplement.py`. Figure 7 files are written to `revision_srep/mitosis`. Figures S4 and S5 are written to `revision_srep/persistence`.
+
+## History, recovery and sweeps
+
+```sh
+python -B revision_srep/three_models/experiment.py
+python -B revision_srep/three_models/challenge.py
+python -B revision_srep/three_models/stress.py
+python -B revision_srep/three_models/verify.py
+python -B revision_srep/trace.py
+python -B revision_srep/plots_s1_s3.py
+python -B revision_srep/persistence/recovery.py
+python -B revision_srep/persistence/sweep.py
+python -B revision_srep/persistence/figures.py
+```
+
+The precomputed tables allow selective reruns. The parameter and noise screens can take considerably longer than plotting. Retain the supplied schedules and seeds.
+
+| Supplement | Inputs and outputs |
+|---|---|
+| S1 | The equal_two_inputs schedule in history/paired_protocols.json defines both histories. history/traces.csv contains synthetic trajectories. See three_models/free_summary.csv and persistence/free_sensitivity.csv. |
+| S2 | three_models/six_reference.csv contains recovery gaps. The single exposure and six pulses have equal cumulative durations. |
+| S3 and Table S1 | three_models/speed_grid.csv, speed_noise.csv, six_noise.csv and the corresponding draws, controls, mismatch and refinement tables. The classifier assumes a closed set of templates. |
+| S4 and Table S2 | persistence/hold_controls.csv at scale 1, relaxation_sweep.csv and sweep.csv. Missing refinement entries indicate no tight run. The long holds and ramps are mathematical tests. |
+| S5 and Table S3 | persistence/repeat.csv, as above. |
+
+Optional PDF command after installing Playwright and Chromium
+
+```sh
+python -B revision_srep/supplement.py Supplementary_Information.pdf
+```
+
+## Earlier figures and integrity
+
+Figures 1–6 retain their original artwork. Their generators are `figures/prepare_minimal_reference_figures.py`, `figures/generate_electrochemical_replan.py` and `figures/generate_energetic_state_reversal_figures.py`. The shared equations are in src. The earlier analysis programs are in analysis. Rebuild the local analysis manifest after regenerating tables or changing platforms with `python analysis/build_manifest.py`. The archive manifest authenticates the distributed files independently of Git line endings. The repository also retains historical tests and builders for earlier journal packages. The six legacy package tests skip when that older package is absent. The current package is checked separately by `review/check_package.py` in the repository.
