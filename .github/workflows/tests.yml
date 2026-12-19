@@ -16,7 +16,19 @@ jobs:
       - run: python -m pip install --upgrade pip
       - run: python -m pip install -e ".[test,manuscript]"
       - run: python -m compileall -q src figures analysis tests
+      - run: python review/check_package.py
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Check periodic orbits and demand map
+        working-directory: review/dynamics
+        run: |
+          python -B validate.py
+          python -B check_map.py
       - run: python analysis/run_experimental_observation_contract.py
       - run: python analysis/run_electrochemical_perturbation_scenarios.py
+      - run: MPLBACKEND=Agg python figures/prepare_minimal_reference_figures.py
+      - run: MPLBACKEND=Agg python figures/generate_electrochemical_replan.py
+      - run: MPLBACKEND=Agg python figures/generate_energetic_state_reversal_figures.py
       - run: python analysis/build_manifest.py
       - run: python -m pytest -q
