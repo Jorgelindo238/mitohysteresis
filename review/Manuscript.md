@@ -334,7 +334,7 @@ The Supplementary Code and Data archive includes model outputs, summary values r
 
 ## Code Availability
 
-The Supplementary Code and Data archive contains the model, numerical tables, verification scripts and figure generators. MANIFEST_SHA256.txt lists the checksums of the distributed files. The reproduction guide is revision_srep/robustness/README.md. The scripts sigma50.py and noise_origin.py reproduce the retention and noise sensitivity analyses. The archive includes both verification scripts. The SHA-256 digest of the file manifest begins with 592d34b2f21ee72d. The preceding drive analysis is available at https://github.com/Jorgelindo238/mitohysteresis/tree/92b2f7e8f98606da1b917bc8c188c56eda825a8d.
+The Supplementary Code and Data archive contains the model, numerical tables, verification scripts and figure generators. MANIFEST_SHA256.txt lists the checksums of the distributed files. The reproduction guide is revision_srep/robustness/README.md. The scripts sigma50.py and noise_origin.py reproduce the retention and noise sensitivity analyses. The archive includes both verification scripts. The SHA-256 digest of the file manifest begins with 1fc0eb4ad1e6f174. The preceding drive analysis is available at https://github.com/Jorgelindo238/mitohysteresis/tree/92b2f7e8f98606da1b917bc8c188c56eda825a8d.
 
 ## References
 

@@ -51,6 +51,9 @@ def check():
         assert list(dict.fromkeys(cited))==list(range(1,68))
         with ZipFile(BytesIO(z.read('Supplementary_Code_and_Data.zip'))) as code:
             verify(code,'MANIFEST_SHA256.txt')
+            prefix = hashlib.sha256(code.read('MANIFEST_SHA256.txt')).hexdigest()[:16]
+            assert prefix in body and prefix in (HERE/'Manuscript.md').read_text(encoding='utf8')
+            assert 'revision_srep/three_models/lag_control.py' in code.namelist()
             import csv
             values=list(csv.DictReader(code.read('revision_srep/robustness/noise_origin.csv').decode().splitlines()))
             assert len(values)==18 and all(int(r['changed'])==0 for r in values)

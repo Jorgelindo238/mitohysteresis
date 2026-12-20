@@ -32,9 +32,17 @@ python -B -m pytest -q tests/test_simulated_mitosis.py
 
 - In `mitosis/loads.csv`, demand follows the nominal trajectory through late S/G2. Nominal demand remains 0.82 from phase 0.80 until the cycle ends. Reduced demand is 0.41 during [0.80, 0.90) and 0.82 thereafter. Repeated phase coordinates draw vertical jumps. The input is a dimensionless perturbation with no empirical fit.
 - In `mitosis/metrics.csv`, return_ratio and change_mV compare early M with [0.70, 0.80). Both runs start at 126.0748890975138 mV, ΔpH 0.5999568054471845 and q = 1. The peak gap uses a separate pair initialized at ΔΨm 135 mV and a pH contribution of 37.5 mV, with opposite commands. This pair probes initial-state sensitivity. The free order experiment in S1 starts each arm with the same command. Absolute refinement differences compare 4,000 and 8,000 intervals, also halving the maximum internal step.
-- In `persistence/repeat.csv`, each width uses 40 continuous cycles of the reduced schedule. The last 20 are serial outputs. The coarse estimate subsamples every fourth grid point. Table S3 uses both schedules from `mitosis/paired.csv`. The earlier reduced-only series is a cross-check. Figure 7 files are written to `revision_srep/mitosis`. Figures S4 and S5 are written to `revision_srep/persistence`.
+- Figure S5 and Table S3 use the strict runs for both schedules in `mitosis/paired.csv`. The last 20 cycles are serial observations. The paired replay checks the supplied values and writes to `paired_check`. To regenerate the reduced-demand subsampling check in `persistence/repeat.csv`, run `python -B revision_srep/mitosis/repeat.py` in a working copy. The coarse estimate uses every fourth grid point. Figure 7 files are written to `revision_srep/mitosis`. Figures S4 and S5 are written to `revision_srep/persistence`.
 
 ## History, recovery and sweeps
+
+### Slow-relaxation control alongside Figure S1
+
+Run `python -B revision_srep/three_models/lag_control.py` from the root to print signed differences (A minus B) as CSV. The script leaves the reference files unchanged. The separate `lag_counterexample` protocol in `history/paired_protocols.json` permutes three loads of equal duration. Both arms start at the state in S1a and share the same forcing from phase 0.65. The single-valued command target has midpoint 172.5 mV, scale 6 mV, relaxation time 0.4 cycle and zero feedback.
+
+Time zero in the output is the selected match at phase 0.80. The command still differs by 0.00590. The Δp gap reaches 0.0290 mV after 0.05 cycle and 0.0884 mV after 0.20 cycle. Beyond phase 1, the script extends the final source (0.12) and demand (0.82) without resetting the state. At 40 cycles after matching, the absolute gap is below 10⁻⁶ mV. This diagnostic uses a different input sequence from the relay example. The two amplitudes cannot define a threshold for hysteresis.
+
+### Reproducing the figures and tables
 
 ```sh
 python -B revision_srep/three_models/experiment.py
@@ -56,7 +64,7 @@ The precomputed tables allow selective reruns. The parameter and noise screens c
 | S2 | three_models/six_reference.csv contains recovery gaps. The single exposure and six pulses have equal cumulative durations. |
 | S3 and Table S1 | three_models/speed_grid.csv, speed_noise.csv, six_noise.csv and the corresponding draws, controls, mismatch and refinement tables. The classifier assumes a closed set of templates. |
 | S4 and Table S2 | persistence/hold_controls.csv at scale 1, relaxation_sweep.csv and sweep.csv. Missing refinement entries indicate no tight run. The long holds and ramps are mathematical tests. |
-| S5 and Table S3 | persistence/repeat.csv, as above. |
+| S5 and Table S3 | Strict nominal and reduced runs in `mitosis/paired.csv`. The reduced-only `persistence/repeat.csv` supplies the subsampling check. |
 
 Optional PDF command after installing Playwright and Chromium
 

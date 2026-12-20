@@ -13,6 +13,21 @@ def read(name):
     with (R/name).open(encoding='utf8') as f:
         return list(csv.DictReader(f))
 
+def test_s1_lag_control():
+    from revision_srep.three_models.lag_control import replay
+
+    rows = {r['cycles_since_match']: r for r in replay()}
+    assert abs(rows[0]['psi_gap_mV']) < 1e-8
+    assert abs(rows[0]['pH_gap']) < 1e-10
+    assert rows[0]['command_gap'] == pytest.approx(.0058950217)
+    page = build().split('</article>', 1)[0]
+    for t, expected in [(.05, .02903951274), (.20, .08836739904)]:
+        gap = rows[t]['pmf_gap_mV']
+        assert gap == pytest.approx(expected, abs=1e-8)
+        assert f'{gap:.4f} mV' in page
+    assert abs(rows[40]['pmf_gap_mV']) < 1e-6
+    assert abs(rows[40]['command_gap']) < 1e-8
+
 def test_only_early_m_demand_changes():
     a, b = program(False), program(True)
     assert a.source_start == b.source_start and a.source_end == b.source_end

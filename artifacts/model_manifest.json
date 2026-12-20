@@ -2,7 +2,7 @@
   "model_revision": "minimal-electrochemical-hysteresis-v0.2",
   "journal": "Scientific Reports",
   "manuscript_title": "How energy demand can hide or eliminate mitochondrial hysteresis",
-  "generated_at_utc": "2026-12-20T01:55:48.611121+00:00",
+  "generated_at_utc": "2026-12-20T17:26:28.094203+00:00",
   "environment": {
     "python": "3.14.11",
     "platform": "Windows-11-10.0.26300-SP0",
@@ -79,7 +79,7 @@
     "review/dynamics/flow.py": "8d1e3eca5521945bc6d05cc461176da67bf2ff9e2a8448737c92228c4733a879",
     "review/dynamics/long_run.py": "299187e83c30e9dca967479da40770b1303bfccf19f6ddeca4f81e899eecd64c",
     "review/dynamics/reintegrate.py": "4c323f59c2605d8b1fc11121e010f585fc2c6ed616751dd826495dfe9341290f",
-    "revision_srep/README.md": "a50cfe003a75ad10b3a0842dae69a1b97995d082819c908911f11e3aad0db40e",
+    "revision_srep/README.md": "4677f67840d8cf65786085024192049a6628b14187773ca9da40a5a6e9cf7593",
     "revision_srep/access/recovery.py": "da4528caa1da62c9a4898fac2e42610e905f13be5d8a6dcaec8831d56800751b",
     "revision_srep/centre/README.md": "6f42d201ae7b3a45955dc99ce1824e6cd8f379ccda587ce29bc9c0e9c47e5bb1",
     "revision_srep/centre/figure.py": "1e77284b04adef4770903861fa4b4b42ae26485b88a0435f98204d78b05ebed4",
@@ -120,10 +120,11 @@
     "revision_srep/robustness/respiration.py": "c00a416c6358f1afe7f24690d88ec7cf9db1148e8980fb8cb88d155fda0dad63",
     "revision_srep/robustness/sigma50.py": "aa9eb25f4da3d04a9971c23bf4502db63a26d7a9828b3ffd3dd7239fc2826341",
     "revision_srep/robustness/stress.py": "50ad6f60182e8b3eb904eb19b0798cbc8df858f599236f84b658d1dac597f2df",
-    "revision_srep/supplement.html": "54a6ff943c477a47a65adeacde33ecf4eebbe1fc39c489601dff11d5e1b8fb88",
+    "revision_srep/supplement.html": "d23632659b09c8a8919ff131199dc9a103da93a018aae1a543ea3b7e464ceeb6",
     "revision_srep/supplement.py": "fa92852548e6c3ecc23276b17260ed7a6e4b42437349b501a3f80417ea01349a",
     "revision_srep/three_models/challenge.py": "fc75f41c5c4ea368b992ff518bba3daffb1cd2b832af780b4ff36c92e2d96e50",
     "revision_srep/three_models/experiment.py": "1ebb1fd63f8ac1e247e1f18e0614970850ca43de4fd5f03c82354e04ad0e6a4c",
+    "revision_srep/three_models/lag_control.py": "08a85d67da7a2bea884291bbc761d1a55d9ed19b62e0c34fd51d51d481a299ae",
     "revision_srep/three_models/stress.py": "85433890e7421fc96199f3958e84ac44940ed4b2f8ba19ce8828f11b2ab9a2e0",
     "revision_srep/three_models/verify.py": "87ec374cbbbd74e65f2ea19b3ce21a2eec8404b23a82cfb5dc61afedac7379c8",
     "revision_srep/trace.py": "6cb07e207def81e104ad4323f97ebb9c9e9d5204e9e43d311b26ddfaaec62ba1",
@@ -141,7 +142,7 @@
     "tests/test_hybrid_numerics_remediation.py": "d9d993e6d94b3157438a6ee0b4235c50e2ed2f5b16eb8f44dee5fb61dc83a18d",
     "tests/test_manuscript_scientific_consistency.py": "3f7a43a950b653ddccc103e0f39a02f786fade4c338807844f9c7af13630d0b6",
     "tests/test_model_discrimination_identifiability.py": "81a6d54c696943352aca1a0ffac974cd66cee6e3d994d57af557d21a064b06dd",
-    "tests/test_simulated_mitosis.py": "59a2895c95e4c06879bc88afeea96c8a48e218d52777a5c7dd43a0915d01db03"
+    "tests/test_simulated_mitosis.py": "7bbda586d959abd19e0e96786761ae8075992e5f954f9356cfbab21c6976a9b9"
   },
   "artifact_sha256": {
     "Supplementary_Figures/FigS1.svg": "c3e09606fb9fe88f2a53b50f1031de269864cc9261ddd5839dfe1f319ded32ae",
