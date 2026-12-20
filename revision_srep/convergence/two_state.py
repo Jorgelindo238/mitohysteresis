@@ -45,11 +45,13 @@ def fold(b,load=g):
 def span(b):
     if b<=1:return 0.
     return 2*brentq(lambda d:b*w*tanh(d/w)-d,1.e-6,80.)
-def limit(b):
-    if b<=1:return 0.
-    d,r=fold(b)
-    t=brentq(lambda x:bias(c+x,b)-r,d,80.)
-    return 2*quad(lambda x:x*(1-b/np.cosh(x/w)**2),d,t,epsabs=1.e-11)[0]
+def limit(b,load=g):
+    """Quasistatic area for a sweep spanning both folds at fixed load."""
+    h=1+(load-g)/K
+    if b<=h:return 0.
+    d,r=fold(b,load)
+    t=brentq(lambda x:h*x-b*w*tanh(x/w)-r,d,80.)
+    return 2*quad(lambda x:x*(h-b/np.cosh(x/w)**2),d,t,epsabs=1.e-11)[0]
 def pair(b,T=5,method='LSODA'):
     return [run(run(base,b,i,T,method=method),b,-i,T,method=method) for i in [-8.,8.]]
 def diagnostics(z1,z2):

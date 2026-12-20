@@ -15,6 +15,25 @@ for b in betas:
     if b>=1:
         replay=ramp(b,1e4,'Radau')[-1]
         assert abs(replay['area']-float(r[3]['area']))<1e-4
+# Table 1 and Supplementary Table S4. U(v) = h times the reference
+# curve at gain beta/h, so the limiting area scales by h as well.
+areas=[]
+for D in (.65,.75,.85):
+    load=.22+.82*D
+    h=1+(load-g)/K
+    area=limit(1.05,load)
+    assert abs(area-h*limit(1.05/h))<1.e-10
+    areas.append(area)
+assert [round(a,4) for a in areas]==[.7131,.1045,0.]
+def margin(D):
+    # Hold the drive at the unrounded midpoint for D = 0.75.
+    load=.22+.82*D
+    return fold(1.05,load)[1]-abs(load-(.22+.82*.75))*c/K
+lo=brentq(margin,.74,.75)
+hi=brentq(margin,.75,.76)
+assert (round(lo,6),round(hi,6))==(.749732,.750265)
+assert margin(.75)>0 and margin(.749)<0 and margin(.751)<0
+print('Table 1 limiting areas (mV^2)',areas,'and open load interval at fixed drive',lo,hi)
 for x in read('challenge'):
     D=float(x['D'])
     h=1+.82*(D-.65)/K
