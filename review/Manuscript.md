@@ -70,7 +70,9 @@ At β = 1.35, the critical load rose to 1.793. At D = 0.75, the bistable interva
 
 To isolate retention from preparation, we started the two arms on opposite stable branches and applied the same random fluctuations to the drive alone. At D = 0.75 and β = 1.05, all 256 pairs recovered to different branches after 500 cycles of half-cycle fluctuations with a standard deviation of 0.1 mV. Only 15 did so for five-cycle blocks. At β = 1.35, all 256 pairs recovered separately in both tests. With five-cycle blocks, none recovered separately at 0.3 mV for β = 1.05 or at 1 mV for β = 1.35.
 
-We estimated the drive standard deviation at which half the pairs recovered separately (σ₅₀). At D = 0.75 with five-cycle blocks over 500 cycles, σ₅₀ rose from 0.0645 mV at β = 1.05 to 0.2851 mV at β = 1.15 and 0.6951 mV at β = 1.35 (Supplementary Fig. S11 and Supplementary Table S8). At β = 1.05, lowering D to 0.65 raised σ₅₀ to 0.1379 mV. At D = 0.85 this gain supported only one equilibrium, so σ₅₀ was undefined. Within each bistable setting, longer blocks and longer exposure both lowered σ₅₀.
+We estimated the drive standard deviation at which half the pairs recovered separately (σ₅₀). At D = 0.75 with five-cycle blocks over 500 cycles, σ₅₀ rose from 0.0645 mV (95% bootstrap interval 0.0619–0.0665) at β = 1.05 to 0.2851 mV (0.2793–0.2907) at β = 1.15 and 0.6951 mV (0.6847–0.7056) at β = 1.35 (Supplementary Fig. S11 and Supplementary Table S8). At β = 1.05, lowering D to 0.65 raised σ₅₀ to 0.1379 mV. At D = 0.85 this gain supported only one equilibrium, so σ₅₀ was undefined. Within each bistable setting, longer blocks and longer exposure both lowered σ₅₀.
+
+Stronger feedback also preserved the initial branch ordering against fluctuations applied directly to the voltage or pH equation (Supplementary Fig. S12 and Supplementary Table S10). At β = 1.15, the initial ordering score fell to 0.5 at a shared perturbation SD of 0.362 mV per cycle for voltage and 0.154 mV per cycle for pH, measured as contributions to the rate of change of Δp. Under independent pH fluctuations at the largest amplitude tested for this gain, 270 of 512 pairs ended on different branches, but 139 of these pairs had exchanged positions. Separation alone then conveyed little about the original ordering.
 
 ### Slow relaxation produces a loop that shrinks towards zero
 
@@ -164,7 +166,7 @@ The periodic tests assess responses to repeated forcing. The distinction in Tabl
 
 ## Discussion
 
-A recovery experiment can miss bistability in two ways. The hold may fall outside a narrow interval, or the preparation may leave both histories on the same branch. Longer fluctuations can erase an established difference even if the unperturbed law retains two attractors. The estimated σ₅₀ describes an exposure protocol. It measures neither a bifurcation nor the intrinsic noise of a mitochondrion. Only the equilibrium analysis established loss of bistability. The time scales and drive resolution needed in cells remain unknown.
+A recovery experiment can miss bistability in two ways. The hold may fall outside a narrow interval, or the preparation may leave both histories on the same branch. Longer fluctuations can erase an established difference even if the unperturbed law retains two attractors. The estimated σ₅₀ describes an exposure protocol. It measures neither a bifurcation nor the intrinsic noise of a mitochondrion. The greater sensitivity to pH forcing at matched rates depends on the unequal response times and the choice of units. It does not establish a dominant source of cellular noise. Only the equilibrium analysis established loss of bistability. The time scales and drive resolution needed in cells remain unknown.
 
 This distinction matters for mitochondrial subclasses. Desmaison and Bertolin [20] emphasize reproducible traits, persistence and specialization. Ryu et al. [29] distinguished mitochondria enriched in ATP synthase from those containing pyrroline-5-carboxylate synthase filaments. Testing recovery within each group could separate effects of specialization from those of recent exposure.
 
@@ -256,6 +258,8 @@ We mapped 101 gains from 0.90 to 1.40 and 101 loads from 0.50 to 1.00. We tested
 
 For σ₅₀ we tested three gains (1.05, 1.15, 1.35), three loads (0.65, 0.75, 0.85), three block durations (0.5, 2, 5 cycles) and two exposure durations (100, 500 cycles). We excluded the monostable gain–load combination. Starting at opposite equilibria, we perturbed the shared midpoint drive and classified the final branch of each trajectory after restoring that drive. We separately tested whether either trajectory crossed the midpoint at a sampled block boundary. We interpolated the first downward 50% crossing across 24 amplitudes using 512 paired histories per condition. We resampled whole noise sequences and tested the estimates with 256 new pairs (Supplementary Table S8).
 
+To test where fluctuations enter, we repeated the 500-cycle comparison at D = 0.75 with five-cycle blocks. Gaussian offsets entered the drive, dΔΨm/dt or dΔpH/dt. We matched their instantaneous contributions to dΔp/dt, converting pH units to mV. Both arms received either the same draws or independent draws. We scored each recovered pair as +1 for the original branch order, −1 for reversed order and 0 for a common branch. We interpolated the amplitude at which the mean score R first fell to 0.5. This score equals the separated fraction in the absence of reversals (Supplementary Table S10).
+
 For the transient load test, both arms started on the same attracting branch. We repeated the test from the other branch. Opposite pulse orders (±8 mV, five cycles each) preceded a common hold at zero drive. Both arms then received the same load pulse and returned to D₀ before a second order challenge. Holds lasted 2,000 cycles. Supplementary Table S5 gives the controls and numerical checks.
 
 ### Relay benchmark under periodic forcing
@@ -330,7 +334,7 @@ The Supplementary Code and Data archive includes model outputs, summary values r
 
 ## Code Availability
 
-The Supplementary Code and Data archive contains the model, numerical tables, verification scripts and figure generators. MANIFEST_SHA256.txt lists the checksums of the distributed files. The reproduction guide is revision_srep/robustness/README.md. The submitted scripts sigma50.py and check_sigma50.py reproduce and verify the retention estimates. The SHA-256 digest of the file manifest begins with 40590977bbb2565c. The preceding model and benchmarks are available at https://github.com/Jorgelindo238/mitohysteresis/tree/25660249b107b4a1d3bec0d00257552f745282e1.
+The Supplementary Code and Data archive contains the model, numerical tables, verification scripts and figure generators. MANIFEST_SHA256.txt lists the checksums of the distributed files. The reproduction guide is revision_srep/robustness/README.md. The scripts sigma50.py and noise_origin.py reproduce the retention and noise sensitivity analyses. The archive includes both verification scripts. The SHA-256 digest of the file manifest begins with 592d34b2f21ee72d. The preceding drive analysis is available at https://github.com/Jorgelindo238/mitohysteresis/tree/92b2f7e8f98606da1b917bc8c188c56eda825a8d.
 
 ## References
 

@@ -1,4 +1,4 @@
-"""Render the SI with inline figures and computed Tables S3 and S8."""
+"""Render the SI with inline figures and computed Tables S3, S8 and S10."""
 from pathlib import Path
 import csv
 import math
@@ -30,6 +30,22 @@ def build():
                       f'<td>{show(uninterrupted)}</td></tr>')
     assert len(rows50)==24
     s=s.replace('{{sigma_rows}}',''.join(rows50)).replace('{{S11}}',(R/'robustness/FigS11.svg').read_text(encoding='utf8'))
+    with (R/'robustness/noise_origin.csv').open(encoding='utf8') as f:
+        results={(r['site'],r['beta'],r['mode']):r for r in csv.DictReader(f)}
+    assert len(results)==18
+    origin_rows=[]
+    for site,label in [('drive','Drive'),('voltage','ΔΨm'),('pH','ΔpH')]:
+        for beta in ('1.05','1.15','1.35'):
+            cells=[]
+            for mode in ('shared','independent'):
+                r=results[site,beta,mode]
+                rate=float(r['sd_rate_mV_cycle'])
+                factor=rate/float(r['sd_equiv_mV'])
+                lo,hi=[float(r[k])*factor for k in ('low','high')]
+                cells.append(f'<td>{rate:.4f} ({lo:.4f}–{hi:.4f})</td>')
+            origin_rows.append(f'<tr><td>{label}</td><td>{beta}</td>'+''.join(cells)+'</tr>')
+    svg=(R/'robustness/FigS12.svg').read_text(encoding='utf8')
+    s=s.replace('{{origin_rows}}',''.join(origin_rows)).replace('{{S12}}',svg[svg.index('<svg'):])
     with (P/'repeat.csv').open() as f:
         data = list(csv.DictReader(f))
     assert len(data)==120

@@ -31,8 +31,9 @@ def check():
         assert all(k not in before+methods for k in ['Kang','[35]','L1210','TMRE','MOESM'])
         assert 'Kang et al. [35]' in discussion and '35.  Kang,' in refs
         assert '33.21' in before and '10, 0 and 7' in before and '10, 3 and 8' in before
+        assert 'Supplementary Fig. S12' in before and 'Figures/FigS12.tiff' in z.namelist()
         assert 'Supplementary Fig. S11' in before and 'Figures/FigS11.tiff' in z.namelist()
-        assert all('Supplementary Table S'+str(i) in body for i in range(1,10))
+        assert all('Supplementary Table S'+str(i) in body for i in range(1,11))
         assert len(d.paragraphs[7].text.split())<=200 and 'Table 2.' not in body
         assert 'Supplementary Fig. S10' in before and 'Figures/FigS10.tiff' in z.namelist()
         assert len(re.findall(r'^Figure [1-7]\.',body,re.M))==7
@@ -51,11 +52,14 @@ def check():
         with ZipFile(BytesIO(z.read('Supplementary_Code_and_Data.zip'))) as code:
             verify(code,'MANIFEST_SHA256.txt')
             import csv
+            values=list(csv.DictReader(code.read('revision_srep/robustness/noise_origin.csv').decode().splitlines()))
+            assert len(values)==18 and all(int(r['changed'])==0 for r in values)
+            assert 'Figures/FigS12.tiff' in z.namelist()
             records=list(csv.DictReader(code.read('revision_srep/robustness/sigma50.csv').decode().splitlines()))
             assert len(records)==96 and all(float(r['low'])<float(r['sd50'])<float(r['high']) for r in records)
             for r in records:
                 if (r['D'],r['block'],r['T'],r['metric'])==('0.75','5.0','500','recovered'):
-                    assert format(float(r['sd50']),'.4f') in before
+                    assert all(format(float(r[k]),'.4f') in before for k in ('sd50','low','high'))
             m=json.loads(code.read('artifacts/model_manifest.json'))
             assert m['manuscript_title']==d.paragraphs[0].text
             for key in ['artifact_sha256','source_sha256']:

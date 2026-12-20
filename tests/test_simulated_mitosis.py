@@ -36,7 +36,7 @@ def test_repeated_forcing_and_supplement():
     rows = read('persistence/repeat.csv')
     assert len(rows)==120
     si=build()
-    assert '{{' not in si and si.count('<svg')==6
+    assert '{{' not in si and si.count('<svg')==7
     assert 'Supplementary Fig. S11.' in si and 'Supplementary Table S9.' in si
     for w,n in ((25,10),(35,3),(45,8)):
         group=[r for r in rows if int(r['width_mV'])==w]
@@ -60,3 +60,20 @@ def test_noise_thresholds_and_table():
             assert cell in html
             assert float(row['sd50']) < float(summary[beta,load,block,'100',metric]['sd50'])
             assert float(row['sd50']) >= float(summary[beta,load,block,time,'uninterrupted']['sd50'])
+
+
+def test_noise_origin_scores_and_table():
+    from revision_srep.robustness.check_origin import check
+
+    results, counts = check(R/'robustness')
+    si = build()
+    assert 'Supplementary Fig. S12.' in si and 'Supplementary Table S10.' in si
+    for row in results:
+        assert f"{float(row['sd_rate_mV_cycle']):.4f} (" in si
+    for mode in ('shared','independent'):
+        for site in ('drive','voltage','pH'):
+            series = [float(r['sd_rate_mV_cycle']) for r in results
+                      if r['site']==site and r['mode']==mode]
+            assert np.all(np.diff(series)>0)
+    point = [r for r in counts if (r['site'],r['mode'],r['beta'])==('pH','independent','1.15')][-1]
+    assert (int(point['original']),int(point['reversed'])) == (131,139)

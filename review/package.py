@@ -50,6 +50,7 @@ def code_archive(folder):
     data['SUPPLEMENTARY_README.txt']=data['revision_srep/robustness/README.md']+b'\n\n'+guide.encode('utf8')
     data['revision_srep/robustness/FigS10.pdf']=(ROOT/'revision_srep/robustness/FigS10.pdf').read_bytes()
     data['revision_srep/robustness/FigS11.pdf']=(ROOT/'revision_srep/robustness/FigS11.pdf').read_bytes()
+    data['revision_srep/robustness/FigS12.pdf']=(ROOT/'revision_srep/robustness/FigS12.pdf').read_bytes()
     code='Supplementary_Code_and_Data.zip'
     archive=io.BytesIO()
     bundle(archive,data,'MANIFEST_SHA256.txt')
@@ -62,7 +63,7 @@ def make(folder):
     main='02_Manuscript_Reading_Copy.pdf'
     si='Supplementary_Information.pdf'
     items={k:(folder/k).read_bytes() for k in [doc,si,'References.ris']+
-           [f'Figures/Fig{j}.tiff' for j in [*range(1,8),'S6','S7','S8','S9','S10','S11']]}
+           [f'Figures/Fig{j}.tiff' for j in [*range(1,8),'S6','S7','S8','S9','S10','S11','S12']]}
     items[main]=(folder/'Manuscript.pdf').read_bytes()
     items[code]=archive
     for name in [main,si]:

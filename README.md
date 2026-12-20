@@ -14,6 +14,13 @@ The review archive includes the editable manuscript, seven main figures, supplem
 
 [Drive fluctuations and detection](revision_srep/robustness/README.md) · [Paired nominal and reduced replay](revision_srep/mitosis/paired_replay.py) · [Figure S10](revision_srep/robustness/FigS10.pdf)
 
+## Retention under fluctuating inputs
+
+[Figure S11](revision_srep/robustness/FigS11.pdf) shows the drive SD at which half of the pairs recover on separate branches. [Figure S12](revision_srep/robustness/FigS12.pdf) compares direct forcing of the voltage and pH equations with drive fluctuations at matched instantaneous effects on the rate of change of total force. Under independent perturbations, the signed score accounts for reversed branch assignments. All time and amplitude scales are illustrative.
+
+- [Drive thresholds](revision_srep/robustness/sigma50.csv) and [source comparison](revision_srep/robustness/noise_origin.csv)
+- [Simulation and verification instructions](revision_srep/robustness/README.md)
+
 ## Relay benchmark
 
 

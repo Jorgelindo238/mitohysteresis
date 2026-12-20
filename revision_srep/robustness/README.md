@@ -5,6 +5,9 @@ Use the extracted code archive with Python 3.11+ and the dependencies in pyproje
     python -B revision_srep/robustness/replay.py
     python -B revision_srep/robustness/sigma50.py --out independent50
     python -B revision_srep/robustness/check_sigma50.py independent50
+    python -B revision_srep/robustness/noise_origin.py --out origin_check
+    python -B revision_srep/robustness/check_origin.py origin_check
+    python -B revision_srep/robustness/plot_origin.py
     python -B revision_srep/robustness/plot_sigma50.py
     python -B revision_srep/robustness/figure.py
     python -B revision_srep/persistence/figures.py
@@ -12,6 +15,18 @@ Use the extracted code archive with Python 3.11+ and the dependencies in pyproje
     python -B revision_srep/supplement.py Supplementary_Information.pdf
 
 The first command checks the central comparison, direction constraints, noise tables, all six 40-cycle voltage series and the early M source test. For an abbreviated paired control use python -B revision_srep/mitosis/paired_replay.py --width 35 --out replay35. To regenerate period estimates run python -B review/dynamics/long_run.py in a disposable copy. Only the optional wider map in the repository under review/dynamics/map_grid.py requires Node.js 22. It is separate from the checks in this package. Rendering the PDF requires Playwright and Chromium.
+
+## Supplementary Fig. S12 and Table S10
+
+The input-location test uses D = 0.75, three gains, 500 normalized cycles and five-cycle blocks. It starts on opposite equilibria after preparation. The noise is additive in the rate equations and piecewise constant in time. There are no state jumps, readout errors or additional dynamical variables.
+
+Each drive offset s times a standard normal random draw contributes a total instantaneous rate SD of B times s, where B = K [f/2 + (1-f)/5.4]. Voltage-only and chemical-only forcing route that rate through one coordinate. In the pH equation the corresponding SD in pH units per cycle is the rate SD divided by 61.5. The grid uses the archived drive estimate multiplied by K divided by the dot product of the forcing vector and the two response times. This matches the scale of the steady forcing for grid placement. All reported rate comparisons use the same instantaneous normalization. No horizontal rescaling is fitted to the outcomes.
+
+The 15 amplitudes, including zero, are evaluated with four batches of 128 Gaussian sequences. For each sequence, one upper-arm trajectory is paired with a lower arm driven by the same draws and separately with one driven by independent draws. The signed score equals (original minus reversed) divided by n. It is a difference in marginal high-branch probabilities. Independent arms can end on different branches even when the initial order has no predictive value. Shared and independent scores have the same expectation since changing correlation preserves each marginal. Counts and intervals from matched runs are correlated.
+
+noise_origin_curves.csv contains all 270 outcome counts. In noise_origin.csv, sd_equiv_mV refers to the equivalent drive s at R = 0.5. low and high are pointwise percentile limits in the same units. Multiply these by B to obtain the intervals in Table S10. sd_rate_mV_cycle is the rate SD in mV per normalized cycle. sd_pH_cycle is applicable only to direct chemical forcing. changed counts discrepancies on halving the step. max_up is the largest positive step in the empirical score. confirm fields use fresh sequences at each interpolated amplitude. All six scenarios reuse the Gaussian schedules for matched comparisons. The three sources use fresh draws relative to Table S8.
+
+The numerical check recomputes crossings from counts, checks units, and compares the regenerated files with the archive. Plotting and SI generation read the archived data. The simulation can run with --jobs 1. The optional plot command writes figures in place and should run in a disposable extraction.
 
 ## Supplementary Fig. S11 and Table S8
 

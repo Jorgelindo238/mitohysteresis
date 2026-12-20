@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "mitochondrial-electrochemical-hysteresis"
 version = "1.0.0"
-description = "A two-threshold model of mitochondrial energetic hysteresis under cell-cycle forcing"
+description = "How energy demand can hide or eliminate mitochondrial hysteresis"
 readme = "README.md"
 requires-python = ">=3.11"
 license = {file = "LICENSE"}
