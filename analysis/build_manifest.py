@@ -48,6 +48,10 @@ ACTIVE_SOURCE_FILES = (
     "figures/generate_energetic_state_reversal_figures.py",
     "figures/prepare_minimal_reference_figures.py",
     "revision_srep/README.md",
+    "revision_srep/robustness/README.md",
+    "review/dynamics/reintegrate.py",
+    "review/dynamics/long_run.py",
+    "review/dynamics/flow.py",
     "revision_srep/convergence/README.md",
     "revision_srep/centre/README.md",
     "revision_srep/flux/README.md",
@@ -135,6 +139,7 @@ def _active_artifacts() -> list[Path]:
     for pattern in ("*.csv", "*.json", "*.svg"):
         paths.update((ROOT / "revision_srep").rglob(pattern))
     paths.update((ROOT / "Supplementary_Figures").glob("*.svg"))
+    paths.update(ROOT / "review/dynamics" / name for name in ("periods.csv","orbits.csv"))
     return sorted(paths, key=lambda path: path.relative_to(ROOT).as_posix())
 
 

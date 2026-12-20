@@ -30,7 +30,8 @@ def check():
         discussion,methods=rest.split('\nMethods\n')
         assert all(k not in before+methods for k in ['Kang','[35]','L1210','TMRE','MOESM'])
         assert 'Kang et al. [35]' in discussion and '35.  Kang,' in refs
-        assert '33.21' in before and '10, 3 and 8 cycles' in before
+        assert '33.21' in before and '10, 0 and 7' in before and '10, 3 and 8' in before
+        assert 'Supplementary Fig. S10' in before and 'Figures/FigS10.tiff' in z.namelist()
         assert len(re.findall(r'^Figure [1-7]\.',body,re.M))==7
         dois=re.findall(r'https://doi.org/(\S+)',refs)
         assert len(dois)==67 and [x.lower() for x in dois]==[x.lower() for x in re.findall(r'^DO  - (\S+)',z.read('References.ris').decode(),re.M)]

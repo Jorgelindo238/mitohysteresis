@@ -1,5 +1,5 @@
 """Offline checks on all archived results and the source snapshot."""
-from reintegrate import read,save,CASES
+from reintegrate import read,CASES
 from analyse import subset
 from long_run import detect
 from flow import cycle
@@ -37,5 +37,13 @@ for w,l in CASES:
     out.append(dict(**a,period=k,switches_per_period=b['total_switches'],positive_per_period=b['positive'],
                     orbit_mean_mV=b['mean_mV'],orbit_min_mV=b['min_mV'],orbit_max_mV=b['max_mV'],
                     spectral_radius=s['radius_1e5'],per_cycle_factor=s['radius_per_cycle']))
-save('Table_S3_proposed.csv',out)
+reference=read('Table_S3_proposed.csv')
+assert len(reference)==len(out)
+for expected,actual in zip(reference,out):
+    assert expected.keys()==actual.keys()
+    for key,value in expected.items():
+        if key=='load':
+            assert actual[key]==value
+        else:
+            assert np.isclose(float(actual[key]),float(value),rtol=1e-9,atol=1e-10),key
 print('PASS: six periodic orbits, 240 paired solver contrasts, 176 orbit cycles and 128 phase-zero starts.')

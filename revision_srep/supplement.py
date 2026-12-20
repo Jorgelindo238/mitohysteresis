@@ -17,15 +17,23 @@ def build():
     assert len(data)==120
     assert all(float(r['early_minus_pre_mV'])*float(r['coarse_mV'])>0 for r in data)
     error = max(abs(float(r['early_minus_pre_mV'])-float(r['coarse_mV'])) for r in data)
+    with (R/'mitosis/paired.csv').open() as f:
+        paired=list(csv.DictReader(f))
+    assert len(paired)==480
     rows=[]
-    for w in (25,35,45):
-        sel = [r for r in data if int(r['width_mV'])==w]
-        assert [int(r['cycle']) for r in sel]==list(range(1,41))
-        vals = [float(r['early_minus_pre_mV']) for r in sel]
-        tail = vals[20:]
-        row = (f'<tr><td>{w}</td><td>{vals[0]:+.2f}</td><td>{sum(v>0 for v in tail)} of 20</td>'
-               f'<td>{min(tail):+.2f} to {max(tail):+.2f}</td></tr>')
-        rows.append(row.replace('>-','>−'))
+    for width in (25,35,45):
+        for load in ('nominal','reduced'):
+            records=[q for q in paired if int(q['width'])==width and q['load']==load and q['solver']=='strict']
+            assert [int(q['cycle']) for q in records]==list(range(1,41))
+            v=[float(q['contrast_mV']) for q in records]
+            if load=='reduced':
+                baseline=[float(q['early_minus_pre_mV']) for q in data if int(q['width_mV'])==width]
+                assert max(abs(x-y) for x,y in zip(v,baseline))<1e-7
+            tail=v[20:]
+            row=(f'<tr><td>{width}</td><td>{load.capitalize()}</td><td>{v[0]:+.3f}</td>'
+                 f'<td>{sum(x>0 for x in tail)} of 20</td><td>{sum(tail)/20:+.3f}</td>'
+                 f'<td>{min(tail):+.2f} to {max(tail):+.2f}</td></tr>')
+            rows.append(row.replace('>-','>−'))
     return s.replace('{{rows}}','\n'.join(rows)).replace('{{bound}}',f'{(math.floor(1000*error)+1)/1000:.3f}')
 
 def render(s, file, label):

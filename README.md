@@ -12,6 +12,8 @@ The same recovery outcome can arise if a protocol misses a narrow range of bista
 
 The review archive includes the editable manuscript, seven main figures, supplementary material, references, code and checksums. The article describes model predictions. Published summaries support exploratory comparisons. The following sections document the earlier relay benchmark.
 
+[Drive fluctuations and detection](revision_srep/robustness/README.md) · [Paired nominal and reduced replay](revision_srep/mitosis/paired_replay.py) · [Figure S10](revision_srep/robustness/FigS10.pdf)
+
 ## Relay benchmark
 
 

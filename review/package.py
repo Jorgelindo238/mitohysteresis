@@ -24,7 +24,7 @@ def bundle(target,files,manifest):
             z.writestr(k,v)
         z.writestr(manifest,digests.encode())
 
-def make(folder):
+def code_archive(folder):
     metadata=json.loads((ROOT/'artifacts/model_manifest.json').read_text(encoding='utf8'))
     files=set(metadata['source_sha256']) | set(metadata['artifact_sha256'])
     for pattern in ['artifacts/*.json','artifacts/*.csv','figures/reference/*.png',
@@ -39,16 +39,23 @@ def make(folder):
         for k in original.namelist():
             if k.startswith('revision_srep/') and k.endswith('.pdf'):
                 data[k]=(ROOT/k).read_bytes()
+    data['SUPPLEMENTARY_README.txt']=data['revision_srep/robustness/README.md']+b'\n\n'+data['SUPPLEMENTARY_README.txt']
+    data['revision_srep/robustness/FigS10.pdf']=(ROOT/'revision_srep/robustness/FigS10.pdf').read_bytes()
     code='Supplementary_Code_and_Data.zip'
     archive=io.BytesIO()
     bundle(archive,data,'MANIFEST_SHA256.txt')
+    return archive.getvalue()
+
+def make(folder):
+    code='Supplementary_Code_and_Data.zip'
+    archive=code_archive(folder)
     doc='Manuscript.docx'
     main='02_Manuscript_Reading_Copy.pdf'
     si='Supplementary_Information.pdf'
     items={k:(folder/k).read_bytes() for k in [doc,si,'References.ris']+
-           [f'Figures/Fig{j}.tiff' for j in [*range(1,8),'S6','S7','S8','S9']]}
+           [f'Figures/Fig{j}.tiff' for j in [*range(1,8),'S6','S7','S8','S9','S10']]}
     items[main]=(folder/'Manuscript.pdf').read_bytes()
-    items[code]=archive.getvalue()
+    items[code]=archive
     for name in [main,si]:
         (HERE/name).write_bytes(items[name])
     bundle(HERE/'Scientific_Reports_Review.zip',items,'SHA256SUMS.txt')

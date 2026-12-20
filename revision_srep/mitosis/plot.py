@@ -16,8 +16,8 @@ plt.rcParams.update({'font.family':'DejaVu Sans','font.size':8.5,'axes.spines.ri
     'xtick.color':'#273747','ytick.color':'#273747','axes.titlepad':10,'pdf.fonttype':42})
 fig,axs=plt.subplots(2,2,figsize=(7.05,5.45))
 fig.subplots_adjust(left=.11,right=.97,bottom=.10,top=.84,wspace=.37,hspace=.68)
-for ax,title in zip(axs.flat,['a   Imposed ATP demand','b   ATP-linked proton return','c   Membrane potential','d   Opposite initial commands']):
-    ax.set_title(title,loc='left',fontsize=9.4,fontweight='bold',color='#122c42')
+for ax,letter in zip(axs.flat,'abcd'):
+    ax.text(-.20,1.06,letter,transform=ax.transAxes,fontweight='bold',fontsize=11)
     ax.grid(axis='y',color='#e4ebed',lw=.6)
     ax.set_axisbelow(True)
 a=axs[0,0]

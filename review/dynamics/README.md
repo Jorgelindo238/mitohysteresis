@@ -85,7 +85,7 @@ The one sign change at 45 mV is small (+0.051 to −0.095 mV). At 35 mV a single
 
 ## Reproduction
 
-This review addendum leaves the manuscript, its seven figures and the submission archive unchanged. Run from `review/dynamics` in the full repository. The calculations use the model in `src` and the schedule and reference tables in `revision_srep`. We used Python 3.14.11, NumPy 2.4.3, SciPy 1.17.1, Matplotlib 3.10.7 and Node.js 22.14. No network access is needed once dependencies are installed. The full sequence overwrites derived outputs.
+The paired comparison now appears in Fig. S5 and Table S3. For the submission replay see revision_srep/robustness/README.md. The wider parameter map remains a separate repository analysis. Run from `review/dynamics` in the full repository. The calculations use the model in `src` and the schedule and reference tables in `revision_srep`. We used Python 3.14.11, NumPy 2.4.3, SciPy 1.17.1, Matplotlib 3.10.7 and Node.js 22.14. No network access is needed once dependencies are installed. The full sequence overwrites derived outputs.
 
 ```sh
 python -B reintegrate.py

@@ -40,18 +40,22 @@ for ax,i in zip(axs,[0,1]):
     ax.minorticks_off()
 fig.legend(*axs[0].get_legend_handles_labels(),loc='lower center',bbox_to_anchor=(.5,.02),ncol=4,frameon=False,columnspacing=1.4)
 export(fig,4)
-fig,axs=plt.subplots(3,1,figsize=(7.85,4.9),sharex=True,sharey=True)
-fig.subplots_adjust(left=.09,right=.975,bottom=.115,top=.9,hspace=.53)
-for ax,width,letter in zip(axs,[25,35,45],'abc'):
-    r=[v for v in read('repeat') if int(v['width_mV'])==width]
-    y=[float(v['early_minus_pre_mV']) for v in r]
-    x=range(1,41)
-    axes(ax,f'{letter}   {width} mV threshold interval')
-    ax.axvspan(20.5,40.5,color='#e8f0f5',zorder=-1)
-    ax.bar(x,y,width=.72,color=['#077869' if v>0 else '#b04b1e' for v in y])
-    ax.axhline(0,color='#344757',lw=.8)
-    ax.set(xlim=(.5,40.5),ylim=(-5.5,10.5),yticks=[-5,0,5,10],xticks=[1,5,10,15,20,25,30,35,40])
-    ax.text(.995,1.12,f'{sum(v>0 for v in y[20:])}/20 positive in shaded interval',color='#364e61',ha='right',transform=ax.transAxes)
-fig.supylabel('Early M minus late S/G2    ΔΨm (mV)',x=.008,fontsize=10)
+fig,axs=plt.subplots(3,1,figsize=(7.6,4.3),sharex=True,sharey=True)
+fig.subplots_adjust(left=.11,right=.98,bottom=.12,top=.895,hspace=.23)
+with (d.parent/'mitosis/paired.csv').open() as f:
+    paired=list(csv.DictReader(f))
+for ax,width,letter in zip(axs,(25,35,45),'abc'):
+    ax.axvspan(20.5,40.5,color='#edf2f5',zorder=-1)
+    ax.axhline(0,color='#536674',lw=.8)
+    ax.text(-.114,.91,letter,transform=ax.transAxes,weight='bold',fontsize=11)
+    ax.text(.015,.85,f'{width} mV',transform=ax.transAxes,fontsize=8)
+    for load,off,col in [('nominal',-.21,'#126480'),('reduced',.21,'#ac470f')]:
+        r=[v for v in paired if int(v['width'])==width and v['load']==load and v['solver']=='strict']
+        assert len(r)==40
+        ax.bar([int(v['cycle'])+off for v in r],[float(v['contrast_mV']) for v in r],
+               width=.40,color=col,label=load.capitalize())
+    ax.set(xlim=(.5,40.5),ylim=(-6.5,12),yticks=[-5,0,5,10],xticks=[1,5,10,15,20,25,30,35,40])
+fig.supylabel('Early M minus late S/G2    ΔΨm (mV)',x=.008,fontsize=9)
+fig.legend(*axs[0].get_legend_handles_labels(),loc='upper center',bbox_to_anchor=(.54,1.01),ncol=2,frameon=False)
 axs[-1].set_xlabel('Simulated cycle')
 export(fig,5)
