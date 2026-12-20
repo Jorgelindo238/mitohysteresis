@@ -345,7 +345,7 @@ The Supplementary Code and Data archive includes model outputs, summary values r
 
 ## Code Availability
 
-The submitted Supplementary Code and Data archive contains the model, numerical tables, verification scripts and figure generators. MANIFEST_SHA256.txt identifies the exact files. The offline reproduction guide is revision_srep/robustness/README.md. The development repository is https://github.com/Jorgelindo238/mitohysteresis.
+The submitted Supplementary Code and Data archive contains the model, numerical tables, verification scripts and figure generators. MANIFEST_SHA256.txt identifies the exact files. The offline reproduction guide is revision_srep/robustness/README.md. The source snapshot is available at https://github.com/Jorgelindo238/mitohysteresis/tree/25660249b107b4a1d3bec0d00257552f745282e1.
 
 ## References
 
