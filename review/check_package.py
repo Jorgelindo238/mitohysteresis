@@ -28,6 +28,10 @@ def check():
         body,refs=t.split('\nReferences\n')
         before,rest=body.split('\nDiscussion\n')
         discussion,methods=rest.split('\nMethods\n')
+        assert methods.index('Code availability') < methods.index('Data availability')
+        assert next(p.style.name for p in d.paragraphs if p.text=='Code availability')=='Heading 2'
+        assert '0.1045 mV²' in before and '0.0884 mV' in before
+        assert '0.818–0.910' in discussion
         assert all(k not in before+methods for k in ['Kang','[35]','L1210','TMRE','MOESM'])
         assert 'Kang et al. [35]' in discussion and '35.  Kang,' in refs
         assert '33.21' in before and '10, 0 and 7' in before and '10, 3 and 8' in before
@@ -53,6 +57,11 @@ def check():
             verify(code,'MANIFEST_SHA256.txt')
             prefix = hashlib.sha256(code.read('MANIFEST_SHA256.txt')).hexdigest()[:16]
             assert prefix in body and prefix in (HERE/'Manuscript.md').read_text(encoding='utf8')
+            guide=code.read('SUPPLEMENTARY_README.txt').decode()
+            assert 'main table 2' not in guide.lower()
+            assert 'relay parameters are in Supplementary Table S9' in guide
+            assert 'Supplementary Fig. S5 and Supplementary Table S3' in guide
+            assert 'revision_srep/convergence/verify.py' in guide
             assert 'revision_srep/three_models/lag_control.py' in code.namelist()
             import csv
             values=list(csv.DictReader(code.read('revision_srep/robustness/noise_origin.csv').decode().splitlines()))
