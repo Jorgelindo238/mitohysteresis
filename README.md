@@ -1,10 +1,28 @@
-# A two-threshold model of mitochondrial energetic hysteresis under cell-cycle forcing
+# How energy demand can hide or eliminate mitochondrial hysteresis
 
-This repository holds the reproducible model, analysis scripts, figure generators, and tests for the *Scientific Reports* manuscript "A two-threshold model of mitochondrial energetic hysteresis under cell-cycle forcing" (`https://github.com/Jorgelindo238/mitohysteresis`).
+[Manuscript PDF](review/02_Manuscript_Reading_Copy.pdf) · [Text for comments](review/Manuscript.md) · [Supplementary Information](review/Supplementary_Information.pdf) · [Review archive](review/Scientific_Reports_Review.zip) · [Reproduction guide](revision_srep/README.md)
 
-The active model tracks two continuous inner-membrane electrochemical states, computes the protonmotive force, and regulates a normalized electron transport chain (ETC) proton-pumping term through a two-threshold relay.
+## Scientific Reports revision
 
-## Fast electrochemical model
+The same recovery outcome can arise if a protocol misses a narrow range of bistability or if increased proton return eliminates that range. Table 1 changes the recovery drive alone, keeping both preparations fixed at each load. Figure 2 and Supplementary Figure S9 distinguish equilibrium structure from slow relaxation. The two continuous states are membrane potential and the pH gradient.
+
+* [Table 1 code](revision_srep/access/recovery.py) and [numerical results](revision_srep/access/recovery.csv)
+* [Continuous model and controls](revision_srep/convergence/README.md)
+* [Respiratory and yeast data provenance](revision_srep/flux/README.md) and [feedback centre tests](revision_srep/centre/README.md)
+
+The review archive includes the editable manuscript, seven main figures, supplementary material, references, code and checksums. The article describes model predictions. Published summaries support exploratory comparisons. The following sections document the earlier relay benchmark.
+
+[Drive fluctuations and detection](revision_srep/robustness/README.md) · [Paired nominal and reduced replay](revision_srep/mitosis/paired_replay.py) · [Figure S10](revision_srep/robustness/FigS10.pdf)
+
+## Retention under fluctuating inputs
+
+[Figure S11](revision_srep/robustness/FigS11.pdf) shows the drive SD at which half of the pairs recover on separate branches. [Figure S12](revision_srep/robustness/FigS12.pdf) compares direct forcing of the voltage and pH equations with drive fluctuations at matched instantaneous effects on the rate of change of total force. Under independent perturbations, the signed score accounts for reversed branch assignments. All time and amplitude scales are illustrative.
+
+- [Drive thresholds](revision_srep/robustness/sigma50.csv) and [source comparison](revision_srep/robustness/noise_origin.csv)
+- [Simulation and verification instructions](revision_srep/robustness/README.md)
+
+## Relay benchmark
+
 
 The sign convention is:
 
@@ -103,23 +121,7 @@ python analysis/build_manifest.py
 python -m pytest -q
 ```
 
-To rebuild the *Scientific Reports* submission package:
-
-```bash
-python manuscript/build_scientific_reports.py
-```
-
-## Submission package
-
-The *Scientific Reports* submission folder `manuscript/submission_package_scientific_reports/` contains:
-
-- `01_Cover_Letter_Scientific_Reports.docx`
-- `02_Manuscript_Scientific_Reports.docx`
-- `Figures_individuelles/Fig1.tiff` through `Fig6.tiff` (300 DPI LZW RGB TIFF files)
-- `Supplementary_Code_and_Data.zip`
-- `SHA256SUMS.txt`
-
-The historical pre-refactor five-state model is archived in `archive/2026-07-27_pre_electrochemical_refactor.zip` and in git history.
+The legacy manuscript builder in this repository predates the seven-figure revision. Use the [current reproduction guide](revision_srep/README.md) for the review package.
 
 ## Principal machine-readable artifacts
 

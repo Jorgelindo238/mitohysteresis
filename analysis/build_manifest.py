@@ -47,7 +47,15 @@ ACTIVE_SOURCE_FILES = (
     "figures/generate_electrochemical_replan.py",
     "figures/generate_energetic_state_reversal_figures.py",
     "figures/prepare_minimal_reference_figures.py",
-    "manuscript/build_scientific_reports.py",
+    "revision_srep/README.md",
+    "revision_srep/robustness/README.md",
+    "review/dynamics/reintegrate.py",
+    "review/dynamics/long_run.py",
+    "review/dynamics/flow.py",
+    "revision_srep/convergence/README.md",
+    "revision_srep/centre/README.md",
+    "revision_srep/flux/README.md",
+    "tests/test_simulated_mitosis.py",
     "manuscript/requirements.txt",
     "tests/test_active_model_manifest.py",
     "tests/test_energetic_state_reversal.py",
@@ -96,6 +104,8 @@ def sha256(path: Path) -> str:
 
 def _active_sources() -> list[Path]:
     paths = [ROOT / relative for relative in ACTIVE_SOURCE_FILES]
+    paths.extend((ROOT / "revision_srep").rglob("*.py"))
+    paths.append(ROOT / "revision_srep" / "supplement.html")
     paths.extend(sorted((ROOT / "tests").glob("test_electrochemical*.py")))
     paths.extend(sorted((ROOT / "tests").glob("test_*hysteresis*.py")))
     paths.extend(sorted((ROOT / "tests").glob("test_*hybrid*.py")))
@@ -126,6 +136,10 @@ def _active_artifacts() -> list[Path]:
         for path in artifact_dir.glob(pattern)
         if path.is_file() and path.name != "model_manifest.json"
     }
+    for pattern in ("*.csv", "*.json", "*.svg"):
+        paths.update((ROOT / "revision_srep").rglob(pattern))
+    paths.update((ROOT / "Supplementary_Figures").glob("*.svg"))
+    paths.update(ROOT / "review/dynamics" / name for name in ("periods.csv","orbits.csv"))
     return sorted(paths, key=lambda path: path.relative_to(ROOT).as_posix())
 
 
@@ -143,8 +157,7 @@ def main() -> None:
         "model_revision": "minimal-electrochemical-hysteresis-v0.2",
         "journal": "Scientific Reports",
         "manuscript_title": (
-            "A two-threshold model of mitochondrial energetic hysteresis "
-            "under cell-cycle forcing"
+            'How energy demand can hide or eliminate mitochondrial hysteresis'
         ),
         "generated_at_utc": datetime.now(timezone.utc).isoformat(),
         "environment": {
@@ -154,6 +167,7 @@ def main() -> None:
             "scipy": scipy.__version__,
             "matplotlib": matplotlib.__version__,
         },
+        "contract_scope": "The versioned contract below describes the relay benchmark in src.",
         "primary_model_contract": {
             "continuous_states": ["delta_psi_magnitude_v", "delta_pH_matrix_minus_IMS"],
             "derived_output": "delta_p = delta_psi + Z_T * delta_pH",
@@ -178,8 +192,9 @@ def main() -> None:
             },
         },
         "evidence_boundary": (
-            "No primary biological dataset was fitted or analyzed; parameter recovery "
-            "and controller discrimination use declared synthetic observations."
+            "The relay benchmark uses synthetic observations. The continuous model in "
+            "revision_srep/convergence is compared with published respiratory and yeast summaries. "
+            "These comparisons do not establish biological hysteresis."
         ),
         "source_sha256": {
             path.relative_to(ROOT).as_posix(): sha256(path) for path in sources
