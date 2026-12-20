@@ -6,6 +6,8 @@ See the [continuous model guide](convergence/README.md) for Figure 2 and the fig
 
 ## Current sensitivity analyses
 
+For **Supplementary Fig. S11 and Table S8**, run `python -B revision_srep/robustness/sigma50.py --out independent50` and then `python -B revision_srep/robustness/check_sigma50.py independent50`. See the [estimation and verification guide](robustness/README.md).
+
 Run `python -B revision_srep/robustness/replay.py` to check the new results without replacing the reference files. See the [extraction and replay guide](robustness/README.md) for the uncertainty tests, supplementary figure, period data and isolated 35 mV check. Node.js 22 is used only by the optional repository map in review/dynamics. The paired checks run in Python.
 
 ## Earlier simulation benchmarks

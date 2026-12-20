@@ -20,3 +20,6 @@ LICENSE text eol=lf
 *.docx binary
 *.pdf binary
 *.zip binary
+
+# Preserve the exact bytes of the rendered figure recorded in the submission manifest.
+revision_srep/robustness/FigS11.svg binary

@@ -23,7 +23,7 @@ def check():
         for k in ['02_Manuscript_Reading_Copy.pdf','Supplementary_Information.pdf']:
             assert z.read(k)==(HERE/k).read_bytes()
         d=Document(BytesIO(z.read('Manuscript.docx')))
-        assert len(d.inline_shapes)==7 and len(d.tables)==2 and len(d._element.xpath('.//m:oMath'))==6
+        assert len(d.inline_shapes)==7 and len(d.tables)==1 and len(d._element.xpath('.//m:oMath'))==6
         t='\n'.join(p.text for p in d.paragraphs)
         body,refs=t.split('\nReferences\n')
         before,rest=body.split('\nDiscussion\n')
@@ -31,6 +31,9 @@ def check():
         assert all(k not in before+methods for k in ['Kang','[35]','L1210','TMRE','MOESM'])
         assert 'Kang et al. [35]' in discussion and '35.  Kang,' in refs
         assert '33.21' in before and '10, 0 and 7' in before and '10, 3 and 8' in before
+        assert 'Supplementary Fig. S11' in before and 'Figures/FigS11.tiff' in z.namelist()
+        assert all('Supplementary Table S'+str(i) in body for i in range(1,10))
+        assert len(d.paragraphs[7].text.split())<=200 and 'Table 2.' not in body
         assert 'Supplementary Fig. S10' in before and 'Figures/FigS10.tiff' in z.namelist()
         assert len(re.findall(r'^Figure [1-7]\.',body,re.M))==7
         dois=re.findall(r'https://doi.org/(\S+)',refs)
@@ -47,6 +50,12 @@ def check():
         assert list(dict.fromkeys(cited))==list(range(1,68))
         with ZipFile(BytesIO(z.read('Supplementary_Code_and_Data.zip'))) as code:
             verify(code,'MANIFEST_SHA256.txt')
+            import csv
+            records=list(csv.DictReader(code.read('revision_srep/robustness/sigma50.csv').decode().splitlines()))
+            assert len(records)==96 and all(float(r['low'])<float(r['sd50'])<float(r['high']) for r in records)
+            for r in records:
+                if (r['D'],r['block'],r['T'],r['metric'])==('0.75','5.0','500','recovered'):
+                    assert format(float(r['sd50']),'.4f') in before
             m=json.loads(code.read('artifacts/model_manifest.json'))
             assert m['manuscript_title']==d.paragraphs[0].text
             for key in ['artifact_sha256','source_sha256']:

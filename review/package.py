@@ -35,12 +35,21 @@ def code_archive(folder):
     data={k:(ROOT/k).read_bytes() for k in files}
     # Preserve the article-specific reproduction notes and vector figures.
     with ZipFile(folder/'Supplementary_Code_and_Data.zip') as original:
-        data['SUPPLEMENTARY_README.txt']=original.read('SUPPLEMENTARY_README.txt')
+        guide=original.read('SUPPLEMENTARY_README.txt')
+        marker=b'Main Table 1. Run'
+        data['SUPPLEMENTARY_README.txt']=guide[guide.index(marker):] if marker in guide else guide
         for k in original.namelist():
             if k.startswith('revision_srep/') and k.endswith('.pdf'):
                 data[k]=(ROOT/k).read_bytes()
-    data['SUPPLEMENTARY_README.txt']=data['revision_srep/robustness/README.md']+b'\n\n'+data['SUPPLEMENTARY_README.txt']
+    guide=data['SUPPLEMENTARY_README.txt'].decode('utf8')
+    guide=guide.replace('Supplementary Notes S2 and S3','Respiratory and yeast comparisons').replace('Supplementary Note S4','the feedback-centre analysis').replace('Note S3','the yeast comparison').replace('Note S1','the yeast lineage calculation')
+    marker='## Main Figure 7 and Supplementary Figure S5'
+    current=data['revision_srep/README.md'].decode('utf8')
+    if marker in guide and marker in current:
+        guide=guide.split(marker)[0]+marker+current.split(marker,1)[1]
+    data['SUPPLEMENTARY_README.txt']=data['revision_srep/robustness/README.md']+b'\n\n'+guide.encode('utf8')
     data['revision_srep/robustness/FigS10.pdf']=(ROOT/'revision_srep/robustness/FigS10.pdf').read_bytes()
+    data['revision_srep/robustness/FigS11.pdf']=(ROOT/'revision_srep/robustness/FigS11.pdf').read_bytes()
     code='Supplementary_Code_and_Data.zip'
     archive=io.BytesIO()
     bundle(archive,data,'MANIFEST_SHA256.txt')
@@ -53,7 +62,7 @@ def make(folder):
     main='02_Manuscript_Reading_Copy.pdf'
     si='Supplementary_Information.pdf'
     items={k:(folder/k).read_bytes() for k in [doc,si,'References.ris']+
-           [f'Figures/Fig{j}.tiff' for j in [*range(1,8),'S6','S7','S8','S9','S10']]}
+           [f'Figures/Fig{j}.tiff' for j in [*range(1,8),'S6','S7','S8','S9','S10','S11']]}
     items[main]=(folder/'Manuscript.pdf').read_bytes()
     items[code]=archive
     for name in [main,si]:

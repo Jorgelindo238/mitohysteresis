@@ -36,7 +36,8 @@ def test_repeated_forcing_and_supplement():
     rows = read('persistence/repeat.csv')
     assert len(rows)==120
     si=build()
-    assert '{{' not in si and si.count('<svg')==5
+    assert '{{' not in si and si.count('<svg')==6
+    assert 'Supplementary Fig. S11.' in si and 'Supplementary Table S9.' in si
     for w,n in ((25,10),(35,3),(45,8)):
         group=[r for r in rows if int(r['width_mV'])==w]
         x=np.array([float(r['early_minus_pre_mV']) for r in group])
@@ -46,3 +47,16 @@ def test_repeated_forcing_and_supplement():
         assert sum(x[20:]>0)==n and f'>{n} of 20<' in si
         assert np.array_equal(np.sign(x),np.sign(y))
         assert max(abs(x-y))<.051
+
+
+def test_noise_thresholds_and_table():
+    from revision_srep.robustness.check_sigma50 import check
+
+    summary, _ = check(R/'robustness')
+    html = build()
+    for (beta, load, block, time, metric), row in summary.items():
+        if metric=='recovered' and time=='500':
+            cell = '{:.4f} ({:.4f}–{:.4f})'.format(*(float(row[k]) for k in ('sd50','low','high')))
+            assert cell in html
+            assert float(row['sd50']) < float(summary[beta,load,block,'100',metric]['sd50'])
+            assert float(row['sd50']) >= float(summary[beta,load,block,time,'uninterrupted']['sd50'])

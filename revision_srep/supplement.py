@@ -1,4 +1,4 @@
-"""Render the SI with the current five SVG figures and computed Table S3."""
+"""Render the SI with inline figures and computed Tables S3 and S8."""
 from pathlib import Path
 import csv
 import math
@@ -12,6 +12,24 @@ def build():
     for i in range(1,6):
         folder = R.parent/'Supplementary_Figures' if i <= 3 else P
         s = s.replace('{{S%d}}'%i,(folder/f'FigS{i}.svg').read_text(encoding='utf8'))
+    with (R/'robustness/sigma50.csv').open(encoding='utf8') as f:
+        estimates = {(float(r['beta']),float(r['D']),float(r['block']),int(r['T']),r['metric']):r
+                     for r in csv.DictReader(f)}
+    assert len(estimates)==96
+    rows50 = []
+    for k, r in sorted(estimates.items()):
+        beta, D, block, T, metric = k
+        if T!=500 or metric!='recovered':
+            continue
+        early = estimates[beta,D,block,100,metric]
+        uninterrupted = estimates[beta,D,block,T,'uninterrupted']
+        def show(row, field='sd50'):
+            return f"{float(row[field]):.4f}"
+        rows50.append(f'<tr><td>{beta}</td><td>{D}</td><td>{block:g}</td><td>{show(early)}</td>'
+                      f'<td>{show(r)} ({show(r,"low")}–{show(r,"high")})</td>'
+                      f'<td>{show(uninterrupted)}</td></tr>')
+    assert len(rows50)==24
+    s=s.replace('{{sigma_rows}}',''.join(rows50)).replace('{{S11}}',(R/'robustness/FigS11.svg').read_text(encoding='utf8'))
     with (P/'repeat.csv').open() as f:
         data = list(csv.DictReader(f))
     assert len(data)==120

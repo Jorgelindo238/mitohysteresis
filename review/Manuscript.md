@@ -12,7 +12,7 @@ Jorgelindo da Veiga Moreira¹,⁎, Laurent Schwartz², Mario Jolicoeur¹
 
 ## Abstract
 
-Two mitochondria can recover to the same protonmotive force after different exposures. Does convergence imply that they have lost the capacity for hysteresis? We modelled membrane potential and the pH gradient with an assumed reinforcing feedback on proton supply. Increasing ATP-linked proton return first shifted the range supporting two stable responses and then eliminated it. At intermediate load, changing only the recovery input revealed a 3.81 mV separation within an input window just 0.028 mV wide. At higher load, the model had one equilibrium at every constant input. Stronger feedback widened the window, but both histories could still reach the same state if the preparation failed to separate them. Under simulated fluctuations of equal amplitude, longer perturbations more often erased an established separation. Slow relaxation also produced transient loops that vanished as stimulation slowed. Published macrophage respiration measurements challenged the feedback required for bistability under fixed drive and proton yield. These results identify the conditions under which a recovery experiment can miss hysteresis and the limits of inferring its loss from a single test.
+Two mitochondria can recover to the same protonmotive force after different exposures. Does convergence imply that they have lost the capacity for hysteresis? We modelled membrane potential and the pH gradient with an assumed reinforcing feedback on proton supply. Increasing ATP-linked proton return first shifted the range supporting two stable responses and then eliminated it. At intermediate load, changing only the recovery input revealed a 3.81 mV separation within an input window 0.028 mV wide. At higher load, only one equilibrium remained at every constant input. Even while bistability persisted, shared fluctuations could drive both histories onto the same branch. At intermediate load, increasing feedback gain from 1.05 to 1.35 raised the drive standard deviation at 50% retention from 0.0645 to 0.6951 mV for five-cycle fluctuations over 500 normalized cycles. The time and noise scales remain uncalibrated in cells. Slow relaxation also produced transient loops that vanished as stimulation slowed. Macrophage respiration measurements challenged the required feedback under fixed drive and proton yield. These results distinguish loss of bistability from failure to reveal or retain distinct responses.
 
 Keywords: mitochondrial bioenergetics, protonmotive force, membrane potential, pH gradient, hysteresis, bistability
 
@@ -68,7 +68,9 @@ At fixed load, shifting the feedback centre moved both folds outside the sweep. 
 
 At β = 1.35, the critical load rose to 1.793. At D = 0.75, the bistable interval widened to 1.745 mV, yet the original pulses led both histories to the lower equilibrium even with recovery at the midpoint. Shifting both preparation and recovery revealed a 15.91 mV gap (Supplementary Fig. S10).
 
-We then exposed established pairs to common fluctuations in drive for 500 cycles. At D = 0.75 and a drive standard deviation of 0.1 mV, all 256 pairs at β = 1.05 recovered distinct states after half-cycle fluctuations. Only 15 did so after five-cycle fluctuations. At β = 1.35 all 256 pairs remained distinct in both tests. These simulations use illustrative noise scales and normalized time.
+To isolate retention from preparation, we started the two arms on opposite stable branches and applied the same random fluctuations to the drive alone. At D = 0.75 and β = 1.05, all 256 pairs recovered to different branches after 500 cycles of half-cycle fluctuations with a standard deviation of 0.1 mV. Only 15 did so for five-cycle blocks. At β = 1.35, all 256 pairs recovered separately in both tests. With five-cycle blocks, none recovered separately at 0.3 mV for β = 1.05 or at 1 mV for β = 1.35.
+
+We estimated the drive standard deviation at which half the pairs recovered separately (σ₅₀). At D = 0.75 with five-cycle blocks over 500 cycles, σ₅₀ rose from 0.0645 mV at β = 1.05 to 0.2851 mV at β = 1.15 and 0.6951 mV at β = 1.35 (Supplementary Fig. S11 and Supplementary Table S8). At β = 1.05, lowering D to 0.65 raised σ₅₀ to 0.1379 mV. At D = 0.85 this gain supported only one equilibrium, so σ₅₀ was undefined. Within each bistable setting, longer blocks and longer exposure both lowered σ₅₀.
 
 ### Slow relaxation produces a loop that shrinks towards zero
 
@@ -126,9 +128,9 @@ Figure 6. Transient relay history dependence, blind broad-start model discrimina
 
 We initialized all arms at the electrochemical coordinates of Fig. 6b with q = 1. Reversing two input blocks preserved integrated loads and pump multipliers. At phase 0.75 the relay trajectories reached ΔΨm = 137.988 mV and ΔpH = 0.615369 with opposite commands. At phase 0.80 their Δp values differed by 6.17 mV. We selected the inputs for the relay match. Relaxation and smooth bistability already differed between arms by −20.86 and −19.84 mV at phase 0.75 (Supplementary Fig. S1).
 
-An ideal clamp then imposed matched coordinates at release for every controller. We measured the low-minus-high Δp recovery gap after one pulse (G₁) or six pulses of equal cumulative duration (G₆). The relay yielded 7.136 mV for both. Smooth bistability yielded 7.119 and 0.00048 mV. After high exposure, q was 0.301 or 0.720 at the last pulse end and 0.001 or 0.999 at release. Matching the static folds to the relay thresholds preserved the contrast. Simple relaxation gave 0.335 and 0.260 mV (Supplementary Fig. S2).
+An ideal clamp imposed matched coordinates at release for every controller. This simulation assumes both gradients can be fixed independently. Its feasibility in intact mitochondria remains unknown. We measured the low-minus-high Δp recovery gap after one pulse (G₁) or six pulses of equal cumulative duration (G₆). The relay yielded 7.136 mV for both. Smooth bistability yielded 7.119 and 0.00048 mV. After high exposure, q was 0.301 or 0.720 at the last pulse end and 0.001 or 0.999 at release. Matching the static folds to the relay thresholds preserved the contrast. Simple relaxation gave 0.335 and 0.260 mV (Supplementary Fig. S2 and Supplementary Table S2).
 
-The difference G₁ − G₆ exceeded 5 mV for 22 of 64 bistable time constants at the reference duration and for all 64 at one or more of five durations. With one noisy pair per condition, 54.1% of relay tests also exceeded this exploratory cutoff. Averaging eight pairs reduced the fraction to 0.67% (Supplementary Fig. S3).
+The difference G₁ − G₆ exceeded 5 mV for 22 of 64 bistable time constants at the reference duration and for all 64 at one or more of five durations. With one noisy pair per condition, 54.1% of relay tests also exceeded this exploratory cutoff. Averaging eight pairs reduced the fraction to 0.67% (Supplementary Fig. S3). Supplementary Table S1 reports a separate test of template assignment under local parameter variation.
 
 Fast bistability (τ = 0.004 cycle) resembled the relay and slow bistability (τ = 0.5 cycle) resembled relaxation. We therefore tested whether reversible kinetics could reproduce the apparent switching signatures. A rapid response with slow return gave 6.985 mV after either pattern. Filtering the input before the same response gave 6.987 and less than 0.001 mV. Both controllers have a unique equilibrium at each fixed Δp.
 
@@ -154,15 +156,15 @@ The first-cycle ΔΨm contrast at 35 mV changed from −4.67 to −3.66 mV. At 2
 
 In a separate test with opposite initial pump commands, the maximum Δp gap at 35 mV fell from 34.03 to 33.21 mV under reduced demand (Fig. 7d). Across the six simulations of paired trajectories, doubling the sampling resolution and halving the maximum integration step changed the peak gaps by less than 0.002 mV.
 
-Across cycles 21–40, early M polarization exceeded late S/G2 in 10, 0 and 7 cycles under nominal demand at widths of 25, 35 and 45 mV, respectively, and in 10, 3 and 8 under reduced demand (Supplementary Fig. S5 and Table S3). At 35 mV the recurrent mean remained negative under both schedules (−4.67 and −2.17 mV). At 45 mV the nominal period exceeded the 40-cycle window.
+Across cycles 21–40, early M polarization exceeded late S/G2 in 10, 0 and 7 cycles under nominal demand at widths of 25, 35 and 45 mV, respectively, and in 10, 3 and 8 under reduced demand (Supplementary Fig. S5 and Supplementary Table S3). At 35 mV the recurrent mean remained negative under both schedules (−4.67 and −2.17 mV). At 45 mV the nominal period exceeded the 40-cycle window.
 
-Figure 7. Sensitivity to a transient reduction in mitotic demand. a Demand remained at 0.82 throughout M in the nominal simulation. In the alternative schedule it fell to 0.41 in early M and returned to 0.82 in late M. b,c First-cycle ratio of mean ATP-linked proton return (b) and difference in mean ΔΨm (c) comparing early M with late S/G2. d Maximum sampled absolute Δp difference over one cycle between trajectories starting at the same ΔΨm and ΔpH with opposite pump commands. Symbols denote deterministic simulations. Supplementary Fig. S5 compares both schedules over 40 consecutive cycles.
+Figure 7. Sensitivity to a transient reduction in mitotic demand. a Demand remained at 0.82 throughout M in the nominal simulation. In the alternative schedule it fell to 0.41 in early M and returned to 0.82 in late M. b,c First-cycle ratio of mean ATP-linked proton return (b) and difference in mean ΔΨm (c) comparing early M with late S/G2. All runs in b and c began at phase zero of the nominal 35 mV orbit. The first cycles at 25 and 45 mV therefore include transients. d Maximum sampled absolute Δp difference over one cycle between trajectories starting at the same ΔΨm and ΔpH with opposite pump commands. Symbols denote deterministic simulations. Supplementary Fig. S5 compares both schedules over 40 consecutive cycles.
 
 The periodic tests assess responses to repeated forcing. The distinction in Table 1 concerns recovery at constant drive.
 
 ## Discussion
 
-A recovery experiment can miss bistability in two ways. The hold may fall outside a narrow interval, or the preparation may leave both histories on the same branch. Longer fluctuations can erase an established difference even if the unperturbed law retains two attractors. Only the equilibrium analysis established loss of bistability. The time scales and drive resolution needed in cells remain unknown.
+A recovery experiment can miss bistability in two ways. The hold may fall outside a narrow interval, or the preparation may leave both histories on the same branch. Longer fluctuations can erase an established difference even if the unperturbed law retains two attractors. The estimated σ₅₀ describes an exposure protocol. It measures neither a bifurcation nor the intrinsic noise of a mitochondrion. Only the equilibrium analysis established loss of bistability. The time scales and drive resolution needed in cells remain unknown.
 
 This distinction matters for mitochondrial subclasses. Desmaison and Bertolin [20] emphasize reproducible traits, persistence and specialization. Ryu et al. [29] distinguished mitochondria enriched in ATP synthase from those containing pyrroline-5-carboxylate synthase filaments. Testing recovery within each group could separate effects of specialization from those of recent exposure.
 
@@ -190,21 +192,15 @@ In HeLa cells, electrical recovery sometimes lagged behind matrix pH flashes [56
 
 Respiratory endpoints [58] constrain flux levels. Feedback estimation requires a slope at fixed drive.
 
-### What can a history-independent response establish?
-
 Tottori and Kobayashi [59,60] describe transitions between memoryless and memory-based strategies under resource constraints. Restricted inputs can make the same mitochondrial model appear memoryless by limiting access to one branch. This analogy does not establish a change in cellular strategy.
-
-### Experimental evidence for changes in history dependence
 
 In yeast, HAP4 overexpression increased respiration, approximately halved growth lag and weakened its dependence on prior glucose exposure. Respiratory impairment strengthened that dependence [61].
 
-Switching between recovery and arrest [62] can attenuate population differences (Supplementary Note S1). In a preprint, Nanda and Murray [63] reported history-dependent recovery after 18 h at a common chloramphenicol concentration. Protein import could reinforce respiratory capacity over time. Its effective gain and timing remain unknown.
+Switching between recovery and arrest [62] can attenuate population differences (Supplementary Information, “Switching within yeast lineages”). In a preprint, Nanda and Murray [63] reported history-dependent recovery after 18 h at a common chloramphenicol concentration. Protein import could reinforce respiratory capacity over time. Its effective gain and timing remain unknown.
 
 In HeLa cells, histamine priming of mitochondrial ATP production persisted for 30 min, declined after an hour and was abolished by oligomycin pretreatment [64]. One delayed difference cannot establish bistability.
 
-### Can one feedback law explain respiration and recovery?
-
-In oligomycin-treated macrophages [65], higher respiration at lower Δp requires β below about 0.79 for the selected pair at the original centre, assuming fixed drive and proton yield. Nominal bistability requires β > 1. Allowing reading errors across all eight steps still excluded a full loop within the tested input range (Supplementary Notes S2, S4 and S6). Turnover informed the pH estimate. Phosphate [66] and respiratory inhibition [67] can change supply. These data challenge the assumed feedback under these conditions.
+In oligomycin-treated macrophages [65], higher respiration at lower Δp requires β below about 0.79 for the selected pair at the original centre, assuming fixed drive and proton yield. Nominal bistability requires β > 1. Allowing reading errors across all eight steps still excluded a full loop within the tested input range (Supplementary Table S6 and Supplementary Information, “Sensitivity of the respiratory directions”). Turnover informed the pH estimate. Phosphate [66] and respiratory inhibition [67] can change supply. These data challenge the assumed feedback under these conditions.
 
 Both slow relaxation and persistent hysteresis approximated the yeast recovery contrast [63] near 0.5 mM (Supplementary Figs. S8–S9). We chose this dose after inspection and aligned the bistable interval with it. Neither comparison explained the full dose response. Recovery fractions do not measure Δp, and the mapping from dose to drive lacks independent calibration.
 
@@ -214,20 +210,7 @@ Experiments should vary both preparation and recovery, track both gradients and 
 
 ### State variables and scope
 
-The primary model uses two states. We express membrane potential as a positive magnitude and define ΔpH as matrix pH minus intermembrane-space pH. Time is measured in normalized cycle units. No model coefficient was fitted to a biological time course. Table 2 identifies the shared observables and the parameters of the relay benchmark. Only the comparisons in Figs. 3–7 and Supplementary Information introduce additional state variables.
-
-Table 2. Observables and nominal values for the cell-cycle relay benchmark.
-
-| Quantity | Status and nominal value | Operational meaning |
-| --- | --- | --- |
-| ΔΨm, ΔpH | Model states; initialized at 135 mV and 0.6095 pH units | Calibrate a potentiometric probe and temporally aligned matrix and intermembrane-space pH reporters; control for probe redistribution, quenching, mitochondrial mass, and plasma-membrane potential |
-| Δp, h | Derived; Δp=ΔΨm+ZTΔpH, h=Δp/ΔΨm | Compute from paired states; h is a descriptive PMF-to-voltage ratio, not power, flux, or respiratory capacity |
-| q | Latent relay command, 0 or 1 | Infer from joint trajectories and threshold events; oxygen consumption can constrain the source term but does not directly measure q |
-| sc, Dc | Prescribed dimensionless inputs | Phase-conditioned ETC-source gain and ATP-linked proton return; replace with independently measured covariates in experimental applications |
-| τΨ, τH | Adjustable; 2.00 and 5.40 cycles | Coarse-grained electrical and chemical response scales |
-| gL, gATP, kc | Adjustable; 0.22, 0.82, 0.50 | Leak return, ATP-linked return, and source-gain coefficients |
-| pon, poff | Adjustable; 155 and 190 mV | Direction-specific activation and deactivation thresholds |
-| b0, fΨ, Δprev, V0 | Fixed; 0.05, 0.78, 240 mV, 1 V | Residual source fraction, source allocation, back-pressure scale, and voltage normalization; structural conventions rather than fitted biological constants |
+The primary model uses two states. We express membrane potential as a positive magnitude and define ΔpH as matrix pH minus intermembrane-space pH. Time is measured in normalized cycle units. No model coefficient was fitted to a biological time course. Supplementary Table S9 identifies the shared observables and the parameters of the relay benchmark. Only the comparisons in Figs. 3–7 and Supplementary Information introduce additional state variables.
 
 At T=310 K, the Nernst voltage per pH unit and the reported outputs were
 
@@ -269,7 +252,9 @@ We computed the absolute value of the signed loop integral |∮(p − c) du| ove
 
 ### Drive fluctuations and readout uncertainty
 
-We mapped 101 gains from 0.90 to 1.40 and 101 loads from 0.50 to 1.00. We tested six gain–load combinations with precomputed Gaussian drive perturbations shared by two histories. Independent draws lasted 0.5 or 5 cycles. Each condition used 256 paired realizations. We recorded midpoint crossings and scored final separation after restoring quiet conditions. Independent endpoint noise tested measurement error separately. Supplementary Note S5 specifies the preparation, controls and time-step checks.
+We mapped 101 gains from 0.90 to 1.40 and 101 loads from 0.50 to 1.00. We tested six gain–load combinations with precomputed Gaussian drive perturbations shared by two histories. Independent draws lasted 0.5 or 5 cycles. Each condition used 256 paired realizations. We recorded midpoint crossings and scored final separation after restoring quiet conditions. Independent endpoint noise tested measurement error separately. Supplementary Fig. S10 and its accompanying text specify the preparation, controls and time-step checks.
+
+For σ₅₀ we tested three gains (1.05, 1.15, 1.35), three loads (0.65, 0.75, 0.85), three block durations (0.5, 2, 5 cycles) and two exposure durations (100, 500 cycles). We excluded the monostable gain–load combination. Starting at opposite equilibria, we perturbed the shared midpoint drive and classified the final branch of each trajectory after restoring that drive. We separately tested whether either trajectory crossed the midpoint at a sampled block boundary. We interpolated the first downward 50% crossing across 24 amplitudes using 512 paired histories per condition. We resampled whole noise sequences and tested the estimates with 256 new pairs (Supplementary Table S8).
 
 For the transient load test, both arms started on the same attracting branch. We repeated the test from the other branch. Opposite pulse orders (±8 mV, five cycles each) preceded a common hold at zero drive. Both arms then received the same load pulse and returned to D₀ before a second order challenge. Holds lasted 2,000 cycles. Supplementary Table S5 gives the controls and numerical checks.
 
@@ -333,7 +318,7 @@ We varied the final midpoint hold alone from 0.04 to 100 cycles. Separate triang
 
 ### Exploratory comparisons with respiratory and recovery data
 
-We compared the sign of a finite difference in J with the direction of mitochondrial oxygen consumption during uncoupling [65]. We fixed the source parameters except for β and profiled a common drive and positive conversion factor at each gain. Supplementary Note S2 describes the use of published means and sensitivity to the chosen interval. For yeast [63], we fitted static dose and observation functions to a separate titration, then compared two histories at six common doses (Supplementary Note S3). No history contrast entered the fit. We inspected the contrasts before selecting illustrative simulations. All times in these simulations remain in normalized cycles. For the centre test, we replaced c only inside the hyperbolic tangent by h. We kept A, K, load, width, initial conditions and the observation midpoint fixed. We compared all adjacent respiratory means and used both dose mappings from the β = 0.75, U = 8 mV analysis without refitting. Supplementary Note S4 gives the exclusion intervals, stability checks and slow sweeps. Supplementary Note S6 tests all adjacent pairs against bounded errors in both potential and oxygen readings.
+We compared the sign of a finite difference in J with the direction of mitochondrial oxygen consumption during uncoupling [65]. We fixed the source parameters except for β and profiled a common drive and positive conversion factor at each gain. The Supplementary Information on respiratory responses describes the use of published means and sensitivity to the chosen interval. For yeast [63], we fitted static dose and observation functions to a separate titration, then compared two histories at six common doses (Supplementary Fig. S8). No history contrast entered the fit. We inspected the contrasts before selecting illustrative simulations. All times in these simulations remain in normalized cycles. For the centre test, we replaced c only inside the hyperbolic tangent by h. We kept A, K, load, width, initial conditions and the observation midpoint fixed. We compared all adjacent respiratory means and used both dose mappings from the β = 0.75, U = 8 mV analysis without refitting. The Supplementary Information on feedback centres gives the exclusion intervals, stability checks and slow sweeps. The sensitivity analysis in the Supplementary Information tests all adjacent pairs against bounded errors in both potential and oxygen readings.
 
 ### Software and reproducibility
 
@@ -341,11 +326,11 @@ The earlier benchmark used Python 3.14.10 and subsequent analyses used 3.14.11. 
 
 ## Data Availability
 
-The Supplementary Code and Data archive includes model outputs, summary values read from published plots [65] and derived yeast summaries [62,63]. The yeast data and notebooks are available at https://doi.org/10.5281/zenodo.22019404. Supplementary Notes S2–S4 document the reconstruction and its limitations. The recovery-only comparison is provided in revision_srep/access/recovery.csv.
+The Supplementary Code and Data archive includes model outputs, summary values read from published plots [65] and derived yeast summaries [62,63]. The yeast data and notebooks are available at https://doi.org/10.5281/zenodo.22019404. The Supplementary Information documents the reconstruction and its limitations. The recovery-only comparison is provided in revision_srep/access/recovery.csv.
 
 ## Code Availability
 
-The submitted Supplementary Code and Data archive contains the model, numerical tables, verification scripts and figure generators. MANIFEST_SHA256.txt identifies the exact files. The offline reproduction guide is revision_srep/robustness/README.md. The source snapshot is available at https://github.com/Jorgelindo238/mitohysteresis/tree/25660249b107b4a1d3bec0d00257552f745282e1.
+The Supplementary Code and Data archive contains the model, numerical tables, verification scripts and figure generators. MANIFEST_SHA256.txt lists the checksums of the distributed files. The reproduction guide is revision_srep/robustness/README.md. The submitted scripts sigma50.py and check_sigma50.py reproduce and verify the retention estimates. The SHA-256 digest of the file manifest begins with 40590977bbb2565c. The preceding model and benchmarks are available at https://github.com/Jorgelindo238/mitohysteresis/tree/25660249b107b4a1d3bec0d00257552f745282e1.
 
 ## References
 

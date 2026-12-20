@@ -1,6 +1,6 @@
 # Respiratory sensitivity and yeast recovery
 
-Supplementary Notes S2 and S3 and Fig. S8. From the extracted archive root with NumPy, SciPy, Matplotlib and Pillow, run
+Respiratory and yeast comparisons and Fig. S8. From the extracted archive root with NumPy, SciPy, Matplotlib and Pillow, run
 
     python -B revision_srep/flux/constraint.py
     python -B revision_srep/flux/transfer.py
