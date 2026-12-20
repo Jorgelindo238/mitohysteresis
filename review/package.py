@@ -1,13 +1,14 @@
 """Build the code and review bundles from an explicit manuscript folder.
 
 Usage: python review/package.py PATH_TO_FOLDER
-The folder must contain the edited DOCX, rendered reading PDF, SI PDF, RIS and Figures.
+Supply Manuscript.docx, Manuscript.pdf, Supplementary_Information.pdf, References.ris,
+Figures and Supplementary_Code_and_Data.zip. Rebuild the model manifest first.
 No editorial correspondence is included in the public archive.
 """
 import hashlib
 import json
 from pathlib import Path
-import shutil
+import io
 import sys
 from zipfile import ZipFile,ZIP_DEFLATED
 from docx import Document
@@ -32,19 +33,29 @@ def make(folder):
         files.update(p.relative_to(ROOT).as_posix() for p in ROOT.glob(pattern))
     files.update(['analysis/run_electrochemical_validation.py','tests/test_electrochemical_validation_artifact.py','tests/test_electrochemical_validation_integration.py'])
     data={k:(ROOT/k).read_bytes() for k in files}
-    data['SUPPLEMENTARY_README.txt']=data['revision_srep/README.md']
+    # Preserve the article-specific reproduction notes and vector figures.
+    with ZipFile(folder/'Supplementary_Code_and_Data.zip') as original:
+        data['SUPPLEMENTARY_README.txt']=original.read('SUPPLEMENTARY_README.txt')
+        for k in original.namelist():
+            if k.startswith('revision_srep/') and k.endswith('.pdf'):
+                data[k]=(ROOT/k).read_bytes()
     code='Supplementary_Code_and_Data.zip'
-    bundle(folder/code,data,'MANIFEST_SHA256.txt')
-    doc='02_Manuscript_Scientific_Reports.docx'
+    archive=io.BytesIO()
+    bundle(archive,data,'MANIFEST_SHA256.txt')
+    doc='Manuscript.docx'
     main='02_Manuscript_Reading_Copy.pdf'
     si='Supplementary_Information.pdf'
-    items={k:(folder/k).read_bytes() for k in [doc,main,si,'References.ris',code]+[f'Figures/Fig{j}.tiff' for j in range(1,8)]}
+    items={k:(folder/k).read_bytes() for k in [doc,si,'References.ris']+
+           [f'Figures/Fig{j}.tiff' for j in [*range(1,8),'S6','S7','S8','S9']]}
+    items[main]=(folder/'Manuscript.pdf').read_bytes()
+    items[code]=archive.getvalue()
     for name in [main,si]:
-        if (folder/name).resolve()!=(HERE/name).resolve():
-            shutil.copy2(folder/name,HERE/name)
+        (HERE/name).write_bytes(items[name])
     bundle(HERE/'Scientific_Reports_Review.zip',items,'SHA256SUMS.txt')
-    paragraphs=['_Comment copy. Use the [reading PDF](02_Manuscript_Reading_Copy.pdf) for equations, figures and the parameter table._']
-    for p in Document(folder/doc).paragraphs:
+    paragraphs=['_Comment copy. Use the [reading PDF](02_Manuscript_Reading_Copy.pdf) for equations, figures and typeset tables._']
+    document=Document(folder/doc)
+    tables=iter(document.tables)
+    for p in document.paragraphs:
         if p._p.xpath('.//m:oMath'):
             paragraphs.append('_Equation in the reading PDF._')
         elif p.text.strip():
@@ -55,6 +66,10 @@ def make(folder):
             if text.startswith('*Correspondence'):
                 text='⁎'+text[1:]
             paragraphs.append(prefix+text)
+            if text.startswith(('Table 1.', 'Table 2.')):
+                lines=['| '+' | '.join(c.text.replace('\n',' ').replace('|','&#124;') for c in row.cells)+' |' for row in next(tables).rows]
+                lines.insert(1,'|'+ ' --- |'*(lines[0].count('|')-1))
+                paragraphs.append('\n'.join(lines))
     (HERE/'Manuscript.md').write_text('\n\n'.join(paragraphs)+'\n',encoding='utf8',newline='\n')
     check()
 

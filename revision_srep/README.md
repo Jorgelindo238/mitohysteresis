@@ -1,6 +1,12 @@
-# Reproducing the seven-figure revision
+# Reproducing the Scientific Reports revision
 
-Use the repository root or extract Supplementary_Code_and_Data.zip into a new folder. The code works offline after installing dependencies. The scripts regenerate files in place. Check MANIFEST_SHA256.txt before rerunning an extracted archive. The curated input tables contain simulated observations only. Time is measured in cycles.
+For Table 1, run `python -B revision_srep/access/recovery.py` from the root. Compare [recovery.csv](access/recovery.csv) with the full-sequence control in [challenge.csv](convergence/challenge.csv). The first changes recovery alone. The second shifts both preparation and recovery. Load, drive and the duration of the hold are model quantities.
+
+See the [continuous model guide](convergence/README.md) for Figure 2 and the figure numbering, the [respiratory and yeast comparisons](flux/README.md) for Figure S8 and the [centre analysis](centre/README.md) for Figure S9. The Kim and yeast summaries are described separately from the synthetic benchmarks below. Check the archive hashes before re-running scripts that regenerate files in place.
+
+## Earlier simulation benchmarks
+
+The following instructions use the historical figure numbering. Times for these simulations are measured in normalized cycles.
 
 Use Python 3.11 or later and install the project with `python -m pip install -e ".[test,manuscript]"`. The new numerical runs used Python 3.14.11, NumPy 2.4.3, SciPy 1.17.1 and Matplotlib 3.10.7. To produce the optional SI PDF install Playwright and its Chromium browser separately.
 

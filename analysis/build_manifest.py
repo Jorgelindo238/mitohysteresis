@@ -48,6 +48,9 @@ ACTIVE_SOURCE_FILES = (
     "figures/generate_energetic_state_reversal_figures.py",
     "figures/prepare_minimal_reference_figures.py",
     "revision_srep/README.md",
+    "revision_srep/convergence/README.md",
+    "revision_srep/centre/README.md",
+    "revision_srep/flux/README.md",
     "tests/test_simulated_mitosis.py",
     "manuscript/requirements.txt",
     "tests/test_active_model_manifest.py",
@@ -149,8 +152,7 @@ def main() -> None:
         "model_revision": "minimal-electrochemical-hysteresis-v0.2",
         "journal": "Scientific Reports",
         "manuscript_title": (
-            "A two-threshold model of mitochondrial energetic hysteresis "
-            "under cell-cycle forcing"
+            'How energy demand can hide or eliminate mitochondrial hysteresis'
         ),
         "generated_at_utc": datetime.now(timezone.utc).isoformat(),
         "environment": {
@@ -160,6 +162,7 @@ def main() -> None:
             "scipy": scipy.__version__,
             "matplotlib": matplotlib.__version__,
         },
+        "contract_scope": "The versioned contract below describes the relay benchmark in src.",
         "primary_model_contract": {
             "continuous_states": ["delta_psi_magnitude_v", "delta_pH_matrix_minus_IMS"],
             "derived_output": "delta_p = delta_psi + Z_T * delta_pH",
@@ -184,8 +187,9 @@ def main() -> None:
             },
         },
         "evidence_boundary": (
-            "No primary biological dataset was fitted or analyzed; parameter recovery "
-            "and controller discrimination use declared synthetic observations."
+            "The relay benchmark uses synthetic observations. The continuous model in "
+            "revision_srep/convergence is compared with published respiratory and yeast summaries. "
+            "These comparisons do not establish biological hysteresis."
         ),
         "source_sha256": {
             path.relative_to(ROOT).as_posix(): sha256(path) for path in sources

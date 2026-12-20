@@ -1,0 +1,46 @@
+{
+  "repo": "piyushnanda-sysbio/mitochondrial_bistability",
+  "ref": "7765d667054bc0faa9249dea2427f71386449268",
+  "files": {
+    "eDCS031_yPN585_TMRM.ipynb": {
+      "path": "Bistability_Scripts_Github/Figure2/Figure2A_TMRM_Assay/eDCS031_yPN585_TMRM.ipynb",
+      "blob": "d4ae1df1f8241d805c89101c6cba93d7ba874f86"
+    },
+    "automated_flassay_analysis_chl_titration.ipynb": {
+      "path": "Bistability_Scripts_Github/Figure3/Figure3D_Chloramphenicol_Titration/automated_flassay_analysis_chl_titration.ipynb",
+      "blob": "cacb3ab734d06e79c7be6fda2d827aa180a0a5fa"
+    },
+    "chloramphenicol_titration.npy": {
+      "path": "Bistability_Scripts_Github/Figure3/Figure3D_Chloramphenicol_Titration/chloramphenicol_titration.npy",
+      "blob": "c801af0da03d30c640224a81a0ecb8fa39bc91c6"
+    },
+    "arrestors_fraction.npy": {
+      "path": "Bistability_Scripts_Github/Figure4/Figure4A_Chloramphenicol_Hysteresis/arrestors_fraction.npy",
+      "blob": "1dc1f620acbc7a8fb83aee99a8271438148f9dfb"
+    },
+    "automated_flassay_analysis_chl_hysteresis_figure.ipynb": {
+      "path": "Bistability_Scripts_Github/Figure4/Figure4A_Chloramphenicol_Hysteresis/automated_flassay_analysis_chl_hysteresis_figure.ipynb",
+      "blob": "ae022825d572608e54a0be843174e73854ff0626"
+    },
+    "ocr_chloramphenicol_titration.ipynb": {
+      "path": "Bistability_Scripts_Github/Figure4/Figure4C_OCR_Chloramphenicol_Titration/Data/ocr_chloramphenicol_titration.ipynb",
+      "blob": "54caf3f6b655a74c9007ff27da6122927b25de76"
+    },
+    "od600_chloramphenicol_final.csv": {
+      "path": "Bistability_Scripts_Github/Figure4/Figure4C_OCR_Chloramphenicol_Titration/Data/od600_chloramphenicol_final.csv",
+      "blob": "2ae1ffe2fd096efc1be4b71ebe7c4d4192119d2c"
+    },
+    "eDCS031_Chloramphenicol_OCR_Final.txt": {
+      "path": "Bistability_Scripts_Github/Figure4/Figure4C_OCR_Chloramphenicol_Titration/eDCS031_Chloramphenicol_OCR_Final.txt",
+      "blob": "be13a3c9a00e36b1491f5eaf75e61f35e9da8dc5"
+    },
+    "phase_diagram_fraction.ipynb": {
+      "path": "Bistability_Scripts_Github/Figure5/Figure5B_Fraction_Phase_Diagram_Master_Equation/phase_diagram_fraction.ipynb",
+      "blob": "fc3a0bc5bed3862a818cd278eae411c73274e374"
+    },
+    "LICENSE": {
+      "path": "LICENSE",
+      "blob": "7d024d4e11ae01b9b53e7e362987df0fcff437fa"
+    }
+  }
+}

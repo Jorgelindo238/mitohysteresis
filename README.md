@@ -1,18 +1,19 @@
-# A two-threshold model of mitochondrial energetic hysteresis under cell-cycle forcing
+# How energy demand can hide or eliminate mitochondrial hysteresis
 
-This repository holds the reproducible model, analysis scripts, figure generators, and tests for the *Scientific Reports* manuscript "A two-threshold model of mitochondrial energetic hysteresis under cell-cycle forcing" (`https://github.com/Jorgelindo238/mitohysteresis`).
+[Manuscript PDF](review/02_Manuscript_Reading_Copy.pdf) · [Text for comments](review/Manuscript.md) · [Supplementary Information](review/Supplementary_Information.pdf) · [Review archive](review/Scientific_Reports_Review.zip) · [Reproduction guide](revision_srep/README.md)
 
-The active model tracks two continuous inner-membrane electrochemical states, computes the protonmotive force, and regulates a normalized electron transport chain (ETC) proton-pumping term through a two-threshold relay.
+## Scientific Reports revision
 
-## Seven-figure review package
+The same recovery outcome can arise if a protocol misses a narrow range of bistability or if increased proton return eliminates that range. Table 1 changes the recovery drive alone, keeping both preparations fixed at each load. Figure 2 and Supplementary Figure S9 distinguish equilibrium structure from slow relaxation. The two continuous states are membrane potential and the pH gradient.
 
-[Read the manuscript](review/02_Manuscript_Reading_Copy.pdf) · [Supplementary Information](review/Supplementary_Information.pdf) · [Download the review package](review/Scientific_Reports_Review.zip) · [Reproduction guide](revision_srep/README.md)
+* [Table 1 code](revision_srep/access/recovery.py) and [numerical results](revision_srep/access/recovery.csv)
+* [Continuous model and controls](revision_srep/convergence/README.md)
+* [Respiratory and yeast data provenance](revision_srep/flux/README.md) and [feedback centre tests](revision_srep/centre/README.md)
 
-Figure 7 compares two imposed demand schedules. All plotted values are synthetic. The first-cycle potential response changes sign across threshold widths and within the same simulation over repeated cycles. See Supplementary Fig. S5 and Table S3. For the distinction between hysteresis and slow relaxation see Supplementary Fig. S4.
+The review archive includes the editable manuscript, seven main figures, supplementary material, references, code and checksums. The article describes model predictions. Published summaries support exploratory comparisons. The following sections document the earlier relay benchmark.
 
-The editable manuscript, references and checksummed code archive are in the download. The editorial cover letter is excluded. Reviewers can comment on the [manuscript text](review/Manuscript.md) or the simulation code. Use the PDF for typeset equations and figures.
+## Relay benchmark
 
-## Fast electrochemical model
 
 The sign convention is:
 

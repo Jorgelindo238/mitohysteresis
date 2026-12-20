@@ -1,6 +1,6 @@
-_Comment copy. Use the [reading PDF](02_Manuscript_Reading_Copy.pdf) for equations, figures and the parameter table._
+_Comment copy. Use the [reading PDF](02_Manuscript_Reading_Copy.pdf) for equations, figures and typeset tables._
 
-# A two-threshold model of mitochondrial energetic hysteresis under cell-cycle forcing
+# How energy demand can hide or eliminate mitochondrial hysteresis
 
 Jorgelindo da Veiga Moreira¹,⁎, Laurent Schwartz², Mario Jolicoeur¹
 
@@ -12,15 +12,15 @@ Jorgelindo da Veiga Moreira¹,⁎, Laurent Schwartz², Mario Jolicoeur¹
 
 ## Abstract
 
-Can mitochondrial energetic hysteresis be distinguished from slow relaxation during the cell cycle? We modeled membrane potential and the transmembrane pH gradient under periodic forcing. A prescribed two-threshold relay produced a transient protonmotive force gap of 34.0 mV between simulations with opposite initial pump commands. From identical initial states, reversing two perturbations produced a 6.17 mV gap after both electrochemical coordinates had matched. Under an ideal clamp, splitting one exposure into six pulses preserved the relay recovery gap and reduced the smooth bistable gap from 7.12 mV to below 0.001 mV. Two controllers with a unique equilibrium at fixed input reproduced these respective patterns. Extending the common hold and slowing voltage sweeps separated reversible responses from persistent hysteresis in the tested models. Halving early mitotic demand reduced ATP-linked proton return. The direction of the membrane potential change depended on the threshold interval and the cycle sampled. These results define tests of energetic history dependence within mitochondria and clarify why recovery differences alone cannot establish distinct functional subclasses.
+Two mitochondria with different histories can recover to the same protonmotive force. Does this mean they have lost the capacity for hysteresis? We modelled membrane potential and the pH gradient as two coupled variables and varied the load associated with ATP synthesis. At each of two loads, the response to a standard recovery condition was independent of the order of two preceding pulses. Changing only the recovery input revealed a 3.81 mV separation at intermediate load. Two stable states persisted over a narrow range that the standard test missed. At high load, the model had a single equilibrium at every constant input. Slower sweeps distinguished persistent hysteresis from delayed relaxation. A separate comparison showed that both mechanisms could reproduce one published yeast recovery contrast. The feedback setting that sustained this contrast failed to reproduce three of eight changes in macrophage respiration. Our results predict that varying recovery conditions after identical preparation can reveal hidden hysteresis. Convergence under one condition alone cannot establish its loss.
 
-Keywords: Mitochondrial bioenergetics; protonmotive force; membrane potential; hysteresis; cell cycle; mitochondrial quality control
+Keywords: mitochondrial bioenergetics, protonmotive force, membrane potential, pH gradient, hysteresis, cell cycle
 
 ## Introduction
 
-Mitochondria convert redox free energy into a transmembrane electrochemical proton gradient. Within the chemiosmotic framework [1], electron transport chain complexes I, III, and IV translocate protons from the matrix to the intermembrane space, and proton return through ATP synthase couples stored free energy to ATP synthesis [2]. The resulting protonmotive force, Δp, comprises an electrical component, ΔΨm, and a chemical pH-gradient component, ZTΔpH. Experimental studies and mechanistic models show that the partition between these contributions can vary while total Δp remains constrained [3,4]. A reduced description must therefore resolve ΔΨm and ΔpH separately before combining them into Δp.
+Mitochondria use redox energy to pump protons across the inner membrane [1]. Proton return through ATP synthase couples this gradient to ATP production [2]. The protonmotive force Δp combines an electrical component ΔΨm and a chemical component ZTΔpH. Their proportions can change while the total remains nearly constant [3,4].
 
-Impedance spectra of isolated mitochondrial suspensions have been interpreted with an equivalent circuit containing an effective inner membrane capacitance [5]. This motivates a reduced control-theoretic plant in which a normalized ETC proton-pumping drive equivalent supplies the circuit analogue and inner membrane capacitance represents charge separation. Proton return through ATP synthase lowers Δp while coupling that free-energy transfer to ATP synthesis, whereas passive proton leak dissipates Δp without ATP production. In the reduced model, ΔpH follows a separate phenomenological balance representing proton buffering, redistribution, and counter-ion effects.
+After a perturbation, two mitochondria can reach the same Δp with different contributions from membrane charging [5] and proton buffering. If the components relax at different rates, their total forces can diverge again. This transient effect complicates the search for persistent differences.
 
 Cell-cycle progression changes mitochondrial demand. Hyperfusion near G1/S accompanies increased ΔΨm and ATP output [6]. Cyclin B1–Cdk1 stimulates complex I respiration [7], Aurora kinase A (AURKA) interacts with ATP synthase [8] and Drp1 phosphorylation promotes fission [9]. Reports range from transient mitotic depolarization [10] and heterogeneous ΔΨm in cancer cells [11] to increased oxidative capacity in G1 [12]. These findings motivate the illustrative schedule in Fig. 1. Earlier work proposed coupled redox oscillators [13] and measured cell-cycle variation in intracellular pH and redox metabolites [14]. Whether cytosolic pH coordinates metabolism [15] is distinct from whether the mitochondrial proton gradient retains a history of prior stress.
 
@@ -30,95 +30,95 @@ Mitochondrial bioenergetic state also feeds back on cell-cycle progression and o
 
 Mitochondrial quality control depends on the timing of energetic stress. Partial depolarization at 5 μM CCCP elicited transient PINK1 pulses, whereas repeated exposures to 10 μM CCCP drove stepwise Parkin accumulation [19]. Desmaison and Bertolin [20] ask when mitochondrial heterogeneity warrants distinguishing stable functional subclasses from transient states. This distinction raises a question for the cell cycle. Could a single mitochondrion occupy different energetic states at the same phase solely because of its previous trajectory?
 
-A two-threshold relay offers a simple mechanism. A fall in Δp to the lower threshold activates regulated proton pumping. A rise to the upper threshold deactivates it. Between thresholds the last crossing determines the command. We use finite-time history dependence for a difference after two input histories. Persistent hysteresis requires distinct responses that survive a sustained common input over a range of inputs and remain separated in the quasistatic limit. Slow relaxation can generate a loop at finite sweep rates.
+We distinguish two reasons why different histories can lead to the same outcome. Hysteresis may be inaccessible because the recovery protocol misses the range in which two stable responses coexist. Alternatively, increased load may eliminate that range entirely. We define persistent hysteresis by coexistence over an interval and a loop of nonzero area in the limit of slow stimulation.
 
-Mitochondrial subsystems can display nonlinear oscillations, hysteresis, or bistability in other contexts. Triggered reactive oxygen species release drives synchronized whole-cell ΔΨm oscillations in cardiac myocytes [21], coupled modeling and experiments support hysteretic mitochondrial permeability transition pore opening [22], and a mechanistic Complex II model predicts bistable succinate oxidation and ROS production [23]. The cell-cycle relay studied here is a distinct hypothesis evaluated by its dynamical consequences and controller-discriminating predictions.
+Mitochondrial oscillations, pore hysteresis and bistable succinate oxidation [21–23] motivate testing this distinction at the level of the proton gradient.
 
-This distinction matters because the principal observables are difficult to quantify and spatially heterogeneous. Potentiometric probes require calibration for mitochondrial mass, probe redistribution, quenching, and plasma-membrane potential [2,24], and matrix pH reporters require in situ calibration with a defined intermembrane-space reference [4,25,26]. Furthermore, individual cristae can sustain independent membrane potentials and local protonmotive forces [27,28], and cellular ATP demand can establish metabolically distinct mitochondrial subpopulations [29]. Experimental model discrimination therefore requires an explicit separation of measured observables, derived quantities, latent states, imposed inputs, and adjustable parameters.
+The relevant measurements require care. Electrical probes are sensitive to loading, quenching and plasma membrane potential [2,24]. Estimating ΔpH requires a reference on the opposite side of the inner membrane [4,25,26]. Individual cristae can support different potentials [27,28], and ATP demand can reorganize mitochondrial subpopulations [29]. A bulk average may obscure a persistent difference within an organelle.
 
-Detailed mitochondrial models impose mass, charge, substrate, redox and thermodynamic constraints [30]. Our reduced model retains both components of Δp. We prescribed phase-dependent inputs and tested whether recovery depends on how the same state was reached. Under an ideal clamp, a reproducible effect of pulse fragmentation after matched threshold crossings and release conditions would challenge the instantaneous relay. Failure to resolve two thresholds is inconclusive if the observations cannot distinguish the commands.
-
-Figure 2. Minimal electrochemical control model for mitochondrial energetic hysteresis. A normalized cell-cycle coordinate prescribes dimensionless ETC-source-gain sc and ATP-linked proton-return-load Dc factors; the fusion–fission sequence provides qualitative context and is not a model state. The latent relay q commands the regulated part of one modeled ETC proton-source term: it activates when inactive and Δp≤pon, deactivates when active and Δp≥poff, and otherwise retains its preceding value. The plant resolves positive inner-membrane-potential magnitude ΔΨm and matrix-minus-intermembrane-space ΔpH; their sum Δp=ΔΨm+ZTΔpH closes the feedback loop. The schematic shows the nominal a(t)=1 protocol with dimensional return terms jATP=gATP Dc Δp/V0 and jleak=gL Δp/V0; declared perturbations multiply the source by an external scale a(t). A fixed residual-source term b0=0.05 remains inside jpump when q=0 as a high-contrast convention rather than an estimate that physiological ETC activity falls to 5%. The capacitor symbol denotes charge separation, whereas τΨ and τH are coarse-grained phase-envelope response scales in normalized cycle units. The seven adjustable parameters are τΨ, τH, gL, gATP, kc, pon, and poff; b0, fΨ, Δprev, and V0 are fixed structural conventions examined by sensitivity analyses. Here [x]+=max(x,0), and reverse transport is not represented.
-
-We first tested whether the relay in Fig. 2 generates a stable recurring response. We then asked which observations distinguish relay hysteresis, smooth bistability and reversible kinetics. Finally, we varied the demand for ATP during early mitosis and tested whether the predicted change in polarization persisted across cycles.
+Detailed models resolve transport and redox reactions [30]. Here we isolate the balance of proton supply and return in two variables. We then compare the resulting behaviour with a relay under cell-cycle forcing.
 
 ## Results
 
-### A minimal electrochemical model generated a recurring two-switch response
+### The same recovery outcome can conceal bistability or reflect its loss
 
-The fast state vector comprised the positive magnitude of the mitochondrial inner membrane potential, ΔΨm, and the matrix-minus-intermembrane-space pH difference, ΔpH. At 310 K, the Nernst conversion was 61.5 mV per pH unit, and the positive protonmotive-force magnitude was Δp=ΔΨm+ZTΔpH. A normalized ETC proton-source term increased both components, whereas ATP-synthase-associated return and passive leak decreased them. The nominal source law included a fixed residual-source term b0=0.05 within jpump, so q=0 removed the regulated contribution but not the complete modeled source. This value creates a high-contrast command state in normalized units and is not a physiological estimate of residual ETC activity. The nominal computational schedule prescribed phase-conditioned ETC-source gain and ATP-linked proton-return load. Morphology supplied qualitative context only and did not determine either input.
+We modelled protonmotive force as the sum of membrane potential magnitude and the chemical contribution of the pH gradient. Both draw on a common proton supply and relax at different rates. The gain β controls an assumed positive feedback from protonmotive force to supply. The load D controls ATP-linked proton return.
 
-The event-resolved fixed-phase solution was bounded and recurrent (Fig. 3). Mean ΔΨm was 134.64 mV, spanning 118.82–150.50 mV. Mean ΔpH was 0.615, spanning 0.588–0.642. Their combination produced a mean Δp of 172.49 mV and a 155.00–190.00 mV range. The relay switched twice and occupied q=1 for 34.9% of the normalized cycle. Resolving both components was necessary because ΔΨm and the pH-gradient contribution changed concurrently while only their sum triggered the relay.
+We expressed the drive to proton supply in equivalent mV. At fixed β = 1.05, we started two trajectories together and applied the same pulses in opposite orders. At D = 0.65, their protonmotive forces remained 6.23 mV apart after recovery at zero drive. At both D = 0.75 and D = 0.85, the gap fell below 0.001 mV (Table 1).
 
-Figure 3. Prescribed inputs and event-resolved recurring electrochemical response. a Normalized ETC-source-gain sc and ATP-linked proton-return-load Dc inputs. b ΔΨm and matrix-minus-intermembrane-space ΔpH displayed on independent axes; visual proximity does not imply numerical equivalence. c Derived Δp, lower and upper thresholds, and root-localized directed switching events. d Latent relay command q and normalized jpump, including the fixed b0=0.05 term when q=0. Shaded bands delimit the imposed G1, G1/S, S/G2, and M intervals.
+To distinguish these outcomes, we repeated the recovery from each state at pulse release, changing only the common drive. At D = 0.75, a drive of 5.283 mV revealed two stable responses separated by 3.81 mV. Moving the drive just 0.020 mV in either direction closed the gap. The interval of bistability was only 0.028 mV wide. At D = 0.85, adjusting the drive left the gap below 0.001 mV.
 
-Phase averages reflected the imposed scenario. Mean Δp was 177.51 mV in G1, 186.13 mV in G1/S, 171.25 mV in S/G2, and 158.47 mV in M. The q=1 fractions were 100.0%, 8.5%, 0.0%, and 43.0%, respectively. Mean jpump remained nonzero during q=0 because the residual-source term is part of the source law. These phase values are conditional synthetic outputs, not calibration targets or universal mammalian constants.
+The equilibrium curve explains the difference (Fig. 2a). At intermediate load, two folds still bounded a region with two attracting equilibria and a saddle. The folds merged at D ≈ 0.8133. Above this load, proton return dominated the feedback and every constant drive had one attracting equilibrium. The critical load depends on the assumed feedback law.
 
-The event-localized periodic-point calculation reduced the maximum scaled one-cycle residual to 8.07×10−15. Along that solution, the weighted balance
+Table 1. Recovery after opposite pulse orders at three loads.
 
-_Equation in the reading PDF._
+| Load D | Adjusted drive (mV) | Δp gap at zero drive (mV) | Δp gap after adjustment (mV) | Interpretation |
+| --- | --- | --- | --- | --- |
+| 0.65 | 0.000 | 6.228 | 6.228 | Bistability accessible |
+| 0.75 | 5.283 | <0.001 | 3.807 | Bistability hidden at zero drive |
+| 0.85 | 10.566 | <0.001 | <0.001 | Bistability lost |
 
-held with a maximum absolute residual of 5.55×10−17. This identity verifies internal normalized flux bookkeeping. It does not validate the component-allocation fractions, which remain a phenomenological closure assumption.
+Gaps are absolute differences after 5,000 cycles. Each row compares separate holds from the same pair of release states. The adjusted drive u₀ centres the recovery test on the equilibrium curve. The stability analysis determines whether bistability exists.
 
-### Switching time and phase assignment depended on the imposed forcing schedule
+Figure 2. Increasing load narrows and then removes the range of bistability. a Equilibrium Δp versus equivalent drive relative to the centre at each load, at β = 1.05. Solid and dotted segments denote attracting states and saddles. b Absolute Δp difference after two input orders from one initial state. c Absolute integral of Δp against drive over a triangular sweep. Panels b and c use D = 0.65. d Signed differences from an unperturbed trajectory after transient redistribution at β = 0. Opposite electrical and chemical differences initially cancel. All panels show simulations. Time is normalized to a cycle.
 
-We compared the nominal computational schedule with constant forcing, a permutation of the four phase-specific input segments, G2/M source activation, a stronger late-M depolarizing segment, and two alternative phase-duration schedules. Whenever a guard was crossed, event localization recovered the corresponding threshold to numerical precision. Each of the six periodically forced schedules admitted a root-refined period-one response, with a maximum one-cycle state-closure error of 4.44×10−16. Their mean Δp values spanned 172.49–173.14 mV and their q=1 fractions spanned 32.5–35.4%, but these similar cycle means concealed different event order, timing, phase assignment, duty, and component waveforms.
+A separate test isolated accessibility at fixed load. Moving the centre of feedback at β = 1.35 shifted both folds outside the tested drive range without changing their separation. The loop area then approached zero as sweeps slowed. Shifting the inputs by the same amount (−26.99 mV) exposed a 16.98 mV gap at the new midpoint (Supplementary Fig. S9 and Note S4).
 
-Five schedules retained the rising upper crossing followed by the falling lower crossing. The first event occurred in G1/S for the nominal, late-M and short-G1 schedules and in G1 for G2/M activation and long G1. The second occurred in M in all five. Under phase permutation, the lower crossing in G1/S preceded the upper crossing in S/G2. With constant input the autonomous oscillation had a period of 1.0900007 normalized time units. All seven responses crossed each threshold once, although their timing and phase assignments differed.
+### Slow relaxation produces a loop that shrinks towards zero
 
-### A two-threshold relay made the modeled proton-pumping command history dependent
+At reference load, the critical feedback strength was β = 1. At that value the gap fell from 2.03 mV after 100 cycles to 0.063 mV after 100,000 cycles (Fig. 2b). Increasing each sweep leg from 10 to 10⁶ cycles reduced the loop area from 172.89 to 0.019 mV² (Fig. 2c). The extra time tests a mathematical limit. It does not represent the lifetime of a mitochondrion.
 
-The controller activated the modeled ETC proton-pumping term by switching q to 1 when Δp fell to 155 mV and deactivated it by switching q to 0 when Δp reached 190 mV. Between these thresholds, Δp alone did not specify the command because the preceding relay state was retained. This prescribed two-threshold rule is the only source of hysteresis in the fast model (Fig. 2 and Methods).
+At β = 1.35 the gap approached 16.98 mV. The slowest sweep gave 33.43 mV², close to the limiting area of 33.32 mV². Across three blocks of six challenges, lowering β to 0.90 and restoring it to 1.35 removed and restored the gap without resetting the state.
 
-The phase-resolved summaries made the conditional differences explicit (Fig. 4a–d). Mean ΔΨm was 139.2, 147.0, 133.5, and 122.0 mV across G1, G1/S, S/G2, and M; mean ΔpH was 0.622, 0.636, 0.614, and 0.594. Within-phase ranges crossed several phase boundaries, and the relay command could not be reconstructed from an instantaneous Δp value inside the 155–190 mV band. Figure 4d also separates q from jpump because the fixed residual-source term preserves a small modeled source when q=0.
+At β = 1.05 and 1.35, five cycles per exposure separated trajectories starting together on either attracting branch, on the saddle or ±1 mV from the centre. With 0.1 cycle per exposure, only a start on the saddle gave persistent separation. Switching within one mitosis therefore remains unresolved.
 
-Figure 4. Phase-resolved outputs, perturbation responses, and period-2 subharmonic locking. a–c Within-phase means (symbols) and minimum-to-maximum ranges (whiskers) for ΔΨm, ΔpH, and derived Δp under the nominal schedule. d Within-phase q=1 occupancy fraction (bars, left axis) and mean jpump (points, right axis); residual b0=0.05 keeps jpump nonzero when q=0. e Summary across the five perturbation scenarios showing detected period k, switch count per cycle, relay-on duty, mean Δp, and mean jpump (trapezoidal quadrature over full closed periodic orbits). f Live two-cycle period-2 (1:2 subharmonic) orbit under 60% ETC-source scaling (etc_source_0.6x; k=2 cycles, 1.0 switch/cycle, 68.0% duty, mean Δp=176.28 mV, mean jpump=0.1345), alternating an unswitched charging cycle with a two-switch discharging cycle.
+### A common pulse can erase a past difference while preserving bistability
 
-Both thresholds were crossed under the nominal forcing (Fig. 5a).
+Starting from either shared stable equilibrium at β = 1.05, we separated the trajectories by reversing pulse order. Raising D from 0.65 to 0.75 for half a cycle preserved the 6.23 mV gap after recovery. A full cycle selected the lower equilibrium for both trajectories. Lowering D to 0.55 for one cycle selected the upper one. Repeating the original pulses in opposite orders restored the gap (Supplementary Table S5).
 
-With identical phase, forcing, ΔΨm = 135 mV and ΔpH = 0.6095, assigning opposite admissible commands produced a maximum sampled Δp gap of 34.0 mV at phase 0.8625 (Fig. 5b). The maximum fell to 1.29 mV during cycle 6. This control tests sensitivity to the initial command. It leaves open whether distinct histories can produce opposite commands from a common start.
+Two controls limited this effect. Compensating the shift in drive during the one-cycle pulse preserved the gap. At stronger feedback (β = 1.35), the same uncompensated pulse at D = 0.75 preserved a 16.98 mV gap. Here erasure means convergence after recovery. The two trajectories still differed at pulse release.
 
-### Event-resolved return-map and saltation analyses supported local asymptotic stability of the nominal fixed-phase response
+### Equal protonmotive force does not establish equal recovery
 
-The periodic point was computed with adaptive DOP853 integration and root-localized relay events. At G1 onset, the state was ΔΨm=126.075 mV and ΔpH=0.599957 with q=1; the maximum scaled fixed-point residual was 8.07×10−15. The nominal itinerary contained a transverse q:1→0 crossing at cycle phase 0.262706 in G1/S and a transverse q:0→1 crossing at phase 0.913852 in M. The maximum absolute guard residual was 2.78×10−17 V, and the minimum dwell time was 0.0861 cycle.
+A one-cycle perturbation changed the electrical allocation from 0.78 to 0.88. We adjusted its drive so that the perturbed and control trajectories reached the same Δp at release (Fig. 2d). The electrical difference of +2.41 mV was offset by a pH difference of −0.0393 units. With the original inputs restored, the total difference reached −0.354 mV after 1.95 cycles before decaying. This effect required neither a threshold nor positive feedback. In contrast, matching both coordinates exactly forces subsequent trajectories to coincide under identical inputs by uniqueness of the equations.
+
+### A relay can distinguish histories even when both coordinates match
+
+We next compared the two-coordinate law with a controller that explicitly retains a binary command q between 155 and 190 mV (Fig. 3). The same electrical and chemical state can now support two commands. This benchmark also lets us examine how the timing of a perturbation within the cell cycle affects the response.
+
+Figure 3. Relay benchmark under cell-cycle forcing. The phase schedule prescribes the source gain and ATP-linked load. A fall to 155 mV activates the regulated source and a rise to 190 mV deactivates it. Within that interval the last crossing determines q. A residual fraction of 0.05 remains when q = 0. Both components contribute to the total Δp sensed by the relay. The capacitor represents charge separation and the chemical balance represents buffering and redistribution. The continuous model in Fig. 2 uses neither q nor the two thresholds.
+
+### Cell-cycle forcing produced a recurring relay response
+
+The event-resolved fixed-phase solution was bounded and recurrent (Fig. 4). Mean ΔΨm was 134.64 mV, spanning 118.82–150.50 mV. Mean ΔpH was 0.615, spanning 0.588–0.642. Their combination produced a mean Δp of 172.49 mV and a 155.00–190.00 mV range. The relay switched twice and occupied q=1 for 34.9% of the normalized cycle. Resolving both components was necessary because ΔΨm and the pH-gradient contribution changed concurrently while only their sum triggered the relay.
+
+The phase-specific means of Δp were 177.51 mV in G1, 186.13 mV in G1/S, 171.25 mV in S/G2 and 158.47 mV in M (Fig. 5a–d). The regulated component remained off throughout S/G2. Pumping persisted through the residual source.
+
+Figure 4. Prescribed inputs and event-resolved recurring electrochemical response. a Normalized ETC-source-gain sc and ATP-linked proton-return-load Dc inputs. b ΔΨm and matrix-minus-intermembrane-space ΔpH displayed on independent axes. Visual proximity does not imply numerical equivalence. c Derived Δp, lower and upper thresholds, and root-localized directed switching events. d Latent relay command q and normalized jpump, including the fixed b0=0.05 term when q=0. Shaded bands delimit the imposed G1, G1/S, S/G2, and M intervals.
+
+Figure 5. Phase-resolved outputs, perturbation responses, and period-2 subharmonic locking. a–c Within-phase means (symbols) and minimum-to-maximum ranges (whiskers) for ΔΨm, ΔpH, and derived Δp under the nominal schedule. d Within-phase q=1 occupancy fraction (bars, left axis) and mean jpump (points, right axis). Residual b0=0.05 keeps jpump nonzero when q=0. e Summary across the five perturbation scenarios showing detected period k, switch count per cycle, relay-on duty, mean Δp, and mean jpump (trapezoidal quadrature over full closed periodic orbits). f Live two-cycle period-2 (1:2 subharmonic) orbit under 60% ETC-source scaling (etc_source_0.6x. K=2 cycles, 1.0 switch/cycle, 68.0% duty, mean Δp=176.28 mV, mean jpump=0.1345), alternating an unswitched charging cycle with a two-switch discharging cycle.
+
+With constant inputs the reference relay oscillated with a period of 1.09 cycle units. With phase-dependent forcing, the nominal upper and lower crossings occurred at phases 0.263 and 0.914. Altering the phase sequence changed their assignments. Reducing source capacity to 60% produced an alternating two-cycle response (Fig. 5). At 30%, Δp remained below the upper switching threshold with the command engaged.
+
+A seeded seven-parameter screen gave 69 two-switch period-one responses among 128 bounded simulations. Thirteen closed after two to four cycles. The remaining 46 did not meet the short-period criteria within the observation window. These counts describe the sampled parameter sets.
+
+With identical phase, forcing, ΔΨm = 135 mV and ΔpH = 0.6095, assigning opposite admissible commands produced a maximum sampled Δp gap of 34.0 mV at phase 0.8625 (Fig. 6b). The maximum fell to 1.29 mV during cycle 6. This control tests sensitivity to the initial command. It leaves open whether distinct histories can produce opposite commands from a common start.
 
 Central differentiation of the fixed-phase return map and independent variational propagation with saltation matrices gave multipliers of 0.561680 and 0.849609 [31]. The Jacobians differed by 1.34 × 10⁻⁹ in infinity norm. Three finite-difference scales gave consistent results. Both multipliers support local stability while the transverse two-event sequence persists. The imposed clock is excluded from this map. Other event sequences and attractors remain possible.
 
-A directional scan of widths from 5 to 130 mV at midpoint 172.5 mV yielded two distinct two-switch period-one solutions (30 and 35 mV) among 17 records including a duplicate at 35 mV. One record gave a multi-switch fixed point and three remained continuously engaged. Ten failed the period-one criterion. Changes in event sequence depended on scan direction and initial command. These sampled transitions do not locate bifurcation boundaries.
+### Synthetic data constrain the relay under specified observations
 
-### Perturbations separated period-1 compensation, period-2 subharmonic locking, and loss of upper-threshold reachability
-
-Perturbation scenarios were integrated over 32 cycles and summarized by trapezoidal quadrature over the full detected periodic orbit (Fig. 4e). Moderate increases in proton return preserved closed period-1 (k=1) two-switch orbits while raising relay-on occupancy. Increasing proton leak by 80% raised the q=1 duty cycle from 0.349 to 0.462 (2 switches/cycle) at a mean Δp of 172.32 mV. Increasing ATP-linked proton return by 30% raised duty to 0.453 (2 switches/cycle) at a mean Δp of 172.24 mV. Both period-1 orbits satisfied cycle-averaged flux balance to within 1×10⁻⁵.
-
-Reducing the normalized ETC-source scale to 60% broke 1:1 locking and produced a closed period-2 (1:2 subharmonic) orbit spanning two full cell cycles (k=2; Fig. 4e,f). One charge–discharge loop executed two switches per two-cycle period (1.0 switch/cycle), alternating an unswitched charging cycle at q=1 with a two-switch discharging cycle. Integrated over the full two-cycle period, relay-on duty nearly doubled from 34.9% to 68.0% (0.680), mean Δp was 176.28 mV, and mean jpump (0.1345) matched mean jreturn (0.1344) with a flux-balance residual below 1×10⁻⁴. Period-2 subharmonic locking thus extended duty-cycle compensation when a single cell cycle could no longer recharge Δp to poff.
-
-At 30% of the nominal ETC-source scale, the orbit returned to period-1 (k=1) with zero switches: the relay remained continuously engaged (q=1, duty 1.0), Δp contracted to 158.66–163.41 mV (mean 161.87 mV), and the upper-threshold reachability margin fell to −26.59 mV relative to the 190 mV deactivation boundary. Loss of switching therefore reports insufficient normalized source drive to reach poff; biological interpretation requires concurrent corrected oxygen consumption rate (OCR), viability, and cell-state measurements.
-
-### A 7D Latin-hypercube screen separated numerical boundedness from 1:1 periodic locking
-
-We evaluated 128 parameter sets drawn from a seeded 7D Latin-hypercube design (scipy.stats.qmc.LatinHypercube) varying the five kinetic parameters by ±20%, threshold width by ±20%, and common threshold offset by ±5 mV over 20 prescribed cycles. All 128/128 draws (100.0%) remained within the prespecified numerical bounds (ΔΨm 80–200 mV, ΔpH 0.1–1.2, Δp 120–230 mV, ≤6 switches/cycle).
-
-Only 69 of 128 draws (53.9%) retained period-one locking with two switches. Thirteen closed after two to four cycles and 46 remained unlocked or appeared aperiodic. These frequencies describe the numerical screen.
-
-### Conditional coefficient identifiability and noisy synthetic recovery exposed the inference boundary
-
-Across four synthetic protocols, all seven sensitivity directions were numerically independent, but condition numbers ranged from 626 to 2,956. Given q(t), inputs, scale and fixed structural constants, the electrical and chemical regressions each had rank four (condition numbers 20.57 and 64.43). They recovered τΨ, τH, gL, gATP and kc to numerical precision. The directed crossings identified both thresholds.
-
-With independent noise of 2 mV in ΔΨm and 0.02 in ΔpH, all ten fits reached the noise floor (median weighted mean squared residual 0.891, range 0.826–1.097). Median absolute relative errors were 3.59% and 5.92% for the storage times, 11.48% and 3.98% for leak and ATP conductances, 14.60% for source gain and 0.30% and 0.27% for the two thresholds (Fig. 5e). The correlation between conductances limits inference [32,33]. Conditional recovery does not establish structural identifiability from partial observations.
-
-### Held-out perturbations distinguished three fitted controllers in synthetic examples
+With independent noise of 2 mV in ΔΨm and 0.02 in ΔpH, all ten fits reached the noise floor (median weighted mean squared residual 0.891, range 0.826–1.097). Median absolute relative errors were 3.59% and 5.92% for the storage times, 11.48% and 3.98% for leak and ATP conductances, 14.60% for source gain and 0.30% and 0.27% for the two thresholds (Fig. 6e). The correlation between conductances limits inference [32,33]. Conditional recovery does not establish structural identifiability from partial observations.
 
 We fitted the relay, an instantaneous sigmoid and a relaxing single-threshold controller to 128 synthetic observations using the same five adjustable plant parameters. Each fit began independently of the generating values.
 
-For relay-generated data, held-out negative log likelihoods for the relay, relaxing controller and instantaneous sigmoid were −457.54, 746.33 and 1220.86, respectively (Fig. 5c,d). The corresponding mean normalized root mean square errors were 0.0308, 0.328 and 0.394. Tighter solver tolerances preserved the ranking.
+In a separate blind comparison each generating controller ranked first on its own held-out synthetic example (Fig. 6c,d,f). This comparison uses one example per family and assumes a closed set of candidate laws.
 
-Each generating family ranked first in its own test (Fig. 5f). In four separate cases with unknown initial command, an incorrect assignment increased negative log likelihood by 2222.04. Marginalizing over both commands cost only 2.77 units. An initial observation interval identified all four commands. An instantaneous single-threshold switch produced chattering and was excluded from ranking.
+Figure 6. Transient relay history dependence, blind broad-start model discrimination, and parameter recovery. a Quasistatic Δp sweep showing distinct activation (pon=155 mV) and deactivation (poff=190 mV) thresholds. b Matched-state simulations initialized inside the hysteresis band (ΔΨm=135 mV, ΔpH=0.6095) with opposite admissible commands q(0)=0 or 1 reach a 34.0 mV maximum sampled Δp separation at cycle phase 0.8625 after one switch in each trajectory. The gap falls below 2 mV by cycle 6. c,d Blind broad-start refitted controller predictions for ΔΨm and ΔpH. Cycles 1–2 show the pre-perturbation baseline and cycles 2–5 show the held-out triangular source ramp (points carry 2 mV and 0.02 pH synthetic noise). e Ten-replicate blind parameter recovery achieving 10/10 Gaussian noise-floor convergence (wMSR 0.826–1.097) and per-parameter absolute relative errors. f Symmetric 3×3 blind cross-recovery confusion matrix (held-out ΔNLL relative to row winner. One synthetic example per generating family, three diagonal wins).
 
-Figure 5. Transient relay history dependence, blind broad-start model discrimination, and parameter recovery. a Quasistatic Δp sweep showing distinct activation (pon=155 mV) and deactivation (poff=190 mV) thresholds. b Matched-state simulations initialized inside the hysteresis band (ΔΨm=135 mV, ΔpH=0.6095) with opposite admissible commands q(0)=0 or 1 reach a 34.0 mV maximum sampled Δp separation at cycle phase 0.8625 after one switch in each trajectory. The gap falls below 2 mV by cycle 6. c,d Blind broad-start refitted controller predictions for ΔΨm and ΔpH; cycles 1–2 show the pre-perturbation baseline and cycles 2–5 show the held-out triangular source ramp (points carry 2 mV and 0.02 pH synthetic noise). e Ten-replicate blind parameter recovery achieving 10/10 Gaussian noise-floor convergence (wMSR 0.826–1.097) and per-parameter absolute relative errors. f Symmetric 3×3 blind cross-recovery confusion matrix (held-out ΔNLL relative to row winner; one synthetic example per generating family, three diagonal wins).
+### Reversible controllers reproduced both short-pulse signatures
 
-### Reversible controllers reproduced both pulse signatures
-
-We initialized all arms at the electrochemical coordinates of Fig. 5b with q = 1. Reversing two input blocks preserved integrated loads and pump multipliers. At phase 0.75 the relay trajectories reached ΔΨm = 137.988 mV and ΔpH = 0.615369 with opposite commands. At phase 0.80 their Δp values differed by 6.17 mV. We selected the inputs for the relay match. Relaxation and smooth bistability already differed between arms by −20.86 and −19.84 mV at phase 0.75 (Supplementary Fig. S1).
+We initialized all arms at the electrochemical coordinates of Fig. 6b with q = 1. Reversing two input blocks preserved integrated loads and pump multipliers. At phase 0.75 the relay trajectories reached ΔΨm = 137.988 mV and ΔpH = 0.615369 with opposite commands. At phase 0.80 their Δp values differed by 6.17 mV. We selected the inputs for the relay match. Relaxation and smooth bistability already differed between arms by −20.86 and −19.84 mV at phase 0.75 (Supplementary Fig. S1).
 
 An ideal clamp then imposed matched coordinates at release for every controller. We measured the low-minus-high Δp recovery gap after one pulse (G₁) or six pulses of equal cumulative duration (G₆). The relay yielded 7.136 mV for both. Smooth bistability yielded 7.119 and 0.00048 mV. After high exposure, q was 0.301 or 0.720 at the last pulse end and 0.001 or 0.999 at release. Matching the static folds to the relay thresholds preserved the contrast. Simple relaxation gave 0.335 and 0.260 mV (Supplementary Fig. S2).
 
@@ -132,17 +132,15 @@ With each exposure pattern fixed, extending the common hold from 0.4 to 100 cycl
 
 We next swept Δp up and down. Increasing each ramp from 1 to 10,000 cycles reduced the area between the command branches from 48.48 to 0.13 mV for filtered relaxation. Its limiting area is zero. The relay area remained 35 mV. The bistable area approached a calculated limit of 20.40 mV, or 34.84 mV with matched folds. Thus a large loop during a rapid sweep can arise from reversible kinetics.
 
-### Structural choices materially affected the predicted trajectories
+The relay response also depended on how the pump was represented. Period-one switching persisted at residual source fractions of 0, 0.025 and 0.05 and failed at 0.075 and 0.10. Nonlinear leak [34] and saturating ATP return had smaller effects near the nominal orbit. As a separate positive control, we imposed a slow variable with two basins (Supplementary Fig. S6). Its recovery depended on the duration of a second exposure by construction.
 
-Electrical allocation and reversal potential produced the largest changes across baseline and held-out ramps (maximum normalized error 0.8590). Two-switch period-one locking persisted at b0 = 0, 0.025 and 0.05 and failed at 0.075 and 0.10. At b0 = 0.50, switching ceased at baseline and occurred twice on the ramp. Nonlinear leak and saturating ATP return had smaller effects near the nominal orbit [34]. The fixed-command balances are piecewise affine and invariant to rescaling V0.
+### Periodic load can bring different histories onto the same response
 
-### An imposed slow-state extension generated protocol-dependent persistence and reversal
+We applied the same repeating load schedule to both histories in the two-coordinate model, with the drive held constant (Supplementary Fig. S7). At β = 1.35 the histories approached two locally attracting periodic responses, separated by 15.87 mV at the end of cycle 160. Halving the load in early M in every cycle brought both trajectories to 182.50 mV at the same phase. The gap was still 13.51 mV after ten cycles but fell below 0.001 mV by cycle 80. Restoring nominal load alone left both trajectories on the upper response. Reapplying the two pulse orders from a common state recovered the original separation. The two histories had converged without a permanent loss of the capacity to distinguish new exposures.
 
-To separate transient relay history dependence from slower persistence, we coupled the fast plant one way to a single latent state z∈[0,1] integrated with event-resolved DOP853 (maximum guard residual 1.11×10⁻¹⁶ V; Fig. 6a–d). Increasing z attenuated cell-cycle phase modulation via μ=1−z and blended the discrete relay into a continuous midpoint-balancing engagement qeff=(1−z)q+z qsteady. A restriction pulse pushed z above the imposed separatrix θ=0.5 and collapsed cycle-resolved Δp oscillations; after withdrawal, a short recovery pulse remained above z=0.5 whereas a longer pulse crossed below z=0.5 and restored two-switch cycling. Across 806 recovery protocols, 194 returned below z=0.5 after eight unforced cycles. Because bistability and one-way coupling are imposed by construction, this extension is a prospective protocol map rather than evidence for a biological slow state.
+At β = 0.90 and 1.05 the two histories converged under either schedule. These trajectory tests establish accessibility from the chosen histories. The constant-input convergence proof does not extend directly to arbitrary periodic forcing.
 
-Figure 6. Event-resolved prospective slow-state extension generating protocol-dependent persistence and reversal. a Restriction and recovery inputs ures(t) and urec(t) in normalized coordinates. b Latent slow state z and its imposed zero-input basin boundary z=0.5. c Derived Δp relative to fast-relay thresholds pon and poff integrated with event-resolved DOP853 (maximum guard residual 1.11×10⁻¹⁶ V). d Per-cycle spans of ΔΨm, ΔpH, and Δp normalized to pre-pulse baseline. Short and long recovery pulses end in opposite basins by construction; this panel is a prospective protocol map rather than evidence for a biological slow state.
-
-### The predicted direction of mitotic polarization depended on cycle and threshold width
+### Mitotic polarization depended on threshold width in the relay benchmark
 
 We halved the imposed ATP demand during early M and restored it for late M (Fig. 7a). At a threshold width of 35 mV, the ratio of mean ATP-linked proton return in early M to that in late S/G2 fell from 1.092 under nominal demand to 0.550 under reduced demand (Fig. 7b).
 
@@ -154,55 +152,118 @@ We repeated the reduced-demand schedule for 40 cycles without resetting the stat
 
 Figure 7. Sensitivity to a transient reduction in mitotic demand. a Demand remained at 0.82 throughout M in the nominal simulation. In the alternative schedule it fell to 0.41 in early M and returned to 0.82 in late M. b,c First-cycle ratio of mean ATP-linked proton return (b) and difference in mean ΔΨm (c) comparing early M with late S/G2. d Maximum sampled absolute Δp difference over one cycle between trajectories starting at the same ΔΨm and ΔpH with opposite pump commands. Symbols denote deterministic simulations. Supplementary Fig. S5 shows repeated cycles.
 
+The periodic tests assess responses to repeated forcing. The distinction in Table 1 concerns recovery at constant drive.
+
 ## Discussion
 
-Reversing two perturbations produced a 6.17 mV recovery difference from a common start. The 34.0 mV maximum in Fig. 5b required opposite initial commands within a prescribed 35 mV band. Neither value measures the distance between mitochondrial subclasses. A single modeled unit can visit both command states. Even a controller with only one equilibrium at fixed Δp can preserve a detectable difference throughout a short observation.
+The clearest evidence for hidden hysteresis came from repeating recovery from the same pair of states. At intermediate load, two nearby recovery conditions gave different answers about the persistence of past exposure. At high load, only the equilibrium analysis established that no constant input could reveal two stable responses. In an experiment, a negative result can exclude hysteresis only over the conditions and resolution tested.
 
-Desmaison and Bertolin [20] emphasize reproducible identification, a coherent set of traits, temporal persistence and functional specialization. A snapshot could group mitochondria by position along a common energetic trajectory. Our equations assign no morphology to q and predict no distribution of organelles. In contrast, Ryu et al. [29] distinguished mitochondria enriched in ATP synthase from those containing pyrroline-5-carboxylate synthase (P5CS) filaments. Such markers could test whether recovery tracks specialization or recent exposure.
+This distinction matters for mitochondrial subclasses. Desmaison and Bertolin [20] emphasize reproducible traits, persistence and specialization. Ryu et al. [29] distinguished mitochondria enriched in ATP synthase from those containing pyrroline-5-carboxylate synthase filaments. Testing recovery within each group could separate effects of specialization from those of recent exposure.
 
-Kang et al. [35] observed mitochondrial hyperpolarization in early mitosis in mouse L1210 cells while their circuit model inferred a fall in ATP synthesis to about half the G2 rate. Our simulation imposed a reduction in ATP demand. The resulting decrease in ATP-linked proton return therefore provides little independent evidence about synthesis. The direction of polarization offers a more discriminating comparison. At 35 mV, ΔΨm fell under both schedules in the first cycle. At 25 mV it rose under both, but the increase recurred in only half of cycles 21–40 under reduced demand. Agreement in a single cycle cannot identify the threshold width.
+Kang et al. [35] observed early mitotic hyperpolarization in mouse L1210 cells and inferred ATP synthesis near half the G2 rate. We imposed reduced demand, so lower ATP-linked return offers little independent evidence for reduced synthesis. At 35 mV, ΔΨm fell under both schedules in the first cycle. At 25 mV it rose under both, but the rise recurred in only half of cycles 21–40 under reduced demand.
 
-An alternative explanation is a shift in proton leakage or substrate supply during mitosis. Kang et al. [35] found higher oligomycin-resistant respiration in arrested mitotic cells, but this measurement alone cannot identify the responsible flux. Separating ΔΨm and ΔpH is critical because their contributions to Δp can vary [3,4]. Panov and Orynbayeva found 20–30 mV higher ΔΨ in isolated prostate cancer mitochondria than in PrEC controls, a difference absent at high confluence [36]. That cross-sectional electrical contrast cannot validate a within-cell Δp gap or distinguish switching from delayed relaxation.
+Kang et al. [35] also reported higher oligomycin-resistant respiration in arrested mitotic cells. A change in leak or substrate supply could affect the apparent load. The partition between ΔΨm and ΔpH may also change [3,4]. In isolated prostate cell mitochondria, a reported electrical contrast of 20–30 mV depended on confluence [36]. Differences between preparations do not establish a history effect within one preparation.
 
-The model constrains ΔΨm/Δp to 0.767–0.793 on the nominal orbit. Its effective time constants describe changes over a cycle, and its linear leak law approximates nonlinear conductance [34]. It averages over crista-specific potentials [27,28] and ATP-demand-dependent subpopulations [29]. Caron et al. linked SLC25A13 depletion to lower mitochondrial ATP production and altered ATP microdomains in an AURKA–PHB2 interaction network [37]. Maity et al. found that PHB1 overexpression suppressed respiration in wild-type hepatocytes but had little additional effect without MRS2 [38]. Thus a bulk respiratory change may reflect local ATP organization or magnesium transport. Resolving such mechanisms requires additional states [30].
+On the nominal relay orbit ΔΨm accounted for 76.7–79.3% of Δp. This narrow range follows partly from the fixed allocation and from the leak approximation [34]. Subcellular heterogeneity provides another source of variation [27–29]. Caron et al. linked SLC25A13 depletion to changes in mitochondrial ATP production and local ATP organization [37]. Maity et al. found that the respiratory effect of prohibitin 1 depended on the presence of MRS2 [38]. The two-coordinate model averages over these processes.
 
-Local stability of the nominal orbit [31] coexisted with loss of period-one locking at b0=0.075. Only 69 of 128 parameter draws retained the two-switch pattern. At 60% of nominal source capacity the model alternated between cycles (Fig. 4f). A single-cycle measurement could therefore obscure persistent differences in pump engagement.
+Organelle fate provides a separate readout. Prohibitin 1 supports Nix-dependent mitophagy in intestinal epithelium [39], and perturbing the AURKA–PHB2 interaction affects mitophagy in breast cancer cells [40]. Measuring clearance and energetic recovery in the same lineage could establish whether history contributes information beyond the initial depth of depolarization [19].
 
-Failure to reach the upper threshold indicates incomplete energetic recovery in the model. Fission and mitophagy require separate observations [17,18]. In intestinal epithelium, PHB1 supports Nix-dependent mitophagy independently of Parkin [39]. In breast cancer cells, modulation of the AURKA–PHB2 interaction inhibited mitophagy [40]. Comparing recovery with clearance in the same lineage would test whether energetic history predicts organelle fate beyond the depth of depolarization [19].
-
-Each fitted family in Fig. 5 ranked first on its own synthetic example. The additional pulse tests used fixed parameters. Their performance after joint refitting remains open. Conductance correlations limit inference [32,33]. Hyperosmotic stress [41] and metabolic treatments [42,43] can affect several fluxes. A carbon metabolism model [44] could separate changes in substrate supply from proton return.
+Each fitted family in Fig. 6 ranked first on its own synthetic example. The additional pulse tests used fixed parameters. Their performance after joint refitting remains open. Conductance correlations limit inference [32,33]. Hyperosmotic stress [41] and metabolic treatments [42,43] can affect several fluxes. A carbon metabolism model [44] could separate changes in substrate supply from proton return.
 
 An explicit observation contract is essential for experimental testing. Quantitative ΔΨm requires calibrated potentiometric-probe modeling correcting for plasma-membrane potential, mitochondrial mass, redistribution, binding, and quenching [2,24,45]. ΔpH requires contemporaneously calibrated matrix and intermembrane-space reporters because cytosolic pH is not automatically an intermembrane-space substitute [4,25,26]. Corrected OCR [46] constrains the ETC-source flux only through an experiment-specific H+/O2 stoichiometry and cannot be equated directly with q or ATP synthesis [2,47,48].
 
 Placental tomography resolved distinct crista architectures across differentiation [49]. DeepCristae [50] and spatially resolved AURKA biosensors [51] could help relate structural and functional traits to recovery.
 
-The slow state z in Fig. 6 has an imposed separatrix. It represents neither a molecular identity nor a subclass frequency. In the pulse tests, smooth feedback acts directly on q. Under free release the relay can switch again. Persistent command differences under a clamp do not imply two stable free-running voltages.
-
-A longitudinal test would assign cell-cycle phase independently [52] and track individual organelles through challenges in counterbalanced order [17,18]. Fusion and fission would terminate a track unless lineage could be resolved. Within each track, test whether reversing the order changes recovery while markers remain stable. Across tracks, ask whether markers predict local ATP supply after accounting for phase and exposure, with organelles nested within cells and experiments. A reproducible functional difference after recovery would support specialization [20]. Reversible switching could still occur within each subclass.
+Assign phase independently [52] and counterbalance exposures within organelle lineages [17,18]. Censor unresolved fusion or fission events. Test whether markers predict recovery after accounting for phase, exposure and clustering within cells. Specialization [20] could coexist with switching within each subclass.
 
 Tkatch et al. [53] found no significant difference in depolarization between one 10 s light pulse and successive 1, 3 and 6 s pulses in HeLa cells. Their endpoint differs from recovery after matching both coordinates. Conversely, Bowling et al. [19] reported aggregated or cleared mitochondria in 80% versus 36% of cells with 30 versus 120 min intervals between CCCP pulses. Cumulative exposure also differed. Timing effects can thus arise downstream of voltage. Measuring the delivered Δp waveform and separating early recovery from clearance are essential.
 
-A finite switching time can favor uninterrupted stimulation [54]. Selivanov et al. [55] combined respiratory-chain modeling with measurements of reactive oxygen species and membrane potential in isolated mitochondria. In mitochondria isolated from rat hepatocytes, Wacquier et al. [22] followed pore opening during calcium loading and closure during calcium chelation. Their observations support hysteresis of the permeability transition pore. Our relay assigns two thresholds to proton pumping as a function of Δp. The pore experiments cannot establish either threshold.
+A finite switching time can favor uninterrupted stimulation [54]. In rat brain mitochondria supplied with 5 mM succinate, a 1 mM ADP pulse left oxidant production lower after membrane potential recovered [55]. Electrical recovery can therefore coexist with a history effect in another readout. Wacquier et al. [22] observed depolarization after cumulative addition of 32.5 µM calcium and recovery after 40 µM EGTA. These additions probe pore opening and closure. They cannot be converted into thresholds for Δp.
 
-A delay between electrical and chemical recovery can also mimic hysteresis. In HeLa cells, Santo-Domingo et al. [56] observed depolarization during all 64 matrix pH flashes examined. In some events, ΔΨm recovered later than matrix pH. Such a delay could produce a loop when one signal is plotted against the other, even if both return to a single steady state. In our simulations, the loop for filtered relaxation shrank as the sweep slowed, whereas the relay and continuous bistable model retained separate branches (Supplementary Fig. S4). Testing this distinction during mitosis requires measuring the pH gradient across the inner membrane as well as ΔΨm.
+In HeLa cells, electrical recovery sometimes lagged behind matrix pH flashes [56]. During succinate oxidation the electrical contribution rose from 141 to 181 mV with nigericin [57]. These observations motivate resolving both components.
 
-The most informative experiment would first bound relaxation using independent subthreshold perturbations. Vary the common hold separately from the pulse duration and measure both coordinates at release. A gap that decays within the calibrated envelope is compatible with relaxation. Persistent branch separation as sweeps slow would strengthen the case for hysteresis. A finite experiment cannot exclude arbitrarily slow return, and the latent command would require an independently validated readout.
+Respiratory endpoints [58] constrain flux levels. Feedback estimation requires a slope at fixed drive.
+
+### What can a history-independent response establish?
+
+Tottori and Kobayashi [59,60] describe transitions between memoryless and memory-based strategies under resource constraints. In our model, an apparently memoryless response can arise because the protocol reaches only one branch. A stronger claim of history independence requires convergence from all starting states at every constant input. Neither result assigns a strategy to a cell type.
+
+### Experimental evidence for changes in history dependence
+
+In yeast, HAP4 overexpression increased respiration, approximately halved growth lag and weakened its dependence on prior glucose exposure. Respiratory impairment strengthened that dependence [61].
+
+Switching between recovery and arrest in yeast lineages [62] can attenuate population differences (Supplementary Note S1). Nanda and Murray [63] found that recovery after 18 h at a common chloramphenicol concentration depended on prior inhibition of mitochondrial translation. Their proposed feedback involves mitochondrial protein import.
+
+In HeLa cells, histamine priming of mitochondrial ATP production persisted for 30 min, declined after an hour and was abolished by oligomycin pretreatment [64]. One delayed difference cannot establish bistability.
+
+### Can one feedback law explain respiration and recovery?
+
+In oligomycin-treated macrophages [65], oxygen consumption rose from approximately 24 to 37 µM/min as inferred Δp fell from 177.5 to 168.7 mV. At constant drive and proton yield, this direction requires β below about 0.79 at the original centre. Using voltage alone gives 8.05. Shifting the centre down 5 mV raises the two-point limit to 1.13, yet β = 1.05 then predicts two of eight adjacent changes in the wrong direction. Turnover contributed to the pH estimate. Phosphate addition [66] and respiratory inhibition [67] can also change supply.
+
+Slow recovery and persistent hysteresis both reproduced one yeast contrast near 0.5 mM [63] (Supplementary Figs. S8–S9). At β = 1.35, choosing a feedback centre of 168.7 mV to align the bistable range with that dose gave a persistent gap of 31.61 percentage points against 30.87 reconstructed. This choice missed three respiratory changes. Centres that matched all eight directions placed both folds outside the tested drive range. The comparison assumes a common gain across species and an unverified conversion of dose to drive.
+
+A practical test would repeat the same prior exposures across a range of recovery conditions, measure both gradients and lengthen each hold. If a separation reappears, slower sweeps can test whether the loop persists. If it remains absent, the accessible range and resolution of the recovery input set the limits of the inference.
 
 ## Methods
 
-### Scope and observation contract
+### State variables and scope
 
-The fast model is a deterministic hybrid system with two continuous states, positive inner-membrane potential magnitude ΔΨm and matrix-minus-intermembrane-space pH difference ΔpH, and one binary command q. Table 1 summarizes the experimental status, nominal values, and operational definitions of all model states, derived quantities, inputs, and parameters. Time is normalized to a prescribed cell-cycle scenario; response constants therefore describe phase-envelope dynamics rather than millisecond membrane charging, and flux terms are dimensionless drive equivalents rather than calibrated molar currents. Geometry, cristae architecture, adenine nucleotides, oxygen, redox state, calcium, reactive oxygen species, and differentiation lie outside the state vector. No parameter was fitted to biological data.
+The primary model uses two states. We express membrane potential as a positive magnitude and define ΔpH as matrix pH minus intermembrane-space pH. Time is measured in normalized cycle units. No model coefficient was fitted to a biological time course. Table 2 identifies the shared observables and the parameters of the relay benchmark. Only the comparisons in Figs. 3–7 and Supplementary Information introduce additional state variables.
 
-Table 1. Experimental status and operationalization of the principal model quantities.
+Table 2. Observables and nominal values for the cell-cycle relay benchmark.
+
+| Quantity | Status and nominal value | Operational meaning |
+| --- | --- | --- |
+| ΔΨm, ΔpH | Model states; initialized at 135 mV and 0.6095 pH units | Calibrate a potentiometric probe and temporally aligned matrix and intermembrane-space pH reporters; control for probe redistribution, quenching, mitochondrial mass, and plasma-membrane potential |
+| Δp, h | Derived; Δp=ΔΨm+ZTΔpH, h=Δp/ΔΨm | Compute from paired states; h is a descriptive PMF-to-voltage ratio, not power, flux, or respiratory capacity |
+| q | Latent relay command, 0 or 1 | Infer from joint trajectories and threshold events; oxygen consumption can constrain the source term but does not directly measure q |
+| sc, Dc | Prescribed dimensionless inputs | Phase-conditioned ETC-source gain and ATP-linked proton return; replace with independently measured covariates in experimental applications |
+| τΨ, τH | Adjustable; 2.00 and 5.40 cycles | Coarse-grained electrical and chemical response scales |
+| gL, gATP, kc | Adjustable; 0.22, 0.82, 0.50 | Leak return, ATP-linked return, and source-gain coefficients |
+| pon, poff | Adjustable; 155 and 190 mV | Direction-specific activation and deactivation thresholds |
+| b0, fΨ, Δprev, V0 | Fixed; 0.05, 0.78, 240 mV, 1 V | Residual source fraction, source allocation, back-pressure scale, and voltage normalization; structural conventions rather than fitted biological constants |
 
 At T=310 K, the Nernst voltage per pH unit and the reported outputs were
 
 _Equation in the reading PDF._
 
-The states are not raw fluorescence signals. Quantitative use requires in situ probe calibration, explicit background and mass corrections, and paired compartment-specific pH measurements; cytosolic pH is an acceptable proxy for intermembrane-space pH only after protocol-specific validation. Δp is derived from the two calibrated channels and is not a third independent measurement.
+The states are not raw fluorescence signals. Quantitative use requires in situ probe calibration, explicit background and mass corrections, and paired compartment-specific pH measurements. Cytosolic pH is an acceptable proxy for intermembrane-space pH only after protocol-specific validation. Δp is derived from the two calibrated channels and is not a third independent measurement.
 
-### Fast electrochemical model and relay
+### Continuous two-coordinate model
+
+Write x = ΔΨm, y = ZΔpH and p = x + y, with Z rounded to 61.5 mV per pH unit. The source allocation f is 0.78. The time constants τₓ and τᵧ are 2 and 5.4 cycles. A linear return coefficient g = 0.22 + 0.82D combines leak and the imposed ATP-linked load D. The equations in mV are
+
+τₓ dx/dt = f J(p) − g x,          τᵧ dy/dt = (1 − f) J(p) − g y.
+
+J(p) = A(1 − p/V) + K {u + βw tanh[(p − c)/w]}.
+
+Here c = 172.5 mV, V = 240 mV, w = 8 mV and u is a drive expressed in equivalent mV. At D₀ = 0.65, g₀ = 0.753. We set A = g₀c/(1 − c/V) = 461.84 mV and K = g₀ + A/V = 2.67733. These constants remain fixed when D changes. The saturating term is a phenomenological hypothesis for reinforcement in the net balance. Its scale w and dimensionless gain β are illustrative. We do not identify a molecular origin for the feedback. We checked positive components, positive supply and p below V for simulated trajectories.
+
+### Convergence and the fold condition
+
+For constant inputs and 0 < f < 1, the equations describe gradient descent with a positive diagonal mobility. Define the potential
+
+Φ = (g/2) [x²/f + y²/(1 − f)] − ∫₀ᵖ J(s) ds.
+
+Its time derivative is −τₓ(dx/dt)²/f − τᵧ(dy/dt)²/(1 − f). The potential grows quadratically at large state magnitude. Every bounded trajectory therefore approaches the stationary set, and the isolated equilibria imply convergence to one point. This proof concerns the mathematical continuation of the law. Its physiological interpretation is restricted to the positive operating range. Sustained oscillations under constant inputs would falsify this description.
+
+Equilibria have x = fp and y = (1 − f)p. Define H = 1 + (g − g₀)/K and the centre u₀ = (g − g₀)c/K. The equilibrium curve is
+
+u − u₀ = H (p − c) − βw tanh[(p − c)/w].
+
+For β ≤ H this curve is strictly increasing, including the isolated horizontal tangent at equality. At equality and u = u₀ the leading restoring term is cubic. For β > H the folds lie at p = c ± w arcosh √(β/H). The determinant of the Hessian of Φ has the sign of g − J′(p). The positive-slope branches are minima and the negative-slope branch is a saddle. The two folds meet at β = H and u = u₀. Holding β fixed gives the critical D = D₀ + K(β − 1)/0.82. Changing the time constants or allocation changes the transients while leaving this criterion intact.
+
+### Testing accessibility independently of preparation
+
+Both arms began at (fc, (1 − f)c) and received −8 and +8 mV for five cycles each in opposite orders. For Table 1 we kept these pulses fixed, copied each release state and independently applied a common drive of 0, u₀ or u₀ ± 0.020 mV for 5,000 cycles. No hold followed another hold. We checked both final coordinates against the equilibrium roots and repeated every case with LSODA and Radau. Differences between solvers were below 10⁻⁶ mV. In a separate control (Supplementary Table S4), we translated the entire sequence including the hold by u₀ and repeated the tests with (f, τᵧ) = (0.70, 1.998) and (0.90, 10.8).
+
+At D₀ we compared holds up to 10⁵ cycles. For the initial-state tests we preserved f at each offset, varied the duration of each exposure from 0.1 to 1 or 5 cycles and held both arms for 2,000 cycles. In the 18 repeated challenges, one trajectory continued after 40 cycles at zero drive while diagnostic copies were held for 1,000 cycles. For Fig. 2d we solved for a drive of −3.02028 mV during redistribution and held the control at its initial equilibrium.
+
+We computed the absolute value of the signed loop integral |∮(p − c) du| over the third recorded triangular sweep between −8 and +8 mV. The initial hold was 1,000 cycles at −8 mV. Eight additional sweeps preceded recording for the shortest ramp. Maximum final state mismatch across recorded third sweeps was below 3 × 10⁻⁸ mV. The limiting area integrates the separation of the two attracting branches between the folds. We used LSODA with relative and absolute tolerances of 2 × 10⁻¹¹ and 2 × 10⁻¹² for holds and 2 × 10⁻¹⁰ and 2 × 10⁻¹² for sweeps. Radau independently checked holds, redistribution, load challenges and selected sweeps.
+
+For the transient load test, both arms started on the same attracting branch. We repeated the test from the other branch. Opposite pulse orders (±8 mV, five cycles each) preceded a common hold at zero drive. Both arms then received the same load pulse and returned to D₀ before a second order challenge. Holds lasted 2,000 cycles. Supplementary Table S5 gives the controls and numerical checks.
+
+### Relay benchmark under periodic forcing
 
 The modeled ETC source was opposed by ATP-linked and leak returns:
 
@@ -218,13 +279,15 @@ _Equation in the reading PDF._
 
 Thus, for pon<Δp<poff, the same continuous state admits either command according to the preceding trajectory. The nominal schedule divided a normalized cycle into G1, G1/S, S/G2, and M intervals [0,0.25), [0.25,0.40), [0.40,0.80), and [0.80,1]. Within each interval, sc and Dc were linearly interpolated between declared endpoints. These inputs are synthetic forcing scenarios, not universal measurements of cell-cycle phases.
 
-Adaptive DOP853 integration treated forcing boundaries exactly and localized relay crossings by directed terminal root finding. Default tolerances were rtol=10⁻¹⁰ and atol=10⁻¹² (maximum internal step 1/64 cycle); periodic-point refinement and Fig. 3 used rtol=10⁻¹¹, atol=10⁻¹³, maximum step 1/128 cycle, 4,000 output intervals per cycle, and state scaling (35 mV, 0.055 pH units) for the scaled fixed-point residual. Matched-state trajectories (Fig. 5b) sampled 2,000 intervals per cycle. Perturbation scenarios ran for 32 cycles at 1,200 intervals per cycle, detected closed periodic orbits across candidate periods k∈{1,2,3,4} cycles, and computed cycle averages by trapezoidal quadrature over the full detected periodic orbit with root-localized relay duty. The 128-draw boundedness and closure screen used a seeded 7D Latin-hypercube design (scipy.stats.qmc.LatinHypercube, seed 20260727) integrated for 20 cycles.
+Adaptive DOP853 integration treated forcing boundaries exactly and localized relay crossings by directed terminal root finding. Default tolerances were rtol=10⁻¹⁰ and atol=10⁻¹² (maximum internal step 1/64 cycle). Periodic-point refinement and Fig. 4 used rtol=10⁻¹¹, atol=10⁻¹³, maximum step 1/128 cycle, 4,000 output intervals per cycle, and state scaling (35 mV, 0.055 pH units) for the scaled fixed-point residual. Matched-state trajectories (Fig. 6b) sampled 2,000 intervals per cycle. Perturbation scenarios ran for 32 cycles at 1,200 intervals per cycle, detected closed periodic orbits across candidate periods k∈{1,2,3,4} cycles, and computed cycle averages by trapezoidal quadrature over the full detected periodic orbit with root-localized relay duty. The 128-draw boundedness and closure screen used a seeded 7D Latin-hypercube design (scipy.stats.qmc.LatinHypercube, seed 20260727) integrated for 20 cycles.
+
+For the separate two-coordinate periodic test, we applied only the benchmark demand sequence, keeping u = 0. The load was 0.46 in G1 and 0.72 in G1/S, then rose linearly from 0.64 to 0.74 during S/G2. We used the two M schedules defined below. The initial pair came from the opposite pulse orders at D₀. We propagated 160 cycles without resets using LSODA and DOP853 with relative and absolute tolerances of 2 × 10⁻¹⁰ and 2 × 10⁻¹¹. We estimated local stability by central differences of the one-cycle map at the final phase with steps of 0.01 and 0.001 mV.
 
 ### Sensitivity to transient mitotic demand
 
 We compared two synthetic schedules at threshold widths of 25, 35 and 45 mV centered on 172.5 mV. Both schedules followed the same source trajectory and the same demand up to M entry. Nominal demand remained at 0.82 throughout M. For the perturbation, we halved this dimensionless input to 0.41 at phase 0.80 and restored it to 0.82 at phase 0.90. The factor of two was an illustrative sensitivity test. No experimental measurements entered the simulation.
 
-For Fig. 7b,c, all six trajectories began at the phase-zero state of Fig. 3 (ΔΨm = 126.074889 mV, ΔpH = 0.599956805, q = 1). We compared early M [0.80, 0.90) with late S/G2 [0.70, 0.80) using a ratio for mean ATP-linked proton return and a difference for mean ΔΨm. For Fig. 7d we instead used the paired initial conditions of Fig. 5b. We sampled 4,000 equal intervals per cycle, using left endpoints for means and both cycle endpoints for maxima. We repeated the calculations with 8,000 intervals and reduced the maximum integration step from 1/64 to 1/128 cycle.
+For Fig. 7b,c, all six trajectories began at the phase-zero state of Fig. 4 (ΔΨm = 126.074889 mV, ΔpH = 0.599956805, q = 1). We compared early M [0.80, 0.90) with late S/G2 [0.70, 0.80) using a ratio for mean ATP-linked proton return and a difference for mean ΔΨm. For Fig. 7d we instead used the paired initial conditions of Fig. 6b. We sampled 4,000 equal intervals per cycle, using left endpoints for means and both cycle endpoints for maxima. We repeated the calculations with 8,000 intervals and reduced the maximum integration step from 1/64 to 1/128 cycle.
 
 For Supplementary Fig. S5 we propagated each reduced-demand trajectory continuously for 40 cycles. To check sensitivity to sampling, we recomputed the same contrast using every fourth point. We summarized the last 20 cycles as serial outputs without assuming independence or convergence to an asymptotic orbit.
 
@@ -244,7 +307,7 @@ using identical plant equations, solver tolerances, and Gaussian noise across fa
 
 ### Common-start histories and pulse fragmentation
 
-We compared the relay with two continuous controllers using the same balances. With p = Δp in mV, τ dq/dt = σ((172.5 + F(q − 0.5) − p)/k) − q, where σ denotes the logistic function. Relaxation used (F, k, τ) = (0 mV, 6 mV, 0.4 cycle) and smooth bistability used (42 mV, 3 mV, 0.05 cycle). Solving q(1 − q) = k/F at the static folds and setting F = 58.497197 mV aligned them with 155 and 190 mV. These fixed-parameter simulations are separate from the fitted comparisons in Fig. 5.
+We compared the relay with two continuous controllers using the same balances. With p = Δp in mV, τ dq/dt = σ((172.5 + F(q − 0.5) − p)/k) − q, where σ denotes the logistic function. Relaxation used (F, k, τ) = (0 mV, 6 mV, 0.4 cycle) and smooth bistability used (42 mV, 3 mV, 0.05 cycle). Solving q(1 − q) = k/F at the static folds and setting F = 58.497197 mV aligned them with 155 and 190 mV. These fixed-parameter simulations are separate from the fitted comparisons in Fig. 6.
 
 All primary arms began with ΔΨm = 135 mV, ΔpH = 37.5 mV/ZT (approximately 0.60954 pH units) and q = 1. We reversed two blocks of prescribed ATP load and pump multiplier, (0.180386, 1.867863) and (1.801861, 0.104256), over phases 0.05–0.30 and 0.30–0.55. The nominal programme then resumed without resets. Full-precision inputs selected for a relay match at phase 0.75 are provided in Supplementary Code and Data.
 
@@ -258,25 +321,21 @@ With a = (Δp − 172.5 mV)/(32.5 mV), the direct control used u = a. The filter
 
 We varied the final midpoint hold alone from 0.04 to 100 cycles. Separate triangular clamps started at q = 1, held Δp at 140 mV for one cycle, then swept linearly to 205 mV and back. Each leg took 1 to 10,000 cycles. We integrated the ascending minus descending command over Δp. This area has units of mV because q is dimensionless. Supplementary Information derives its quasistatic limit and reports numerical checks.
 
-### Prospective slow-state extension
+### Exploratory comparisons with respiratory and recovery data
 
-A one-state, one-way extension tested whether an imposed slow coordinate could generate post-perturbation persistence. A latent state z∈[0,1] evolved with commitment time τz=2.5 cycles, separatrix θ=0.5, and quasistatic saddle-node threshold ucrit=0.25 under
-
-_Equation in the reading PDF._
-
-with positive invariance on [0,1] for all ures(t)≥0 and urec(t)≥0 without artificial clamping and with no feedback from the fast plant onto z. Increasing z attenuated cell-cycle phase modulation via μ=1−z, interpolating sc and Dc toward their cycle means (0.562 and 0.663), and blended the discrete relay into a derived midpoint-balancing continuous engagement qeff=(1−z)q+z qsteady (without attenuating maximal ETC source capacity). Both coupled trajectories and the 806-point recovery amplitude–duration scan were integrated using adaptive event-resolved DOP853 (rtol=10⁻¹⁰, atol=10⁻¹², maximum guard residual 1.11×10⁻¹⁶ V). Because bistability, coupling direction, and threshold are imposed assumptions, this extension provides a falsifiable protocol map rather than evidence for a biological slow state.
+We compared the sign of a finite difference in J with the direction of mitochondrial oxygen consumption during uncoupling [65]. We fixed the source parameters except for β and profiled a common drive and positive conversion factor at each gain. Supplementary Note S2 describes the use of published means and sensitivity to the chosen interval. For yeast [63], we fitted static dose and observation functions to a separate titration, then compared two histories at six common doses (Supplementary Note S3). No history contrast entered the fit. We inspected the contrasts before selecting illustrative simulations. All times in these simulations remain in normalized cycles. For the centre test, we replaced c only inside the hyperbolic tangent by h. We kept A, K, load, width, initial conditions and the observation midpoint fixed. We compared all adjacent respiratory means and used both dose mappings from the β = 0.75, U = 8 mV analysis without refitting. Supplementary Note S4 gives the exclusion intervals, stability checks and slow sweeps.
 
 ### Software and reproducibility
 
-Simulations, analyses, figures, and manuscript packaging used Python 3.14.10 (https://www.python.org), NumPy 2.4.3 (https://numpy.org), SciPy 1.17.1 (https://scipy.org), Matplotlib 3.10.7 (https://matplotlib.org), Pillow 11.3.0 (https://python-pillow.org), python-docx 1.2.0 (https://python-docx.readthedocs.io), and pytest 9.0.2 (https://docs.pytest.org). The Supplementary Code and Data archive contains random seeds, software versions, numerical tables, figure generators and tests. OpenAI Codex assisted literature searches, implementation, numerical checks and manuscript drafting. Carbon assisted the computational review of continuous feedback. The pulse and mitotic demand simulations used Python 3.14.11. We generated the supplementary figures from simulation outputs.
+Simulations, analyses, figures, and manuscript packaging used Python 3.14.10 (https://www.python.org), NumPy 2.4.3 (https://numpy.org), SciPy 1.17.1 (https://scipy.org), Matplotlib 3.10.7 (https://matplotlib.org), Pillow 11.3.0 (https://python-pillow.org), python-docx 1.2.0 (https://python-docx.readthedocs.io), and pytest 9.0.2 (https://docs.pytest.org). The Supplementary Code and Data archive contains random seeds, software versions, numerical tables, figure generators and tests. OpenAI Codex assisted literature searches, implementation, numerical checks and manuscript drafting. Carbon assisted the computational review of continuous feedback. The pulse and mitotic demand simulations used Python 3.14.11. Supplementary Fig. S8 displays model curves only. The two-coordinate simulations used Python 3.14.11. OpenAI Codex also assisted with the mathematical analysis and revision of the text.
 
 ## Data Availability
 
-All numerical results in this study were generated by simulation. The Supplementary Code and Data archive contains the input schedules, trajectories, derived contrasts and source data for the figures. No new biological samples were collected.
+The Supplementary Code and Data archive includes model outputs, summary values read from published plots [65] and derived yeast summaries [62,63]. The yeast data and notebooks are available at https://doi.org/10.5281/zenodo.22019404. Supplementary Notes S2–S4 document the reconstruction and its limitations. The recovery-only comparison is provided in revision_srep/access/recovery.csv.
 
 ## Code Availability
 
-The Supplementary Code and Data archive includes the model, input schedules, simulations, numerical checks and figure data. The repository at https://github.com/Jorgelindo238/mitohysteresis contains the original model and the code for this revision.
+The Supplementary Code and Data archive includes the two-coordinate model, verification scripts, figure code and comparison protocols. The earlier relay model is also available at https://github.com/Jorgelindo238/mitohysteresis.
 
 ## References
 
@@ -392,9 +451,31 @@ The Supplementary Code and Data archive includes the model, input schedules, sim
 
 56.  Santo-Domingo, J., Giacomello, M., Poburko, D., Scorrano, L. & Demaurex, N. OPA1 promotes pH flashes that spread between contiguous mitochondria without matrix protein exchange. EMBO J. 32, 1927–1940 (2013). https://doi.org/10.1038/emboj.2013.124
 
+57.  Lambert, A. J. & Brand, M. D. Superoxide production by NADH:ubiquinone oxidoreductase (complex I) depends on the pH gradient across the mitochondrial inner membrane. Biochem. J. 382, 511–517 (2004). https://doi.org/10.1042/BJ20040485
+
+58.  Nelson, M. A. M. et al. Intrinsic OXPHOS limitations underlie cellular bioenergetics in leukemia. eLife 10, e63104 (2021). https://doi.org/10.7554/eLife.63104
+
+59.  Tottori, T. & Kobayashi, T. J. Resource limitations induce phase transitions in biological information processing. Phys. Rev. Res. 7, L042012 (2025). https://doi.org/10.1103/nz4j-tyv1
+
+60.  Tottori, T. & Kobayashi, T. J. Theory for optimal estimation and control under resource limitations and its applications to biological information processing and decision-making. Phys. Rev. Res. 7, 043048 (2025). https://doi.org/10.1103/gvl6-cvby
+
+61.  Cerulus, B. et al. Transition between fermentation and respiration determines history-dependent behavior in fluctuating carbon sources. eLife 7, e39234 (2018). https://doi.org/10.7554/eLife.39234
+
+62.  Bagamery, L. E., Justman, Q. A., Garner, E. C. & Murray, A. W. A putative bet-hedging strategy buffers budding yeast against environmental instability. Curr. Biol. 30, 4563–4578.e4 (2020). https://doi.org/10.1016/j.cub.2020.08.092
+
+63.  Nanda, P. & Murray, A. W. Translational antagonism enables bet-hedging in yeast via mitochondrial bistability. bioRxiv, Preprint, version 2 (2026). https://doi.org/10.64898/2026.03.30.715437
+
+64.  Jouaville, L. S., Pinton, P., Bastianutto, C., Rutter, G. A. & Rizzuto, R. Regulation of mitochondrial ATP synthesis by calcium: evidence for a long-term metabolic priming. Proc. Natl Acad. Sci. USA 96, 13807–13812 (1999). https://doi.org/10.1073/pnas.96.24.13807
+
+65.  Kim, N., Ripple, M. O. & Springett, R. Measurement of the mitochondrial membrane potential and pH gradient from the redox poise of the hemes of the bc1 complex. Biophys. J. 102, 1194–1203 (2012). https://doi.org/10.1016/j.bpj.2012.02.003
+
+66.  Bose, S., French, S., Evans, F. J., Joubert, F. & Balaban, R. S. Metabolic network control of oxidative phosphorylation: multiple roles of inorganic phosphate. J. Biol. Chem. 278, 39155–39165 (2003). https://doi.org/10.1074/jbc.M306409200
+
+67.  Brown, G. C. & Brand, M. D. Changes in permeability to protons and other cations at high proton motive force in rat liver mitochondria. Biochem. J. 234, 75–81 (1986). https://doi.org/10.1042/bj2340075
+
 ## Acknowledgements
 
-Figures 1 and 2 were created programmatically by the authors in Matplotlib as original vector schematics.
+The authors prepared the schematic illustrations in Figures 1 and 3 using Matplotlib.
 
 ## Funding
 
