@@ -1,5 +1,7 @@
 # Reproducing the Scientific Reports revision
 
+Start with the [drive and feedback guide](drive_form/README.md) for Figures 3–5, Supplementary Table S11 and the complete Supplementary Information. The branch calculations use the same two states as Figure 2. The separate relay benchmark adds a command. Figure S13 contains the earlier phase and perturbation comparison.
+
 For Table 1, run `python -B revision_srep/access/recovery.py` from the root. Compare [recovery.csv](access/recovery.csv) with the full-sequence control in [challenge.csv](convergence/challenge.csv). The first changes recovery alone. The second shifts both preparation and recovery. Load, drive and the duration of the hold are model quantities.
 
 See the [continuous model guide](convergence/README.md) for Figure 2 and the figure numbering, the [respiratory and yeast comparisons](flux/README.md) for Figure S8 and the [centre analysis](centre/README.md) for Figure S9. The Kim and yeast summaries are described separately from the synthetic benchmarks below. Check the archive hashes before re-running scripts that regenerate files in place.

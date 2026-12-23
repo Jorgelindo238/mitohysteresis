@@ -23,3 +23,7 @@ LICENSE text eol=lf
 
 # Preserve the exact bytes of the rendered figure recorded in the submission manifest.
 revision_srep/robustness/FigS11.svg binary
+
+# Preserve whitespace emitted by Matplotlib in generated paths and inline figures.
+revision_srep/drive_form/*.svg -diff
+revision_srep/drive_form/supplement_final.html -diff

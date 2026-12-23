@@ -17,6 +17,10 @@ jobs:
       - run: python -m pip install -e ".[test,manuscript]"
       - run: python -m compileall -q src figures analysis tests
       - run: python review/check_package.py
+      - name: Check feedback laws, stable branches and relay figures
+        run: |
+          python -B -m pytest -q revision_srep/drive_form
+          python -B revision_srep/drive_form/branch_flux.py
       - name: Replay nominal and reduced demand for 40 cycles at 35 mV
         run: python -B revision_srep/mitosis/paired_replay.py --width 35 --out "$RUNNER_TEMP/paired35"
       - uses: actions/setup-node@v4

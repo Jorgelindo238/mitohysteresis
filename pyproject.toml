@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "mitochondrial-electrochemical-hysteresis"
 version = "1.0.0"
-description = "How energy demand can hide or eliminate mitochondrial hysteresis"
+description = "Hidden and lost hysteresis in a model of mitochondrial energetics"
 readme = "README.md"
 requires-python = ">=3.11"
 license = {file = "LICENSE"}

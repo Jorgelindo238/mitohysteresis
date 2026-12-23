@@ -1,4 +1,4 @@
-# How energy demand can hide or eliminate mitochondrial hysteresis
+# Hidden and lost hysteresis in a model of mitochondrial energetics
 
 Use the extracted code archive with Python 3.11+ and the dependencies in pyproject.toml. Run from its root. Check MANIFEST_SHA256.txt before regenerating files. Store new output in a separate location. Scripts without an output option should run in a disposable copy. The following commands cover the new revision and require no network after dependency installation.
 

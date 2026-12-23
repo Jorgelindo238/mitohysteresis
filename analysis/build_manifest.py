@@ -47,6 +47,9 @@ ACTIVE_SOURCE_FILES = (
     "figures/generate_electrochemical_replan.py",
     "figures/generate_energetic_state_reversal_figures.py",
     "figures/prepare_minimal_reference_figures.py",
+    "revision_srep/drive_form/README.md",
+    "revision_srep/drive_form/Historical_sources.md",
+    "revision_srep/drive_form/supplement_final.html",
     "revision_srep/README.md",
     "revision_srep/robustness/README.md",
     "review/dynamics/reintegrate.py",
@@ -157,7 +160,7 @@ def main() -> None:
         "model_revision": "minimal-electrochemical-hysteresis-v0.2",
         "journal": "Scientific Reports",
         "manuscript_title": (
-            'How energy demand can hide or eliminate mitochondrial hysteresis'
+            'Hidden and lost hysteresis in a model of mitochondrial energetics'
         ),
         "generated_at_utc": datetime.now(timezone.utc).isoformat(),
         "environment": {

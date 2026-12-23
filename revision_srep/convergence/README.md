@@ -19,7 +19,10 @@ The checker can also be run first against the distributed tables. The plots and 
 |---|---|
 | Figure 1 | original Fig1 |
 | Figure 2 | convergence/figure.py, using the six new tables and analytical curves |
-| Figures 3–6 | original Fig2–Fig5, respectively |
+| Figure 3 | drive_form/figure.py, with branch_flux.py and physical.py for Table S11 |
+| Figures 4–5 | drive_form/relay_figures.py, using the original Fig3 orbit |
+| Figure 6 | original Fig5 |
+| Supplementary Fig. S13 | original Fig4 |
 | Figure 7 | original mitosis/Fig7_simulated |
 | Supplementary Figs. S1–S5 | unchanged history, recovery and mitotic benchmarks |
 | Supplementary Fig. S6 | original Fig6 slow-state comparator |

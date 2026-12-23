@@ -1,4 +1,4 @@
-# How energy demand can hide or eliminate mitochondrial hysteresis
+# Hidden and lost hysteresis in a model of mitochondrial energetics
 
 [Manuscript PDF](review/02_Manuscript_Reading_Copy.pdf) · [Text for comments](review/Manuscript.md) · [Supplementary Information](review/Supplementary_Information.pdf) · [Review archive](review/Scientific_Reports_Review.zip) · [Reproduction guide](revision_srep/README.md)
 
@@ -6,6 +6,11 @@
 
 The same recovery outcome can arise if a protocol misses a narrow range of bistability or if increased proton return eliminates that range. Table 1 changes the recovery drive alone, keeping both preparations fixed at each load. Figure 2 and Supplementary Figure S9 distinguish equilibrium structure from slow relaxation. The two continuous states are membrane potential and the pH gradient.
 
+With an additive input, increasing ATP-linked return can eliminate bistability. Scaling the entire source with ohmic return preserves the relative width of the bistable interval. In Figure 3d, two feedback placements share the same equilibria and predict opposite changes in proton supply. The panel contains only simulations.
+
+* [Drive, feedback and storage calculations](revision_srep/drive_form/README.md) and [historical assumptions](revision_srep/drive_form/Historical_sources.md)
+* [Figure 3](revision_srep/drive_form/Fig3_drive.pdf), [Figure 4](revision_srep/drive_form/Fig4_relay.pdf) and [Figure 5](revision_srep/drive_form/Fig5_orbit.pdf)
+* [Branch fluxes](revision_srep/drive_form/mixed_contrasts.csv) and [local relaxation times](revision_srep/drive_form/local_times.csv)
 * [Table 1 code](revision_srep/access/recovery.py) and [numerical results](revision_srep/access/recovery.csv)
 * [Continuous model and controls](revision_srep/convergence/README.md)
 * [Respiratory and yeast data provenance](revision_srep/flux/README.md) and [feedback centre tests](revision_srep/centre/README.md)
