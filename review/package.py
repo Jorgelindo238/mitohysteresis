@@ -34,9 +34,10 @@ def code_archive():
     files.update(['analysis/run_electrochemical_validation.py','tests/test_electrochemical_validation_artifact.py','tests/test_electrochemical_validation_integration.py'])
     data={k:(ROOT/k).read_bytes() for k in files}
     # Assemble from tracked sources so a stale guide cannot survive a rebuild.
-    guides=('robustness/README.md','README.md','centre/README.md','flux/README.md','convergence/README.md')
+    guides=('drive_form/README.md','robustness/README.md','README.md','centre/README.md','flux/README.md','convergence/README.md')
     data['SUPPLEMENTARY_README.txt']=b'\n\n'.join(data['revision_srep/'+name].rstrip() for name in guides)+b'\n'
-    for figure in ('convergence/Fig2','convergence/FigS7','flux/FigS8','centre/FigS9',
+    for figure in ('drive_form/Fig3_drive','drive_form/Fig4_relay','drive_form/Fig5_orbit',
+                   'convergence/Fig2','convergence/FigS7','flux/FigS8','centre/FigS9',
                    'robustness/FigS10','robustness/FigS11','robustness/FigS12'):
         path='revision_srep/'+figure+'.pdf'
         data[path]=(ROOT/path).read_bytes()
@@ -47,11 +48,15 @@ def code_archive():
 def make(folder):
     code='Supplementary_Code_and_Data.zip'
     archive=code_archive()
+    # Refuse a manuscript pointing to a different science archive.
+    with ZipFile(io.BytesIO(archive)) as z:
+        prefix=hashlib.sha256(z.read('MANIFEST_SHA256.txt')).hexdigest()[:16]
+    assert any(prefix in p.text for p in Document(folder/'Manuscript.docx').paragraphs), prefix
     doc='Manuscript.docx'
     main='02_Manuscript_Reading_Copy.pdf'
     si='Supplementary_Information.pdf'
     items={k:(folder/k).read_bytes() for k in [doc,si,'References.ris']+
-           [f'Figures/Fig{j}.tiff' for j in [*range(1,8),'S6','S7','S8','S9','S10','S11','S12']]}
+           [f'Figures/Fig{j}.tiff' for j in [*range(1,8),'S6','S7','S8','S9','S10','S11','S12','S13']]}
     items[main]=(folder/'Manuscript.pdf').read_bytes()
     items[code]=archive
     for name in [main,si]:
