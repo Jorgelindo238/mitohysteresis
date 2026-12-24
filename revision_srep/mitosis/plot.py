@@ -32,7 +32,7 @@ for i,(kind,col,lin,m) in enumerate([('Nominal',blue,'-','o'),('Reduced',orange,
 a.set(xlim=(.7,1.),ylim=(.35,1.02),xticks=[.7,.8,.9,1.],yticks=[.4,.6,.8,1],xlabel='Cell-cycle phase',ylabel='Relative demand')
 for x,label in [(.75,'Late S/G2'),(.85,'Early M'),(.95,'Late M')]:
     a.text(x,.94,label,ha='center',va='center',fontsize=7.5,color='#354f62')
-for ax,y,lim,base in zip(list(axs.flat)[1:],['Early M / late S–G2','Change in ΔΨm (mV)','Peak Δp gap (mV)'],[(0,1.35),(-7,10),(0,38)],[1,0,None]):
+for ax,y,lim,base in zip(list(axs.flat)[1:],['Early M to late S/G2 ratio','Change in ΔΨm (mV)','Peak Δp gap (mV)'],[(0,1.35),(-7,10),(0,38)],[1,0,None]):
     if base is not None:ax.axhline(base,color='#8c9398',ls=':',lw=1)
     ax.set(xticks=[0,1,2],xticklabels=['25','35','45'],xlabel='Threshold width (mV)',ylabel=y,xlim=(-.55,2.55),ylim=lim)
 from matplotlib.lines import Line2D
@@ -41,4 +41,9 @@ fig.legend([Line2D([],[],color=blue,marker='o',lw=1.8,ms=5),Line2D([],[],color=o
 fig.savefig(D/'Fig7_simulated.pdf')
 fig.savefig(D/'Fig7_simulated.png',dpi=180)
 fig.savefig(D/'Fig7_simulated.tiff',dpi=600,pil_kwargs={'compression':'tiff_lzw'})
+# Publication TIFF without an alpha channel.
+with Image.open(D/'Fig7_simulated.tiff') as im:
+    flat=im.convert('RGB')
+    dpi=im.info['dpi']
+flat.save(D/'Fig7_simulated.tiff',dpi=dpi,compression='tiff_lzw')
 plt.close(fig)

@@ -6,7 +6,8 @@ from matplotlib.ticker import LogLocator
 plt.rcParams.update({'font.family':'Arial','font.size':8,'axes.spines.top':False,'axes.spines.right':False,
                      'axes.linewidth':.65,'axes.labelpad':3,'xtick.major.size':2.5,'ytick.major.size':2.5,
                      'pdf.fonttype':42,'svg.fonttype':'none','legend.frameon':False,'legend.handlelength':1.8,
-                     'legend.labelspacing':.26,'legend.borderaxespad':.3,'legend.handletextpad':.45})
+                     'legend.labelspacing':.26,'legend.borderaxespad':.3,'legend.handletextpad':.45,
+                     'mathtext.fontset':'custom','mathtext.rm':'Arial','mathtext.it':'Arial:italic'})
 colors=['#515B6A','#007560','#BC5000','#005C9F']
 fig,ax=plt.subplots(2,2,figsize=(180/25.4,127/25.4))
 fig.subplots_adjust(left=.102,right=.968,top=.947,bottom=.112,hspace=.47,wspace=.37)
@@ -36,7 +37,7 @@ cc.set(xlabel='Duration per ramp (cycles)',ylabel='Loop area (mV²)',ylim=(1e-4,
 cc.xaxis.set_major_locator(LogLocator(numticks=7))
 cc.legend(loc='lower left',fontsize=7)
 r=read('redistribution')
-for i,(name,lab) in enumerate([('dx','ΔΨm'),('dy','Z ΔpH'),('dp','Δp')]):
+for i,(name,lab) in enumerate([('dx','ΔΨm'),('dy','$Z_T$ΔpH'),('dp','Δp')]):
     dd.plot(col(r,'t'),col(r,name),color=colors[[3,2,0][i]],ls=['-','--','-.'][i],lw=1.5,label=lab)
 dd.set(xlabel='Time since release (cycles)',ylabel='Signed gap (mV)',xlim=(0,20),ylim=(-2.7,2.7))
 dd.legend(loc='upper right')

@@ -425,7 +425,7 @@ def generate_fig1_schematic() -> Path:
     ax.text(
         bar_x0,
         bar_y0 + bar_h + 0.020,
-        "fusion-based",
+        "fusion-biased",
         ha="left",
         va="bottom",
         fontsize=8.8,
@@ -435,7 +435,7 @@ def generate_fig1_schematic() -> Path:
     ax.text(
         bar_x1 + tip_w,
         bar_y0 + bar_h + 0.020,
-        "fission-based",
+        "fission-biased",
         ha="right",
         va="bottom",
         fontsize=8.8,

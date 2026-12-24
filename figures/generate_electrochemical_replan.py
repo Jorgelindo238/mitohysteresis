@@ -951,7 +951,7 @@ def figure4_primary(*, write_source_data: bool = True) -> Path:
         for tick, color in zip(axis.get_xticklabels(), PHASE_COLORS):
             tick.set_color(color)
             tick.set_fontweight("bold")
-            tick.set_fontsize(6.1)
+            tick.set_fontsize(5.2)
         _quiet_axis(axis, chr(ord("a") + panel), label_x=-0.28, label_y=1.04)
 
     leg_a = top_axes[0].legend(
@@ -972,8 +972,8 @@ def figure4_primary(*, write_source_data: bool = True) -> Path:
         facecolor="white",
         framealpha=1.0,
         edgecolor="#D0D7DE",
-        fontsize=6.4,
-        handlelength=1.4,
+        fontsize=5.2,
+        handlelength=1.2,
         borderpad=0.3,
     )
     leg_a.get_frame().set_linewidth(0.6)
@@ -991,14 +991,15 @@ def figure4_primary(*, write_source_data: bool = True) -> Path:
         linewidth=0.6,
         zorder=2,
     )
-    top_axes[3].set_ylim(0.0, 126.0)
+    top_axes[3].set_ylim(0.0, 155.0)
+    top_axes[3].set_yticks(range(0, 101, 20))
     top_axes[3].set_xlim(-0.58, 3.58)
     top_axes[3].set_ylabel(r"$q=1$ fraction (%)")
     top_axes[3].set_xticks(positions, PHASE_NAMES)
     for tick, color in zip(top_axes[3].get_xticklabels(), PHASE_COLORS):
         tick.set_color(color)
         tick.set_fontweight("bold")
-        tick.set_fontsize(6.1)
+        tick.set_fontsize(5.2)
 
     for idx, (bar, duty) in enumerate(zip(bars, command_duty)):
         cx = bar.get_x() + bar.get_width() / 2.0
@@ -1012,7 +1013,7 @@ def figure4_primary(*, write_source_data: bool = True) -> Path:
                 ha="center",
                 va="center",
                 rotation=90,
-                fontsize=6.5,
+                fontsize=5.0,
                 fontweight="bold",
                 color="white",
                 zorder=5,
@@ -1043,7 +1044,8 @@ def figure4_primary(*, write_source_data: bool = True) -> Path:
         lw=1.35,
         zorder=4,
     )
-    flux_axis.set_ylim(-0.02, 0.37)
+    flux_axis.set_ylim(-0.02, 0.46)
+    flux_axis.set_yticks(np.arange(0.0, 0.36, 0.05))
     flux_axis.set_ylabel(r"Mean $j_{\mathrm{pump}}$", color=GREEN)
     flux_axis.tick_params(axis="y", labelcolor=GREEN)
     flux_axis.spines["top"].set_visible(False)
@@ -1207,7 +1209,8 @@ def figure4_primary(*, write_source_data: bool = True) -> Path:
         fontweight="bold",
     )
     ax_p2.set_xlim(0.0, 2.0)
-    ax_p2.set_ylim(149.0, 206.0)
+    ax_p2.set_ylim(131.0, 206.0)  # legend below the lower threshold
+    ax_p2.set_yticks(range(150, 201, 10))
     ax_p2.set_xlabel("Two-cycle asymptotic window (cycles)")
     ax_p2.set_ylabel(r"Derived $\Delta p$ (mV)")
     _opaque_legend(
@@ -1319,16 +1322,17 @@ def figure5_hysteresis_sufficiency(*, write_source_data: bool = True) -> Path:
         drawstyle="steps-post",
         label=r"Decreasing $\Delta p$",
     )
-    for threshold, label, color in (
-        (parameters.hysteresis_on_v, r"$p_{\mathrm{on}}$", ORANGE),
-        (parameters.hysteresis_off_v, r"$p_{\mathrm{off}}$", BLUE),
+    # Set the threshold names beside their lines and the legend above the loop.
+    for threshold, label, color, dx, ha in (
+        (parameters.hysteresis_on_v, r"$p_{\mathrm{on}}$", ORANGE, -1.5, "right"),
+        (parameters.hysteresis_off_v, r"$p_{\mathrm{off}}$", BLUE, 1.5, "left"),
     ):
         axes[0, 0].axvline(1000.0 * threshold, color=color, lw=1.0, ls=":")
         axes[0, 0].text(
-            1000.0 * threshold,
+            1000.0 * threshold + dx,
             1.07,
             label,
-            ha="center",
+            ha=ha,
             va="bottom",
             color=color,
             fontsize=7.6,
@@ -1360,10 +1364,10 @@ def figure5_hysteresis_sufficiency(*, write_source_data: bool = True) -> Path:
         xlabel=r"Derived protonmotive force $\Delta p$ (mV)",
         ylabel="Retained command",
         xlim=(125, 215),
-        ylim=(-0.14, 1.22),
+        ylim=(-0.14, 1.62),
     )
     axes[0, 0].set_yticks((0, 1), (r"$q=0$", r"$q=1$"))
-    _opaque_legend(axes[0, 0], loc="lower right", fontsize=6.6, handlelength=1.6)
+    _opaque_legend(axes[0, 0], loc="upper center", ncol=2, fontsize=6.6, handlelength=2.0)
     _quiet_axis(axes[0, 0], "a", label_x=-0.16, label_y=1.04)
 
     # b: Matched-state history separation
@@ -1415,7 +1419,8 @@ def figure5_hysteresis_sufficiency(*, write_source_data: bool = True) -> Path:
         marker="*",
         s=70,
         color=INK,
-        zorder=5,
+        zorder=6,
+        clip_on=False,
     )
     for threshold, color in (
         (parameters.hysteresis_on_v, ORANGE),
@@ -1476,8 +1481,8 @@ def figure5_hysteresis_sufficiency(*, write_source_data: bool = True) -> Path:
         fontweight="bold",
     )
     axes[0, 1].text(
-        0.025,
-        174.5,
+        0.075,
+        171.0,
         r"Same $\Delta p_0$",
         ha="left",
         va="bottom",
@@ -1590,11 +1595,11 @@ def figure5_hysteresis_sufficiency(*, write_source_data: bool = True) -> Path:
         _quiet_axis(axis, panel, label_x=-0.16, label_y=1.05)
 
     axes[1, 0].set_ylim(102.0, 156.0)
-    axes[1, 1].set_ylim(0.526, 0.646)
+    axes[1, 1].set_ylim(0.500, 0.646)  # keep the legend below every curve and point
     axes[1, 0].text(
         0.02,
         0.04,
-        f"Blind starts: relay wRSS={relay_wrss:.2f}, NLL={relay_nll:.2f}, {relay_unmatched} unmatched",
+        f"Relay wRSS = {relay_wrss:.2f}, NLL = {relay_nll:.2f}, {relay_unmatched} unmatched".replace("-", "−"),
         transform=axes[1, 0].transAxes,
         ha="left",
         va="bottom",
@@ -1609,7 +1614,7 @@ def figure5_hysteresis_sufficiency(*, write_source_data: bool = True) -> Path:
         loc="lower left",
         ncol=2,
         fontsize=6.1,
-        handlelength=1.5,
+        handlelength=2.4,
         columnspacing=0.8,
         borderpad=0.3,
     )

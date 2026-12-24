@@ -55,7 +55,7 @@ for ax,width,letter in zip(axs,(25,35,45),'abc'):
         ax.bar([int(v['cycle'])+off for v in r],[float(v['contrast_mV']) for v in r],
                width=.40,color=col,label=load.capitalize())
     ax.set(xlim=(.5,40.5),ylim=(-6.5,12),yticks=[-5,0,5,10],xticks=[1,5,10,15,20,25,30,35,40])
-fig.supylabel('Early M minus late S/G2    ΔΨm (mV)',x=.008,fontsize=9)
+fig.supylabel('Early M minus late S/G2    ΔΨm (mV)',x=.036,fontsize=9)
 fig.legend(*axs[0].get_legend_handles_labels(),loc='upper center',bbox_to_anchor=(.54,1.01),ncol=2,frameon=False)
 axs[-1].set_xlabel('Simulated cycle')
 export(fig,5)

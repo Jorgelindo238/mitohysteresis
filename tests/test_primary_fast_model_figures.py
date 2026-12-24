@@ -160,5 +160,6 @@ def test_figure1_vector_generator_fixes_typo_and_replaces_external_raster():
     script_text = (
         ROOT / "figures" / "prepare_minimal_reference_figures.py"
     ).read_text(encoding="utf-8")
-    assert "fusion-based" in script_text
+    assert "fusion-biased" in script_text
+    assert "fission-biased" in script_text
     assert "fusiom-based" not in script_text
