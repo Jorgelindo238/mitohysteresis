@@ -342,7 +342,7 @@ We compared the sign of a finite difference in J with the direction of mitochond
 
 ### Software and reproducibility
 
-The earlier benchmark used Python 3.14.10 and subsequent analyses used 3.14.11. We used NumPy 2.4.3, SciPy 1.17.1, Matplotlib 3.10.7, Pillow 11.3.0, python-docx 1.2.0 and pytest 9.0.2. OpenAI Codex, including the GPT-6.3-Astra model, assisted with literature searches, mathematical analysis, implementation, numerical checks, critical review and drafting. Claude (Opus 5.6, Anthropic) assisted with critical review, the analysis of drive form, feedback location and storage times, numerical checks and drafting. The computational review of continuous feedback was also AI-assisted. The authors reviewed and verified all AI-assisted content and take full responsibility for the manuscript.
+The earlier benchmark used Python 3.14.10 and subsequent analyses used 3.14.11. We used NumPy 2.4.3, SciPy 1.17.1, Matplotlib 3.10.7, Pillow 11.3.0, python-docx 1.2.0 and pytest 9.0.2. OpenAI Codex, including the GPT-6.3-Astra model, assisted with literature searches, mathematical analysis, implementation, numerical checks, critical review and drafting. Claude (Opus 5.6, Anthropic) assisted with critical review, the analysis of drive form, feedback location and storage times, numerical checks and drafting. The computational review of continuous feedback was also AI-assisted. Codex and Claude also assisted with the code that draws the figures. The authors reviewed and verified all AI-assisted content and take full responsibility for the manuscript.
 
 ### Code availability
 
@@ -469,6 +469,10 @@ This research received no specific external funding. Laurent Schwartz is support
 ## Author contributions
 
 Author initials: Jorgelindo da Veiga Moreira (JdVM), Laurent Schwartz (LS), and Mario Jolicoeur (MJ). JdVM: Conceptualization, Methodology, Software, Formal analysis, Investigation, Visualization, Writing – original draft, Writing – review & editing. LS: Conceptualization, Writing – original draft, Writing – review & editing. MJ: Methodology, Software, Formal analysis, Validation, Writing – review & editing. JdVM designed the study, ran the simulations, and wrote the manuscript. LS reviewed the study and wrote parts of the manuscript. MJ reviewed the study and implemented the mathematical descriptions and control-theory aspects.
+
+## AI use declaration
+
+OpenAI Codex, including the GPT-6.3-Astra model, and Claude (Opus 5.6, Anthropic) assisted with literature searches, mathematical analysis, code, figure preparation, critical review and drafting. These tools were used between June and December 2026. Details are given in Methods (Software and reproducibility). The authors directed the work, reviewed and verified all AI-assisted content, and take full responsibility for the article.
 
 ## Additional Information
 
